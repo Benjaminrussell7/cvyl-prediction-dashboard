@@ -995,3 +995,73 @@ def test_zero_game_backtest_placeholders_are_not_measured_performance():
     assert not dashboard.comparison_has_observations(summary)
     assert dashboard.comparison_has_observations(summary.assign(total_games=1))
     assert not dashboard.comparison_has_observations(pd.DataFrame())
+
+
+@pytest.mark.parametrize(
+    "group,count,accuracy,brier",
+    [("u12", 221, "74.5%", "0.170"), ("u14", 207, "74.0%", "0.177")],
+)
+def test_dashboard_v5_replay_is_league_specific(group, count, accuracy, brier, monkeypatch):
+    monkeypatch.setattr(dashboard.st, "session_state", {dashboard.AGE_GROUP_KEY: group})
+    label, rows = dashboard.dashboard_probability_comparison(pd.DataFrame([{"season": 2026, "status": "completed"}]))
+    assert f"2026 historical replay · {count} games" in label
+    assert "not live-season performance" in label
+    assert set(rows["model"]) == {"power_v4", "adaptive_v5"}
+    assert dashboard.probability_metric_value(rows, "adaptive_v5", "winner_accuracy", percentage=True) == accuracy
+    assert dashboard.probability_metric_value(rows, "adaptive_v5", "brier_score") == brier
+
+
+def test_dashboard_prefers_only_current_league_locked_forecasts(tmp_path, monkeypatch):
+    original_root = dashboard.ROOT
+    monkeypatch.setattr(dashboard, "ROOT", tmp_path)
+    monkeypatch.setattr(dashboard.st, "session_state", {dashboard.AGE_GROUP_KEY: "u14"})
+    replay = original_root / "modeling_lab/outputs/u14_2026/shadow_monitor_2026_replay_metrics.csv"
+    archive = tmp_path / replay.relative_to(original_root)
+    archive.parent.mkdir(parents=True)
+    archive.write_bytes(replay.read_bytes())
+    rows = dashboard.read_probability_comparison(archive, "retrospective")
+    prospective = rows.assign(evidence="prospective", games=2, winner_accuracy=.5, brier_score=.22)
+    u12 = tmp_path / "data/shadow/2027" / dashboard.POLICY_VERSION / "latest_metrics.csv"
+    u14 = tmp_path / "data/shadow/u14/2027" / dashboard.POLICY_VERSION / "latest_metrics.csv"
+    u12.parent.mkdir(parents=True)
+    u14.parent.mkdir(parents=True)
+    prospective.to_csv(u12, index=False)
+    games = pd.DataFrame({"season": [2027] * 4, "status": ["completed", "completed", "completed", "scheduled"]})
+    assert "2026 historical replay" in dashboard.dashboard_probability_comparison(games)[0]
+    prospective.to_csv(u14, index=False)
+    label, selected = dashboard.dashboard_probability_comparison(games)
+    assert label == "2027 locked pregame forecasts · 2 of 3 reported games matched"
+    assert dashboard.probability_metric_value(selected, "adaptive_v5", "brier_score") == "0.220"
+    for unavailable in (
+        games.assign(status="scheduled"), games.assign(season=2028),
+        games.assign(status=["completed", "scheduled", "scheduled", "scheduled"]),
+    ):
+        assert "2026 historical replay" in dashboard.dashboard_probability_comparison(unavailable)[0]
+
+
+def test_dashboard_rejects_noncomparable_and_unavailable_metrics(tmp_path, monkeypatch):
+    monkeypatch.setattr(dashboard, "ROOT", tmp_path)
+    monkeypatch.setattr(dashboard.st, "session_state", {dashboard.AGE_GROUP_KEY: "u12"})
+    path = tmp_path / "summary.csv"
+    base = pd.DataFrame([
+        {"evidence": "retrospective", "period": "season", "scope": "all", "family": "probability",
+         "model": model, "games": 10, "winner_accuracy": .7, "brier_score": .18}
+        for model in ("power_v4", "adaptive_v5")
+    ])
+    base.to_csv(path, index=False)
+    assert len(dashboard.read_probability_comparison(path, "retrospective")) == 2
+    assert dashboard.read_probability_comparison(path, "prospective").empty
+    for name, invalid in (
+        ("missing_v5", base.iloc[:1]),
+        ("different_sample", base.assign(games=[10, 9])),
+        ("zero_games", base.assign(games=0)),
+        ("duplicate_model", base.assign(model="adaptive_v5")),
+    ):
+        invalid_path = tmp_path / f"{name}.csv"
+        invalid.to_csv(invalid_path, index=False)
+        assert dashboard.read_probability_comparison(invalid_path, "retrospective").empty
+    path.write_bytes(b"\xff")
+    assert dashboard.read_probability_comparison(path, "retrospective").empty
+    label, rows = dashboard.dashboard_probability_comparison(pd.DataFrame())
+    assert "No verified V5" in label
+    assert dashboard.probability_metric_value(rows, "adaptive_v5", "brier_score") == "N/A"

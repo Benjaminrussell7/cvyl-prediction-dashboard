@@ -261,8 +261,16 @@ is preserved and traced in the historical recovery audit. June-window
 results remain separate from regular-season ratings.
 The dashboard displays the actual data season for the selected league.
 A verified schedule-only rollover shows the schedule and unavailable
-performance metrics until the first final score rather than implying a
-scraper failure or zero measured error.
+live-season performance metrics rather than implying a scraper failure or
+zero measured error. When Adaptive V5 is active, the home page displays its
+verified league-specific 2026 historical replay (explicitly labeled as
+historical), then uses the current season's locked pregame forecast metrics
+as soon as eligible results are published. The caption identifies the
+season and the matched-game count, so an early partial sample is not mistaken
+for a complete season. Model Insights compares Adaptive V5 and its V4
+serving baseline on the same replay or prospective sample, and keeps the
+legacy V4/V3 backtests separately labeled. The serving policy, underlying
+ratings, projected-score formula, and monitor are unchanged.
 
 See `modeling_lab/outputs/2027_release_qa_report.md` for the release
 validation and production deployment checklist.

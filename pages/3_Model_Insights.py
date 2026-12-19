@@ -26,6 +26,7 @@ def main() -> None:
         data["model_comparison_summary"],
         data["calibration"],
         data["backtest"],
+        data["games"],
     )
 
 

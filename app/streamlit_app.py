@@ -11,11 +11,12 @@ import pandas as pd
 import streamlit as st
 
 from cvyl_scraper import club_branding
-from cvyl_scraper.league_scope import AGE_GROUPS
 from cvyl_scraper.explanations import generate_matchup_explanation
-from cvyl_scraper.prediction import format_matchup_prediction, predict_matchup
-from cvyl_scraper.power_rating_context import power_rating_value, power_rank_value
+from cvyl_scraper.league_scope import AGE_GROUPS
 from cvyl_scraper.model_policy import load_model_policy, serving_power_probability
+from cvyl_scraper.power_rating_context import power_rating_value, power_rank_value
+from cvyl_scraper.prediction import format_matchup_prediction, predict_matchup
+from cvyl_scraper.shadow_monitor import FIRST_PROSPECTIVE_SEASON, POLICY_VERSION
 from cvyl_scraper.team_matching import normalize_team_key, resolve_team_name
 
 
@@ -478,6 +479,65 @@ def format_eastern_timestamp(timestamp: datetime) -> str:
     return f"{eastern_timestamp:%Y-%m-%d %I:%M %p} ET"
 
 
+def read_probability_comparison(path: Path, evidence: str) -> pd.DataFrame:
+    """Load the V4 and V5 totals for the same season-to-date sample."""
+    try:
+        frame = _read_csv(str(path.resolve()), path.stat().st_mtime_ns)
+    except (OSError, UnicodeDecodeError, pd.errors.ParserError, pd.errors.EmptyDataError):
+        return pd.DataFrame()
+    required = {"evidence", "period", "scope", "family", "model", "games", "winner_accuracy", "brier_score"}
+    if not required.issubset(frame.columns):
+        return pd.DataFrame()
+    rows = frame.loc[
+        frame["evidence"].eq(evidence)
+        & frame["period"].eq("season")
+        & frame["scope"].eq("all")
+        & frame["family"].eq("probability")
+        & frame["model"].isin(["power_v4", "adaptive_v5"])
+    ].copy()
+    if len(rows) != 2 or rows["model"].nunique() != 2:
+        return pd.DataFrame()
+    for column in ("games", "winner_accuracy", "brier_score"):
+        rows[column] = pd.to_numeric(rows[column], errors="coerce")
+    if (
+        not rows["games"].gt(0).all()
+        or not rows["games"].mod(1).eq(0).all()
+        or rows["games"].nunique() != 1
+        or not rows["brier_score"].between(0, 1).all()
+        or not rows["winner_accuracy"].dropna().between(0, 1).all()
+    ):
+        return pd.DataFrame()
+    return rows
+
+
+def dashboard_probability_comparison(games: pd.DataFrame) -> tuple[str, pd.DataFrame]:
+    """Prefer this league's locked current-season results, then its frozen 2026 replay."""
+    seasons = pd.to_numeric(games["season"], errors="coerce").dropna().unique() if "season" in games else []
+    completed = int(games["status"].eq("completed").sum()) if "status" in games else 0
+    if len(seasons) == 1 and seasons[0] >= FIRST_PROSPECTIVE_SEASON and completed:
+        season = int(seasons[0])
+        path = scoped_directory(ROOT / "data" / "shadow") / str(season) / POLICY_VERSION / "latest_metrics.csv"
+        current = read_probability_comparison(path, "prospective")
+        if not current.empty and int(current.iloc[0]["games"]) <= completed:
+            matched = int(current.iloc[0]["games"])
+            return f"{season} locked pregame forecasts · {matched} of {completed} reported games matched", current
+    archive = "u14_2026" if selected_age_group() == "u14" else "recovered_2026"
+    path = ROOT / "modeling_lab" / "outputs" / archive / "shadow_monitor_2026_replay_metrics.csv"
+    replay = read_probability_comparison(path, "retrospective")
+    if not replay.empty:
+        return f"2026 historical replay · {int(replay.iloc[0]['games'])} games · not live-season performance", replay
+    return "No verified V5 performance results available yet", pd.DataFrame()
+
+
+def probability_metric_value(rows: pd.DataFrame, model: str, column: str, *, percentage: bool = False) -> str:
+    if rows.empty:
+        return "N/A"
+    model_row = rows.loc[rows["model"].eq(model)]
+    if model_row.empty or pd.isna(model_row.iloc[0][column]):
+        return "N/A"
+    return metric_value(model_row, column, percentage=percentage)
+
+
 def render_summary_cards(
     games: pd.DataFrame,
     ratings: pd.DataFrame,
@@ -485,24 +545,27 @@ def render_summary_cards(
 ) -> None:
     completed_games = int((games["status"] == "completed").sum()) if "status" in games else 0
     total_teams = len(ratings)
-    has_backtest = comparison_has_observations(model_comparison_summary)
-    accuracy = metric_value(model_comparison_summary, POWER_ACCURACY_KEY, percentage=True) if has_backtest else "N/A"
-    brier_score = metric_value(model_comparison_summary, POWER_BRIER_KEY) if has_backtest else "N/A"
-
     st.divider()
     st.subheader("At a Glance")
     policy = load_model_policy()
-    promoted = policy.probability_model != "power_v4"
-    st.caption(
-        f"{policy.probability_label} is the primary prediction model; historical accuracy and Brier shown are V4."
-        if promoted else "Power Rating is the primary prediction model. ELO is retained as supporting context."
-    )
+    if policy.probability_model == "adaptive_v5":
+        label, rows = dashboard_probability_comparison(games)
+        st.caption(f"Adaptive V5 is the active prediction model. {label}.")
+        accuracy = probability_metric_value(rows, "adaptive_v5", "winner_accuracy", percentage=True)
+        brier_score = probability_metric_value(rows, "adaptive_v5", "brier_score")
+        accuracy_label, brier_label = "Adaptive V5 Accuracy", "Adaptive V5 Brier"
+    else:
+        has_backtest = comparison_has_observations(model_comparison_summary)
+        accuracy = metric_value(model_comparison_summary, POWER_ACCURACY_KEY, percentage=True) if has_backtest else "N/A"
+        brier_score = metric_value(model_comparison_summary, POWER_BRIER_KEY) if has_backtest else "N/A"
+        st.caption("Power V4 is the active prediction model. Accuracy and Brier are historical backtest metrics.")
+        accuracy_label, brier_label = "Power V4 Accuracy", "Power V4 Brier"
     with st.container(border=True):
         col1, col2, col3, col4 = st.columns(4)
         col1.metric("Completed Games", completed_games)
         col2.metric("Teams Rated", total_teams)
-        col3.metric("Power V4 Accuracy" if promoted else "Power Rating Accuracy", accuracy)
-        col4.metric("Power V4 Brier" if promoted else "Power Rating Brier", brier_score)
+        col3.metric(accuracy_label, accuracy)
+        col4.metric(brier_label, brier_score)
 
 
 def render_featured_insights(
@@ -2864,14 +2927,25 @@ def comparison_has_observations(summary: pd.DataFrame) -> bool:
     return True
 
 
-def render_model_comparison_content(model_comparison_summary: pd.DataFrame) -> None:
+def render_model_comparison_content(model_comparison_summary: pd.DataFrame, games: pd.DataFrame | None = None) -> None:
+    policy = load_model_policy()
+    if games is not None:
+        label, rows = dashboard_probability_comparison(games)
+        st.caption(f"Active prediction model: {policy.probability_label}. {label}.")
+        if not rows.empty:
+            col1, col2 = st.columns(2)
+            for column, model, name in [(col1, "adaptive_v5", "Adaptive V5"), (col2, "power_v4", "Power V4")]:
+                accuracy = probability_metric_value(rows, model, "winner_accuracy", percentage=True)
+                brier = probability_metric_value(rows, model, "brier_score")
+                column.metric(f"{name} Accuracy", accuracy, f"Brier {brier}", delta_color="off")
+            st.caption("Same games and evaluation rules. Lower Brier is better.")
     if not comparison_has_observations(model_comparison_summary):
-        st.info("Model comparison results are not available until completed games are recorded.")
+        st.info("Legacy Power V4 and V3 backtest results are unavailable.")
         return
 
-    promoted = load_model_policy().probability_model != "power_v4"
+    promoted = policy.probability_model != "power_v4"
     st.caption(
-        "Historical V4 and V3 backtests; Adaptive V5 is the active prediction model."
+        "Legacy Power V4 and V3 backtests"
         if promoted else "Calibrated Power Rating probabilities are primary; Power v3 baseline is shown for comparison."
     )
     col1, col2 = st.columns(2)
@@ -2995,12 +3069,13 @@ def render_model_insights(
     model_comparison_summary: pd.DataFrame,
     calibration: pd.DataFrame,
     backtest: pd.DataFrame,
+    games: pd.DataFrame | None = None,
 ) -> None:
     st.divider()
     st.subheader("Model Insights")
     st.caption("Validation details are available here without taking over the main coaching workflow.")
     with st.expander("Model Comparison", expanded=True):
-        render_model_comparison_content(model_comparison_summary)
+        render_model_comparison_content(model_comparison_summary, games)
     with st.expander("Model Calibration", expanded=False):
         render_model_calibration_content(calibration)
     with st.expander("Recent ELO Backtest Rows", expanded=False):
