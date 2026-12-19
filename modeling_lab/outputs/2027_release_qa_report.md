@@ -2,7 +2,8 @@
 
 **Result.** Local end-to-end QA and the production smoke test passed for U12
 and U14. The dashboard metrics correction and the Model Insights reload fix
-are live. Scheduled refresh remains a separate release task.
+are live. The 2027 source readiness check returned `not_ready` for both
+leagues, and the scheduled refresh workflow remains disabled.
 
 ## Initial release candidate
 
@@ -144,5 +145,25 @@ Both pages identified the sample as historical.
 | Model Insights | Passed. The 221-game V5/V4 comparison rendered after the fix. | Passed. The 207-game V5/V4 comparison rendered after the fix. |
 | Tournament Simulator | Passed. The saved eight-team U12 playoff example ran and displayed championship odds. | Passed. The saved eight-team hypothetical U14 bracket ran and displayed championship odds. |
 
-Scheduled refresh verification and activation were deferred. No refresh
-workflow run or configuration change was made during the live smoke test.
+## 2027 scheduled refresh readiness
+
+The local read-only check used both leagues.
+
+```bash
+python -m cvyl_scraper.refresh_workflow --season 2027 --age-group both --check-only
+```
+
+| League | Result | First team page checked | Season label found | Season label required |
+| --- | --- | --- | --- | --- |
+| U12 Boys | `not_ready` | [Agawam 12U Games](https://www.cvyl.org/team/225891/games) | 2026 | 2027 BOYS |
+| U14 Boys | `not_ready` | [Agawam 14U Games](https://www.cvyl.org/team/225839/games) | 2026 | 2027 BOYS |
+
+Both leagues cleared initial roster discovery and met the minimum team
+counts of 36 for U12 and 35 for U14. The validator stopped each league at
+its first season-label mismatch, so the 2027 fixtures are still unverified.
+Before enabling scheduled refresh, rerun the check once the official team
+pages carry explicit 2027 BOYS labels and each league has at least one valid
+2027 fixture.
+
+GitHub Actions reports the refresh workflow as manually disabled. The local
+check wrote no season data and triggered no GitHub workflow run.
