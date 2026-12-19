@@ -397,7 +397,7 @@ def main() -> None:
                 st.Page(render_home_page, title="Home", default=True),
                 st.Page(ROOT / "pages" / "1_Team_Deep_Dive.py", title="Team Deep Dive"),
                 st.Page(ROOT / "pages" / "2_Rankings_and_Ratings.py", title="Rankings & Ratings"),
-                st.Page(ROOT / "pages" / "3_Model_Insights.py", title="Model Insights"),
+                st.Page(render_model_insights_page, title="Model Insights", url_path="Model_Insights"),
                 st.Page(ROOT / "pages" / "4_Tournament_Simulator.py", title="Tournament Simulator"),
             ],
             position="sidebar",
@@ -3063,6 +3063,23 @@ def render_backtest_content(backtest: pd.DataFrame) -> None:
         )
     else:
         st.info("Backtest rows are not available.")
+
+
+def render_model_insights_page() -> None:
+    """Render from the active entrypoint so a hot reload uses the current dashboard code."""
+    data = load_dashboard_data()
+    st.title("Model Insights")
+    render_data_freshness()
+    st.caption(
+        "This page keeps validation and methodology details separate from the coaching workflow. "
+        "Power Rating probabilities are the primary displayed prediction metric; ELO remains supporting context."
+    )
+    render_model_insights(
+        data["model_comparison_summary"],
+        data["calibration"],
+        data["backtest"],
+        data["games"],
+    )
 
 
 def render_model_insights(

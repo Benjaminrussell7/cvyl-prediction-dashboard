@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 import importlib.util
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
+from types import ModuleType
 
 import pandas as pd
 import pytest
+from streamlit.testing.v1 import AppTest
 
 APP_PATH = Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py"
 PROCESSED = Path(__file__).resolve().parents[1] / "data" / "processed"
@@ -1009,6 +1012,34 @@ def test_dashboard_v5_replay_is_league_specific(group, count, accuracy, brier, m
     assert set(rows["model"]) == {"power_v4", "adaptive_v5"}
     assert dashboard.probability_metric_value(rows, "adaptive_v5", "winner_accuracy", percentage=True) == accuracy
     assert dashboard.probability_metric_value(rows, "adaptive_v5", "brier_score") == brier
+
+
+@pytest.mark.parametrize("group,accuracy,brier", [("u12", "74.5%", "0.170"), ("u14", "74.0%", "0.177")])
+def test_model_insights_uses_running_dashboard_after_reload(group, accuracy, brier, monkeypatch):
+    stale_dashboard = ModuleType("streamlit_app")
+    stale_dashboard.load_dashboard_data = dashboard.load_dashboard_data
+    stale_dashboard.render_data_freshness = dashboard.render_data_freshness
+
+    def previous_render_model_insights(summary, calibration, backtest):
+        pytest.fail("Model Insights used the dashboard module cached before the reload")
+
+    stale_dashboard.render_model_insights = previous_render_model_insights
+    monkeypatch.setitem(sys.modules, "streamlit_app", stale_dashboard)
+    navigation = dashboard.st.navigation
+
+    def open_model_insights(pages, **kwargs):
+        page = navigation(pages, **kwargs)
+        if page.url_path != "Model_Insights":
+            dashboard.st.switch_page(next(item for item in pages if item.title == "Model Insights"))
+        return page
+
+    monkeypatch.setattr(dashboard.st, "navigation", open_model_insights)
+    app = AppTest.from_file(str(APP_PATH))
+    app.session_state[dashboard.AGE_GROUP_KEY] = group
+    app.run()
+    metrics = {metric.label: (metric.value, metric.delta) for metric in app.metric}
+    assert not app.exception, app.exception
+    assert metrics["Adaptive V5 Accuracy"] == (accuracy, f"Brier {brier}")
 
 
 def test_dashboard_prefers_only_current_league_locked_forecasts(tmp_path, monkeypatch):
