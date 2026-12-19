@@ -184,3 +184,41 @@ local tests passed. Both leagues showed **Adaptive V5 win odds** and
 
 GitHub confirmed the refresh workflow was still manually disabled after the
 wording update was pushed.
+
+## Team-level volatility review — December 19, 2026
+
+The retrospective review used the frozen 2026 replays of 221 U12 games and
+207 U14 games. The win-odds analysis compared Adaptive V5 Brier error above
+the amount expected from each forecast, excluding ties. The score analysis
+measured absolute misses in the projected scoring margin, using games where
+both teams had prior results (186 U12 and 174 U14). The team comparison kept
+each game's two opponents together, shuffled errors within week and
+favorite-odds groups, and evaluated teams with at least eight eligible games.
+[U12 replay](recovered_2026/shadow_monitor_2026_replay_scored_games.csv) ·
+[U14 replay](u14_2026/shadow_monitor_2026_replay_scored_games.csv)
+
+- **U12.** Score-margin errors clustered by team in the replay. The pattern
+  held after capping the largest misses and when grouping by projected spread
+  instead of win odds.
+- **U14.** Score-margin clustering was weaker and varied with how comparable
+  games were grouped and how large misses were treated. Wethersfield 14U Navy
+  had the largest adjusted margin errors among eligible teams.
+- **Win probabilities.** Adaptive V5 errors showed no clear team-level
+  clustering in either league.
+
+| League | Team | Eligible score games | Mean absolute margin error | League mean |
+| --- | --- | ---: | ---: | ---: |
+| U12 | South Windsor 12U | 9 | 7.1 goals | 4.1 goals |
+| U12 | Somers 12U White | 8 | 7.0 goals | 4.1 goals |
+| U12 | Westfield 12U Red | 9 | 6.4 goals | 4.1 goals |
+| U14 | Wethersfield 14U Navy | 9 | 8.2 goals | 4.9 goals |
+
+Westfield 12U Red beat its projected margin by 5.7 goals on average,
+indicating a directional miss in this replay. **Wethersfield 14U Navy** is
+the watchlist candidate for volatility. Its actual margin landed above and
+below the projection, and its average absolute miss was still 7.6 goals
+after removing its largest miss. The nine-game sample supports prospective
+monitoring of this pattern.
+
+The serving policy continues to use Adaptive V5 and the current score
+formula. The GitHub refresh workflow remains manually disabled.
