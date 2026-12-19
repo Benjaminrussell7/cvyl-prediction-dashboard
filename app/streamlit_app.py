@@ -241,7 +241,7 @@ def render_matchup_team_card(
             )
             if club_name:
                 st.caption(club_name)
-            st.caption(f"{probability_text} | Projected goals {projected_goals_text}")
+            st.caption(f"{probability_text} | Estimated goals {projected_goals_text}")
 
 
 def branding_logo_source(branding: club_branding.ClubBranding | None) -> str:
@@ -1685,6 +1685,7 @@ def render_game_preview_card(
     branding_registry: list[club_branding.ClubBranding] | None = None,
 ) -> None:
     preview = game_preview_data(team_a, team_b, prediction, power_context, power_ratings, trends, sos)
+    probability_label = str(power_context["probability_label"])
     branding_contexts = matchup_branding_context(team_a, team_b, branding_registry)
     with st.container(border=True):
         st.markdown(
@@ -1713,7 +1714,7 @@ def render_game_preview_card(
             render_matchup_team_card(
                 team_a,
                 branding_contexts[team_a],
-                f"Win Probability {preview['team_a_probability']}",
+                f"{probability_label} win odds {preview['team_a_probability']}",
                 preview["team_a_score"],
                 favored=preview["favorite"] == team_a,
             )
@@ -1721,10 +1722,13 @@ def render_game_preview_card(
             render_matchup_team_card(
                 team_b,
                 branding_contexts[team_b],
-                f"Win Probability {preview['team_b_probability']}",
+                f"{probability_label} win odds {preview['team_b_probability']}",
                 preview["team_b_score"],
                 favored=preview["favorite"] == team_b,
             )
+
+        if note := matchup_forecast_disagreement(team_a, team_b, preview, probability_label):
+            st.caption(note)
 
         st.markdown("**What the Model Sees**")
         for observation in preview["observations"]:
@@ -1771,6 +1775,21 @@ def game_preview_data(
         "observations": observations,
         "keys": keys,
     }
+
+
+def matchup_forecast_disagreement(
+    team_a: str, team_b: str, preview: dict[str, object], probability_label: str
+) -> str | None:
+    # Compare the values shown on the cards so rounded ties do not get a note.
+    goals_a = float(str(preview["team_a_score"]))
+    goals_b = float(str(preview["team_b_score"]))
+    if goals_a == goals_b or preview["team_a_probability"] == preview["team_b_probability"]:
+        return None
+    goal_leader = team_a if goals_a > goals_b else team_b
+    favorite = preview["favorite"]
+    if favorite == goal_leader:
+        return None
+    return f"{probability_label} favors {favorite}. The separate goal estimates give {goal_leader} more goals."
 
 
 def game_preview_outlook(
@@ -1878,10 +1897,13 @@ def render_matchup_summary_cards(
     col1, col2 = st.columns(2)
     cards = matchup_summary_card_data(team_a, team_b, prediction, power_context, power_ratings, trends)
     branding_contexts = matchup_branding_context(team_a, team_b, branding_registry)
+    win_odds_label = f"{power_context['probability_label']} win odds"
     for column, card in zip([col1, col2], cards, strict=True):
         with column:
             render_team_branding_header(card["Team"], branding_contexts[card["Team"]], favored=card["Team"] == favorite)
-            render_team_summary_card(card, favored=card["Team"] == favorite, color=team_colors[card["Team"]])
+            render_team_summary_card(
+                card, win_odds_label=win_odds_label, favored=card["Team"] == favorite, color=team_colors[card["Team"]]
+            )
 
 
 def matchup_summary_card_data(
@@ -1911,7 +1933,7 @@ def matchup_summary_card_data(
     return rows
 
 
-def render_team_summary_card(card: dict[str, str], *, favored: bool, color: str) -> None:
+def render_team_summary_card(card: dict[str, str], *, win_odds_label: str, favored: bool, color: str) -> None:
     border = color if favored else "#e5e7eb"
     label = "Favored" if favored else "Underdog"
     st.markdown(
@@ -1926,9 +1948,9 @@ def render_team_summary_card(card: dict[str, str], *, favored: bool, color: str)
             {card["Team"]}
           </div>
           <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.45rem;">
-            <div><span style="font-size:0.72rem;color:#6b7280;">Win Prob</span><br>
+            <div><span style="font-size:0.72rem;color:#6b7280;">{win_odds_label}</span><br>
               <strong>{card["Win Probability"]}</strong></div>
-            <div><span style="font-size:0.72rem;color:#6b7280;">Proj Goals</span><br>
+            <div><span style="font-size:0.72rem;color:#6b7280;">Estimated goals</span><br>
               <strong>{card["Projected Goals"]}</strong></div>
             <div><span style="font-size:0.72rem;color:#6b7280;">Power Rank</span><br>
               <strong>{card["Power Rank"]}</strong></div>
@@ -1954,7 +1976,7 @@ def render_projected_score_summary(
         <div style="border:1px solid #e5e7eb;border-radius:8px;padding:0.85rem 1rem;
                     background:#f9fafb;margin:0.5rem 0 0.8rem;">
           <div style="font-size:0.78rem;font-weight:700;color:#4b5563;text-transform:uppercase;
-                      letter-spacing:0.03rem;">Projected Score</div>
+                      letter-spacing:0.03rem;">Estimated goals by team</div>
           <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:baseline;margin-top:0.25rem;">
             <span style="color:{team_colors[team_a]};font-weight:750;overflow-wrap:anywhere;">
               {team_a}: {prediction.projected_team_a_goals:.1f}
@@ -1984,7 +2006,7 @@ def render_win_probability_bar(
     probabilities = matchup_probability_data(team_a, team_b, power_context)
     if probabilities.empty:
         return
-    st.markdown("**Win Probability**")
+    st.markdown(f"**{power_context['probability_label']} win odds**")
     st.altair_chart(matchup_probability_chart(probabilities, team_colors), use_container_width=True)
 
 
@@ -2008,7 +2030,7 @@ def matchup_probability_chart(probabilities: pd.DataFrame, team_colors: dict[str
         .mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
         .encode(
             y=alt.Y("Team:N", sort=ordered["Team"].tolist(), title=None),
-            x=alt.X("Probability:Q", title="Win Probability", axis=alt.Axis(format="%"), scale=alt.Scale(domain=[0, 1])),
+            x=alt.X("Probability:Q", title="Win odds", axis=alt.Axis(format="%"), scale=alt.Scale(domain=[0, 1])),
             color=alt.Color(
                 "Team:N",
                 scale=alt.Scale(domain=list(team_colors.keys()), range=list(team_colors.values())),
@@ -2016,7 +2038,7 @@ def matchup_probability_chart(probabilities: pd.DataFrame, team_colors: dict[str
             ),
             tooltip=[
                 alt.Tooltip("Team:N", title="Team"),
-                alt.Tooltip("Probability:Q", title="Win Probability", format=".1%"),
+                alt.Tooltip("Probability:Q", title="Win odds", format=".1%"),
             ],
         )
         .properties(height=120)
@@ -2030,7 +2052,7 @@ def render_projected_score_comparison(
     team_colors: dict[str, str],
 ) -> None:
     scores = projected_score_data(team_a, team_b, prediction)
-    st.markdown("**Projected Goals**")
+    st.markdown("**Estimated goals by team**")
     st.altair_chart(projected_score_chart(scores, team_colors), use_container_width=True)
 
 
@@ -2050,7 +2072,7 @@ def projected_score_chart(scores: pd.DataFrame, team_colors: dict[str, str]) -> 
         .mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
         .encode(
             y=alt.Y("Team:N", sort=ordered["Team"].tolist(), title=None),
-            x=alt.X("Projected Goals:Q", title="Projected Goals"),
+            x=alt.X("Projected Goals:Q", title="Estimated goals"),
             color=alt.Color(
                 "Team:N",
                 scale=alt.Scale(domain=list(team_colors.keys()), range=list(team_colors.values())),
@@ -2058,7 +2080,7 @@ def projected_score_chart(scores: pd.DataFrame, team_colors: dict[str, str]) -> 
             ),
             tooltip=[
                 alt.Tooltip("Team:N", title="Team"),
-                alt.Tooltip("Projected Goals:Q", title="Projected Goals", format=".1f"),
+                alt.Tooltip("Projected Goals:Q", title="Estimated goals", format=".1f"),
             ],
         )
         .properties(height=120)
@@ -2711,13 +2733,16 @@ def matchup_power_context(
     team_a_rating = power_rating_value(team_a_row)
     team_b_rating = power_rating_value(team_b_row)
 
+    policy = load_model_policy()
     team_a_probability = serving_power_probability(
         team_a, team_b, power_ratings,
+        policy=policy,
         scoring_environment_multiplier=scoring_environment_multiplier,
     )
     team_b_probability = 1.0 - team_a_probability
 
     return {
+        "probability_label": policy.probability_label,
         "team_a_rating": team_a_rating,
         "team_b_rating": team_b_rating,
         "team_a_rank": power_rank_value(team_a_row),

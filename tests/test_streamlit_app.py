@@ -758,6 +758,32 @@ def test_matchup_summary_card_data_includes_both_teams() -> None:
     assert cards[0]["Recent Form"] == "Surging"
 
 
+@pytest.mark.parametrize(
+    "odds,goals,favorite,goal_leader",
+    [
+        (("79.0%", "21.0%"), ("8.2", "8.4"), "Suffield 14U Blue", "Agawam 14U"),
+        (("21.0%", "79.0%"), ("8.4", "8.2"), "Agawam 14U", "Suffield 14U Blue"),
+        (("79.0%", "21.0%"), ("8.4", "8.2"), "Suffield 14U Blue", None),
+        (("79.0%", "21.0%"), ("8.2", "8.2"), "Suffield 14U Blue", None),
+        (("50.0%", "50.0%"), ("8.2", "8.4"), "Suffield 14U Blue", None),
+    ],
+    ids=["first-team-favored", "second-team-favored", "agreement", "displayed-goals-tie", "displayed-odds-tie"],
+)
+def test_matchup_forecast_disagreement_uses_displayed_odds_and_goals(odds, goals, favorite, goal_leader):
+    preview = {
+        "team_a_probability": odds[0],
+        "team_b_probability": odds[1],
+        "team_a_score": goals[0],
+        "team_b_score": goals[1],
+        "favorite": favorite,
+    }
+    note = dashboard.matchup_forecast_disagreement("Suffield 14U Blue", "Agawam 14U", preview, "Adaptive V5")
+    if goal_leader is None:
+        assert note is None
+    else:
+        assert note == f"Adaptive V5 favors {favorite}. The separate goal estimates give {goal_leader} more goals."
+
+
 def test_game_preview_data_is_deterministic_and_fan_friendly() -> None:
     class Prediction:
         confidence_level = "high"
