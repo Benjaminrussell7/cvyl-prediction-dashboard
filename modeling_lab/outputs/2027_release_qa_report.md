@@ -1,10 +1,10 @@
-# 2027 release readiness — local QA, December 19, 2026
+# 2027 release QA — December 19, 2026
 
-**Result:** local end-to-end QA passed; production publication and verification
-are still pending. No Git commits, pushes, production deploys, or workflow
-activation were performed during QA.
+**Result.** Local end-to-end QA and the production smoke test passed for U12
+and U14. The dashboard metrics correction and the Model Insights reload fix
+are live. Scheduled refresh remains a separate release task.
 
-## Release contents
+## Initial release candidate
 
 - Shared serving policy: Adaptive V5 win probabilities, unchanged current
   score projection. Power V4 remains a manual probability rollback option.
@@ -49,10 +49,12 @@ The regression suite includes independent refresh publication, stale/missing
 season handling, actual isolated Git staging, immutable pregame forecast
 snapshots and league-specific scoring/retention reviews. Neither league's
 failure can publish its incomplete files or block verified data from the
-other. The real 2027 site and cloud runtime have not been verified; these
-synthetic QA games are not prospective evidence.
+other. These local scenarios used synthetic 2027 games. The live verification
+below covers the 2026 historical data served by Streamlit.
 
-## Remaining production checklist (not yet run)
+## Production checklist from initial local QA
+
+The status at publication is recorded under Live production verification.
 
 1. Confirm the Streamlit Cloud app's configured repository, branch and entry
    point; the local working branch is `promote-power-v4`. Cached
@@ -73,9 +75,8 @@ synthetic QA games are not prospective evidence.
    policy. Never automatically promote or roll back based on retrospective
    results or synthetic QA.
 
-Existing Streamlit `use_container_width` deprecation warnings are non-blocking
-in the tested local version; the cloud deployment and its Python/dependency
-versions still require a live smoke check.
+Existing Streamlit `use_container_width` deprecation warnings were
+non-blocking in the tested local version.
 
 ## Post-checkpoint production reconciliation — December 19, 2026
 
@@ -106,10 +107,42 @@ each age group. The earlier synthetic 2027 QA remains valid for the
 unchanged serving code; these final smoke checks use the updated 2026 U12
 tables. No UI or model-policy code was changed during this reconciliation.
 
-The owner must commit the reviewed reconciliation and merge the exact
-remote tip, keeping the release tree because it intentionally supersedes
-all remote-only generated CSV changes. A normal fast-forward push to
-`main` must be refused if a newer, unreviewed remote tip appears. There
-is no need to force push or drop the October commit history. The live
-Streamlit branch/configuration and production runtime are still
-unverified; deployment is pending owner Git operations.
+The reconciled release reached `main` at `8417b6c`, before the two dashboard
+commits below.
+
+## Live production verification — December 19, 2026
+
+Both commits were pushed to `main` and their changes were observed on the
+[live CVYL dashboard](https://cvyl-prediction-dashboard.streamlit.app/).
+
+| Commit | Change |
+| --- | --- |
+| `850c5bf1b1c4fa18cc384db7dda43fd7091e179d` | Correct Adaptive V5 dashboard metrics |
+| `a76073131674745d7df93adeb953f23060cb2a78` | Keep Model Insights current after Streamlit reloads |
+
+The first deployment showed the correct Home metrics and exposed a
+`TypeError` on Model Insights. Local testing reproduced the error with a
+cached pre-update dashboard module. The follow-up fix passed all 422 local
+tests, including reload regression checks for both leagues. Both leagues
+then rendered successfully on [live Model Insights](https://cvyl-prediction-dashboard.streamlit.app/Model_Insights).
+
+The dashboard opened in U12 by default and switched to U14. Home showed
+Adaptive V5 accuracy and Brier score for each league. Model Insights showed
+Adaptive V5 and its Power V4 baseline on the same 2026 historical replay.
+Both pages identified the sample as historical.
+
+| League | Replay games | Adaptive V5 accuracy | V5 Brier | Power V4 accuracy | V4 Brier |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| U12 | 221 | 74.5% | 0.170 | 73.6% | 0.184 |
+| U14 | 207 | 74.0% | 0.177 | 69.9% | 0.188 |
+
+| Live smoke check | U12 | U14 |
+| --- | --- | --- |
+| Home and Matchup Predictor | Passed. Selecting Belchertown 12U against Agawam 12U updated win probabilities to 45.6% Agawam and 54.4% Belchertown, with projected goals of 6.3 and 7.1. | Passed. Selecting Avon 14U against Agawam 14U updated win probabilities to 47.7% Agawam and 52.3% Avon, with projected goals of 8.3 and 5.8. |
+| Team Deep Dive | Passed. Agawam 12U profile, trends, and recent results rendered. | Passed. Agawam 14U profile, trends, and recent results rendered. |
+| Rankings & Ratings | Passed. Rankings table and rating charts rendered for U12. | Passed. Rankings table and rating charts rendered for U14. |
+| Model Insights | Passed. The 221-game V5/V4 comparison rendered after the fix. | Passed. The 207-game V5/V4 comparison rendered after the fix. |
+| Tournament Simulator | Passed. The saved eight-team U12 playoff example ran and displayed championship odds. | Passed. The saved eight-team hypothetical U14 bracket ran and displayed championship odds. |
+
+Scheduled refresh verification and activation were deferred. No refresh
+workflow run or configuration change was made during the live smoke test.
