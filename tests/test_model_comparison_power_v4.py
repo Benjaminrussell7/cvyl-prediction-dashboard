@@ -66,6 +66,10 @@ def test_model_comparison_power_v4_rows_summary_and_calibration_are_valid() -> N
         "power_v3_recency_win_probability",
         "power_v4_predicted_winner",
         "power_v4_win_probability",
+        "power_v4_home_prior_games",
+        "power_v4_away_prior_games",
+        "power_v4_min_prior_games",
+        "power_v4_reliability_bucket",
         "power_v3_recency_correct",
         "power_v4_correct",
         "power_v3_recency_predicted_margin",
@@ -79,6 +83,27 @@ def test_model_comparison_power_v4_rows_summary_and_calibration_are_valid() -> N
     assert 0 <= summary.iloc[0]["power_v4_brier_score"] <= 1
     assert 0 <= summary.iloc[0]["power_v4_log_loss"]
     assert list(calibration["bucket"]) == ["50-55%", "55-60%", "60-65%", "65-70%", "70-75%", "75%+"]
+
+
+def test_model_comparison_power_v4_tracks_only_prior_game_counts() -> None:
+    comparison, _, _ = build_model_comparison_power_v4_outputs(
+        pd.DataFrame(
+            [
+                _game("game-1", "2026-04-10", "Avon", "Canton", 10, 5),
+                _game("game-2", "2026-04-12", "Avon", "Granby", 8, 4),
+                _game("game-3", "2026-04-14", "Granby", "Canton", 5, 6),
+            ]
+        )
+    )
+
+    assert comparison["power_v4_home_prior_games"].tolist() == [0, 1, 1]
+    assert comparison["power_v4_away_prior_games"].tolist() == [0, 0, 1]
+    assert comparison["power_v4_min_prior_games"].tolist() == [0, 0, 1]
+    assert comparison["power_v4_reliability_bucket"].tolist() == [
+        "0 prior games",
+        "0 prior games",
+        "1-2 prior games",
+    ]
 
 
 def test_model_comparison_power_v4_preserves_existing_v3_outputs() -> None:

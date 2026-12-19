@@ -1,15 +1,18 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
+from random import Random
 from typing import Any
 
 import pandas as pd
 import yaml
 
 from cvyl_scraper.export import export_csv
-from cvyl_scraper.probability_calibration import calibrated_power_v4_probability
+from cvyl_scraper.power_rating_context import find_power_rating_row, power_rating_value
+from cvyl_scraper.model_policy import ModelPolicy, load_model_policy, serving_power_probability
 
 
 DEFAULT_COMPETITION_SIMULATION_CSV = "data/processed/cvyl_competition_simulation.csv"
@@ -18,7 +21,6 @@ VALID_COMPETITION_TYPES = {"playoffs", "tournament"}
 DEFAULT_GAME_FORMAT = "standard"
 DEFAULT_GAME_MINUTES = 48
 DEFAULT_SCORING_ENVIRONMENT_MULTIPLIER = 1.0
-POWER_RATING_COLUMNS = ["power_rating_v4", "power_rating_v3_recency"]
 
 COMPETITION_SIMULATION_COLUMNS = [
     "competition_name",
@@ -44,6 +46,7 @@ COMPETITION_SUMMARY_COLUMNS = [
     "round_advancement_probabilities",
     "expected_advancement_round",
     "most_likely_finalist",
+    "finalist_probability",
 ]
 
 
@@ -53,6 +56,8 @@ class MatchupConfig:
     team_a: str
     team_b: str
     completed_winner: str | None = None
+    team_a_source: str | None = None
+    team_b_source: str | None = None
 
 
 @dataclass(frozen=True)
@@ -112,6 +117,8 @@ def competition_config_to_dict(config: CompetitionConfig) -> dict[str, Any]:
                             "team_a": matchup.team_a,
                             "team_b": matchup.team_b,
                             "completed_winner": matchup.completed_winner,
+                            "team_a_source": matchup.team_a_source,
+                            "team_b_source": matchup.team_b_source,
                         }.items()
                         if value is not None
                     }
@@ -192,37 +199,47 @@ def validate_builder_inputs(
 def build_seeded_bracket_rounds(seeded_teams: list[tuple[str, int]]) -> list[BracketRoundConfig]:
     ordered = sorted(seeded_teams, key=lambda item: (item[1], item[0]))
     teams = [team for team, _seed in ordered]
+    if len(teams) < 2:
+        raise ValueError("at least two teams are required.")
     rounds: list[BracketRoundConfig] = []
-    first_round_matchups = [
-        MatchupConfig(
-            matchup_id=f"r1_m{index + 1}",
-            team_a=teams[index],
-            team_b=teams[-(index + 1)],
-        )
-        for index in range(len(teams) // 2)
-    ]
-    rounds.append(BracketRoundConfig(name=round_name_for_matchups(len(first_round_matchups)), matchups=first_round_matchups))
+    slots: list[tuple[str, str | None]] = [(team, None) for team in teams]
+    main_size = 2 ** (len(teams).bit_length() - 1)
+    play_in_count = len(teams) - main_size
+    if play_in_count:
+        bye_count = main_size - play_in_count
+        play_ins = [
+            MatchupConfig(f"r1_m{i + 1}", teams[bye_count + i], teams[-i - 1])
+            for i in range(play_in_count)
+        ]
+        rounds.append(BracketRoundConfig("Play-in", play_ins))
+        slots = slots[:bye_count] + [_winner_slot(matchup) for matchup in play_ins]
 
-    matchup_count = len(first_round_matchups) // 2
-    round_index = 2
-    while matchup_count >= 1:
-        representative_teams = teams[: max(2, matchup_count * 2)]
+    while len(slots) >= 2:
+        round_index = len(rounds) + 1
+        matchup_count = len(slots) // 2
         matchups = [
             MatchupConfig(
                 matchup_id=f"r{round_index}_m{index + 1}",
-                team_a=representative_teams[index],
-                team_b=representative_teams[-(index + 1)],
+                team_a=slots[index][0],
+                team_b=slots[-index - 1][0],
+                team_a_source=slots[index][1],
+                team_b_source=slots[-index - 1][1],
             )
             for index in range(matchup_count)
         ]
         rounds.append(BracketRoundConfig(name=round_name_for_matchups(matchup_count), matchups=matchups))
-        matchup_count //= 2
-        round_index += 1
+        slots = [_winner_slot(matchup) for matchup in matchups]
     return rounds
 
 
+def _winner_slot(matchup: MatchupConfig) -> tuple[str, str]:
+    return f"Winner of {matchup.matchup_id}", matchup.matchup_id
+
+
 def round_name_for_matchups(matchup_count: int) -> str:
-    if matchup_count >= 4:
+    if matchup_count > 4:
+        return f"Round of {matchup_count * 2}"
+    if matchup_count == 4:
         return "Quarterfinals"
     if matchup_count == 2:
         return "Semifinals"
@@ -239,6 +256,8 @@ def competition_config_from_dict(payload: dict[str, Any]) -> CompetitionConfig:
                     team_a=str(matchup.get("team_a", "")).strip(),
                     team_b=str(matchup.get("team_b", "")).strip(),
                     completed_winner=_optional_text(matchup.get("completed_winner")),
+                    team_a_source=_optional_text(matchup.get("team_a_source")),
+                    team_b_source=_optional_text(matchup.get("team_b_source")),
                 )
                 for matchup in round_payload.get("matchups", []) or []
             ],
@@ -273,8 +292,8 @@ def validate_competition_config(config: CompetitionConfig) -> None:
         raise ValueError("division_name is required.")
     if len(set(config.teams)) != len(config.teams):
         raise ValueError("teams must be unique.")
-    if not config.teams:
-        raise ValueError("at least one team is required.")
+    if len(config.teams) < 2:
+        raise ValueError("at least two teams are required.")
     if config.game_minutes <= 0:
         raise ValueError("game_minutes must be positive.")
     if config.scoring_environment_multiplier <= 0:
@@ -286,31 +305,117 @@ def validate_competition_config(config: CompetitionConfig) -> None:
         raise ValueError(f"seeds include unknown teams: {sorted(unknown_seed_teams)}")
 
     matchup_ids: set[str] = set()
+    entered_teams: set[str] = set()
+    completed: dict[str, str] = {}
+    previous_round: list[MatchupConfig] = []
     if not config.bracket_rounds:
         raise ValueError("at least one bracket_round is required.")
+    if len(config.bracket_rounds[-1].matchups) != 1:
+        raise ValueError("a single-elimination bracket must end with one championship matchup.")
+    if len({round_.name for round_ in config.bracket_rounds}) != len(config.bracket_rounds):
+        raise ValueError("bracket round names must be unique.")
     for bracket_round in config.bracket_rounds:
         if not bracket_round.name:
             raise ValueError("each bracket round requires a name.")
         if not bracket_round.matchups:
             raise ValueError(f"round {bracket_round.name} requires at least one matchup.")
+        sources = bracket_round_sources(bracket_round, previous_round)
+        consumed_sources = [source for pair in sources.values() for source in pair if source]
+        if Counter(consumed_sources) != Counter(matchup.matchup_id for matchup in previous_round):
+            raise ValueError(
+                f"Round {bracket_round.name} must advance every prior matchup winner exactly once. "
+                "Rebuild incomplete legacy brackets with the seeded builder."
+            )
         for matchup in bracket_round.matchups:
             if not matchup.matchup_id:
                 raise ValueError("each matchup requires matchup_id.")
             if matchup.matchup_id in matchup_ids:
                 raise ValueError(f"duplicate matchup_id: {matchup.matchup_id}")
             matchup_ids.add(matchup.matchup_id)
-            for team in [matchup.team_a, matchup.team_b]:
+            resolved = []
+            for team, source in zip((matchup.team_a, matchup.team_b), sources[matchup.matchup_id]):
+                if source is not None:
+                    if team not in team_set and not team.casefold().startswith("winner of "):
+                        raise ValueError(f"matchup {matchup.matchup_id} includes unknown team: {team}")
+                    resolved.append(completed.get(source))
+                    continue
                 if team not in team_set:
                     raise ValueError(f"matchup {matchup.matchup_id} includes unknown team: {team}")
-            if matchup.team_a == matchup.team_b:
-                raise ValueError(f"matchup {matchup.matchup_id} cannot contain the same team twice.")
-            if matchup.completed_winner is not None and matchup.completed_winner not in {
-                matchup.team_a,
-                matchup.team_b,
-            }:
-                raise ValueError(
-                    f"completed_winner for {matchup.matchup_id} must be one of the matchup teams."
-                )
+                if team in entered_teams:
+                    raise ValueError(f"team {team} enters the bracket more than once.")
+                entered_teams.add(team)
+                resolved.append(team)
+            if matchup.completed_winner is not None:
+                if None in resolved or matchup.completed_winner not in resolved:
+                    raise ValueError(
+                        f"completed_winner for {matchup.matchup_id} requires both resolved matchup teams."
+                    )
+                completed[matchup.matchup_id] = matchup.completed_winner
+        previous_round = bracket_round.matchups
+    if entered_teams != team_set:
+        raise ValueError("every configured team must enter the bracket exactly once.")
+
+
+def bracket_round_sources(
+    current: BracketRoundConfig, previous: list[MatchupConfig]
+) -> dict[str, tuple[str | None, str | None]]:
+    """Use explicit feeder IDs; infer mirrored pairing for complete legacy rounds."""
+    previous_ids = [matchup.matchup_id for matchup in previous]
+    explicit = any(
+        matchup.team_a_source or matchup.team_b_source
+        or matchup.team_a.casefold().startswith("winner of ")
+        or matchup.team_b.casefold().startswith("winner of ")
+        for matchup in current.matchups
+    )
+    legacy = not explicit and bool(previous) and len(previous) == 2 * len(current.matchups)
+    result = {}
+    for index, matchup in enumerate(current.matchups):
+        if legacy:
+            result[matchup.matchup_id] = (previous_ids[index], previous_ids[-index - 1])
+        else:
+            result[matchup.matchup_id] = (
+                _source_id(matchup.team_a, matchup.team_a_source, previous_ids),
+                _source_id(matchup.team_b, matchup.team_b_source, previous_ids),
+            )
+    return result
+
+
+def _source_id(slot: str, explicit: str | None, previous_ids: list[str]) -> str | None:
+    source = explicit
+    if source is None and slot.casefold().startswith("winner of "):
+        source = slot[len("winner of "):].strip()
+        numbered = re.fullmatch(r"(?:prior matchup\s+)?(\d+)", source, flags=re.IGNORECASE)
+        if numbered:
+            index = int(numbered.group(1)) - 1
+            source = previous_ids[index] if 0 <= index < len(previous_ids) else source
+    if source is not None and source not in previous_ids:
+        raise ValueError(f"Bracket slot references unknown prior matchup: {source}")
+    return source
+
+
+def _bracket_path(config: CompetitionConfig):
+    previous: list[MatchupConfig] = []
+    for bracket_round in config.bracket_rounds:
+        sources = bracket_round_sources(bracket_round, previous)
+        for matchup in bracket_round.matchups:
+            yield bracket_round.name, matchup, sources[matchup.matchup_id]
+        previous = bracket_round.matchups
+
+
+def _resolve_simulated_matchup(
+    matchup: MatchupConfig,
+    sources: tuple[str | None, str | None],
+    winners: dict[str, str],
+) -> MatchupConfig:
+    source_a, source_b = sources
+    return MatchupConfig(
+        matchup.matchup_id,
+        winners[source_a] if source_a else matchup.team_a,
+        winners[source_b] if source_b else matchup.team_b,
+        matchup.completed_winner,
+        source_a,
+        source_b,
+    )
 
 
 def build_competition_simulation(
@@ -319,14 +424,17 @@ def build_competition_simulation(
     *,
     simulations: int = 1000,
     random_seed: int = 42,
+    policy: ModelPolicy | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
+    policy = policy or load_model_policy()
     validate_competition_config(config)
-    deterministic_rows, expected_winners = deterministic_competition_advancement(config, power_ratings)
+    deterministic_rows, expected_winners = deterministic_competition_advancement(config, power_ratings, policy=policy)
     monte_carlo = monte_carlo_competition_advancement(
         config,
         power_ratings,
         simulations=simulations,
         random_seed=random_seed,
+        policy=policy,
     )
     summary = build_competition_summary(config, deterministic_rows, expected_winners, monte_carlo)
     return deterministic_rows, summary
@@ -335,32 +443,36 @@ def build_competition_simulation(
 def deterministic_competition_advancement(
     config: CompetitionConfig,
     power_ratings: pd.DataFrame,
+    *,
+    policy: ModelPolicy | None = None,
 ) -> tuple[pd.DataFrame, dict[str, str]]:
+    policy = policy or load_model_policy()
     rows: list[dict[str, object]] = []
     expected_winners: dict[str, str] = {}
-    for bracket_round in config.bracket_rounds:
-        for matchup in bracket_round.matchups:
-            probability = matchup_win_probability(config, matchup.team_a, matchup.team_b, power_ratings)
-            expected_winner = matchup.completed_winner or (
-                matchup.team_a if probability >= 0.5 else matchup.team_b
-            )
-            expected_winners[matchup.matchup_id] = expected_winner
-            rows.append(
-                {
-                    "competition_name": config.competition_name,
-                    "division_name": config.division_name,
-                    "round": bracket_round.name,
-                    "matchup_id": matchup.matchup_id,
-                    "team_a": matchup.team_a,
-                    "team_b": matchup.team_b,
-                    "team_a_win_probability": probability,
-                    "team_b_win_probability": 1.0 - probability,
-                    "expected_winner": expected_winner,
-                    "completed_winner": matchup.completed_winner,
-                    "upset_likelihood": upset_likelihood(config, matchup, probability),
-                    "note": missing_team_note(matchup.team_a, matchup.team_b, power_ratings),
-                }
-            )
+    validate_competition_config(config)
+    for round_name, original_matchup, sources in _bracket_path(config):
+        matchup = _resolve_simulated_matchup(original_matchup, sources, expected_winners)
+        probability = matchup_win_probability(config, matchup.team_a, matchup.team_b, power_ratings, policy=policy)
+        expected_winner = matchup.completed_winner or (
+            matchup.team_a if probability >= 0.5 else matchup.team_b
+        )
+        expected_winners[matchup.matchup_id] = expected_winner
+        rows.append(
+            {
+                "competition_name": config.competition_name,
+                "division_name": config.division_name,
+                "round": round_name,
+                "matchup_id": matchup.matchup_id,
+                "team_a": matchup.team_a,
+                "team_b": matchup.team_b,
+                "team_a_win_probability": probability,
+                "team_b_win_probability": 1.0 - probability,
+                "expected_winner": expected_winner,
+                "completed_winner": matchup.completed_winner,
+                "upset_likelihood": upset_likelihood(config, matchup, probability),
+                "note": missing_team_note(matchup.team_a, matchup.team_b, power_ratings),
+            }
+        )
     return pd.DataFrame(rows, columns=COMPETITION_SIMULATION_COLUMNS), expected_winners
 
 
@@ -369,13 +481,13 @@ def matchup_win_probability(
     team_a: str,
     team_b: str,
     power_ratings: pd.DataFrame,
+    *,
+    policy: ModelPolicy | None = None,
 ) -> float:
-    team_a_rating = team_power_rating(team_a, power_ratings)
-    team_b_rating = team_power_rating(team_b, power_ratings)
-    if team_a_rating is None or team_b_rating is None:
-        return 0.5
-    difference = (team_a_rating - team_b_rating) * config.scoring_environment_multiplier
-    return calibrated_power_v4_probability(difference)
+    return serving_power_probability(
+        team_a, team_b, power_ratings, policy=policy,
+        scoring_environment_multiplier=config.scoring_environment_multiplier,
+    )
 
 
 def monte_carlo_competition_advancement(
@@ -384,39 +496,37 @@ def monte_carlo_competition_advancement(
     *,
     simulations: int = 1000,
     random_seed: int = 42,
+    policy: ModelPolicy | None = None,
 ) -> pd.DataFrame:
+    policy = policy or load_model_policy()
     if simulations <= 0:
         raise ValueError("simulations must be positive.")
-    generator = pd.Series(range(simulations)).sample(frac=1.0, random_state=random_seed).reset_index(drop=True)
-    # Use pandas' deterministic sampling only to derive a stable stream seed order, then simple LCG.
-    state = int(generator.iloc[0]) + random_seed + 1
+    validate_competition_config(config)
+    generator = Random(random_seed)
     rows: list[dict[str, object]] = []
-    round_names = [round_config.name for round_config in config.bracket_rounds]
+    path = list(_bracket_path(config))
+    probabilities: dict[tuple[str, str], float] = {}
     for simulation_index in range(simulations):
-        winners_by_round: dict[str, list[str]] = {name: [] for name in round_names}
-        champion = ""
-        for bracket_round in config.bracket_rounds:
-            for matchup in bracket_round.matchups:
-                probability = matchup_win_probability(config, matchup.team_a, matchup.team_b, power_ratings)
-                if matchup.completed_winner:
-                    winner = matchup.completed_winner
-                else:
-                    state = (1103515245 * state + 12345) % (2**31)
-                    draw = state / float(2**31)
-                    winner = matchup.team_a if draw <= probability else matchup.team_b
-                winners_by_round[bracket_round.name].append(winner)
-                champion = winner
-        for round_name, winners in winners_by_round.items():
-            for winner in winners:
-                rows.append(
-                    {
-                        "simulation": simulation_index,
-                        "round": round_name,
-                        "team": winner,
-                        "advanced": True,
-                        "champion": winner == champion and round_name == round_names[-1],
-                    }
-                )
+        winners: dict[str, str] = {}
+        for index, (round_name, original_matchup, sources) in enumerate(path):
+            matchup = _resolve_simulated_matchup(original_matchup, sources, winners)
+            pair = (matchup.team_a, matchup.team_b)
+            if pair not in probabilities:
+                probabilities[pair] = matchup_win_probability(config, *pair, power_ratings, policy=policy)
+            winner = matchup.completed_winner or (
+                matchup.team_a if generator.random() < probabilities[pair] else matchup.team_b
+            )
+            winners[matchup.matchup_id] = winner
+            rows.append({
+                "simulation": simulation_index,
+                "round": round_name,
+                "team": winner,
+                "advanced": True,
+                "champion": index == len(path) - 1,
+                "matchup_id": matchup.matchup_id,
+                "team_a": matchup.team_a,
+                "team_b": matchup.team_b,
+            })
     return pd.DataFrame(rows)
 
 
@@ -428,11 +538,19 @@ def build_competition_summary(
 ) -> pd.DataFrame:
     del expected_winners
     final_round = config.bracket_rounds[-1].name
-    finalist_counts = (
-        monte_carlo[monte_carlo["round"] == final_round]["team"].value_counts(normalize=True)
-        if not monte_carlo.empty
-        else pd.Series(dtype=float)
-    )
+    finalists: tuple[str, ...] = ()
+    finalist_counts: Counter[str] = Counter()
+    final_game_count = 0
+    if not monte_carlo.empty:
+        final_games = monte_carlo[monte_carlo["round"] == final_round]
+        final_game_count = len(final_games)
+        finalist_counts.update(final_games["team_a"])
+        finalist_counts.update(final_games["team_b"])
+        finalist_pairs = Counter(
+            tuple(sorted((a, b))) for a, b in zip(final_games["team_a"], final_games["team_b"])
+        )
+        if finalist_pairs:
+            finalists = min(finalist_pairs, key=lambda pair: (-finalist_pairs[pair], pair))
     champion_counts = (
         monte_carlo[monte_carlo["champion"]]["team"].value_counts(normalize=True)
         if not monte_carlo.empty
@@ -451,9 +569,8 @@ def build_competition_summary(
                 "championship_probability": float(champion_counts.get(team, 0.0)),
                 "round_advancement_probabilities": round_probabilities.get(team, ""),
                 "expected_advancement_round": deterministic_advancement.get(team, ""),
-                "most_likely_finalist": bool(finalist_counts.get(team, 0.0) == finalist_counts.max())
-                if not finalist_counts.empty
-                else False,
+                "most_likely_finalist": team in finalists,
+                "finalist_probability": finalist_counts[team] / final_game_count if final_game_count else 0.0,
             }
         )
     return pd.DataFrame(rows, columns=COMPETITION_SUMMARY_COLUMNS).sort_values(
@@ -507,19 +624,7 @@ def missing_team_note(team_a: str, team_b: str, power_ratings: pd.DataFrame) -> 
 
 
 def team_power_rating(team: str, power_ratings: pd.DataFrame) -> float | None:
-    if power_ratings.empty or "team" not in power_ratings.columns:
-        return None
-    matches = power_ratings[power_ratings["team"].astype(str) == team]
-    if matches.empty:
-        return None
-    row = matches.iloc[0]
-    for rating_column in POWER_RATING_COLUMNS:
-        if rating_column not in power_ratings.columns:
-            continue
-        value = pd.to_numeric(row[rating_column], errors="coerce")
-        if pd.notna(value):
-            return float(value)
-    return None
+    return power_rating_value(find_power_rating_row(power_ratings, team))
 
 
 def export_competition_simulation(

@@ -11,9 +11,11 @@ import pandas as pd
 import streamlit as st
 
 from cvyl_scraper import club_branding
+from cvyl_scraper.league_scope import AGE_GROUPS
 from cvyl_scraper.explanations import generate_matchup_explanation
 from cvyl_scraper.prediction import format_matchup_prediction, predict_matchup
-from cvyl_scraper.probability_calibration import calibrated_power_v4_probability
+from cvyl_scraper.power_rating_context import power_rating_value, power_rank_value
+from cvyl_scraper.model_policy import load_model_policy, serving_power_probability
 from cvyl_scraper.team_matching import normalize_team_key, resolve_team_name
 
 
@@ -34,9 +36,42 @@ LOGGER = logging.getLogger(__name__)
 EASTERN_TIME = ZoneInfo("America/New_York")
 
 
+AGE_GROUP_KEY = "cvyl_age_group"
+
+
+def selected_age_group() -> str:
+    """Resolve the league from this user's session, never from process globals."""
+    group = st.session_state.get(AGE_GROUP_KEY, "u12")
+    return group if group in AGE_GROUPS else "u12"
+
+
+def scoped_directory(base: Path) -> Path:
+    return base / "u14" if selected_age_group() == "u14" else base
+
+
+def scope_key(key: str) -> str:
+    """Keep legacy U12 keys; isolate age-sensitive U14 widgets and state."""
+    return f"u14::{key}" if selected_age_group() == "u14" else key
+
+
+def render_age_group_selector() -> None:
+    # This widget belongs to the navigation entrypoint, not to an individual
+    # page. Streamlit therefore keeps it alive on every page and rerun.
+    st.sidebar.radio(
+        "Age group",
+        list(AGE_GROUPS),
+        index=list(AGE_GROUPS).index(selected_age_group()),
+        format_func=AGE_GROUPS.__getitem__,
+        horizontal=True,
+        key=AGE_GROUP_KEY,
+    )
+
+
 @st.cache_data
-def _read_csv(filename: str, modified_ns: int) -> pd.DataFrame:
-    path = PROCESSED / filename
+def _read_csv(csv_path: str, modified_ns: int) -> pd.DataFrame:
+    # Include the full path in the cache key: equally named U12/U14 CSVs
+    # may have identical modification times.
+    path = Path(csv_path)
     if not path.exists():
         return pd.DataFrame()
     frame = pd.read_csv(path)
@@ -45,9 +80,9 @@ def _read_csv(filename: str, modified_ns: int) -> pd.DataFrame:
 
 
 def load_csv(filename: str) -> pd.DataFrame:
-    path = PROCESSED / filename
+    path = scoped_directory(PROCESSED) / filename
     modified_ns = path.stat().st_mtime_ns if path.exists() else 0
-    return _read_csv(filename, modified_ns)
+    return _read_csv(str(path.resolve()), modified_ns)
 
 
 def load_dashboard_data() -> dict[str, pd.DataFrame]:
@@ -316,7 +351,7 @@ def hex_to_rgba(color: str, alpha: float) -> str:
     return f"rgba({red}, {green}, {blue}, {max(0.0, min(1.0, alpha)):.2f})"
 
 
-def configure_page(title: str = "CVYL U12 Boys Prediction Dashboard") -> None:
+def configure_page(title: str = "CVYL Boys Prediction Dashboard") -> None:
     st.set_page_config(page_title=title, layout="wide")
 
 
@@ -328,8 +363,29 @@ def has_core_data(data: dict[str, pd.DataFrame]) -> bool:
     )
 
 
-def render_missing_core_data_warning() -> None:
-    st.warning("Missing core processed CSVs. Run the scraper/model pipeline before using the dashboard.")
+def has_schedule_only(data: dict[str, pd.DataFrame]) -> bool:
+    games = data.get("games", pd.DataFrame())
+    return not games.empty and "status" in games and games["status"].eq("scheduled").all()
+
+
+def render_missing_core_data_warning(data: dict[str, pd.DataFrame] | None = None) -> None:
+    if data is not None and has_schedule_only(data):
+        st.info("The new season's schedule is loaded. Ratings, rankings and matchup previews will appear as final scores are reported.")
+        return
+    st.warning(f"Missing core processed CSVs for {AGE_GROUPS[selected_age_group()]}. Run the corresponding scraper/model pipeline before using the dashboard.")
+
+
+def render_preseason_dashboard(data: dict[str, pd.DataFrame]) -> None:
+    """A verified schedule is useful even before any teams have a rating."""
+    render_summary_cards(data["games"], data["ratings"], data["model_comparison_summary"])
+    render_missing_core_data_warning(data)
+    st.subheader("Upcoming Matchups")
+    schedule = data["games"][["game_date", "game_time", "home_team", "away_team"]].copy()
+    schedule = schedule.sort_values(["game_date", "game_time"], na_position="last")
+    schedule = schedule.rename(columns={
+        "game_date": "Date", "game_time": "Time", "home_team": "Home", "away_team": "Away",
+    })
+    st.dataframe(schedule, hide_index=True, use_container_width=True)
 
 
 def main() -> None:
@@ -346,9 +402,11 @@ def main() -> None:
             position="sidebar",
             expanded=True,
         )
+        render_age_group_selector()
         page.run()
         return
 
+    render_age_group_selector()
     render_home_page()
 
 
@@ -356,11 +414,14 @@ def render_home_page() -> None:
     data = load_dashboard_data()
     log_model_comparison_summary(data["model_comparison_summary"])
 
-    st.title("CVYL U12 Boys Prediction Dashboard")
+    st.title(f"CVYL {AGE_GROUPS[selected_age_group()]} Prediction Dashboard")
     render_data_freshness()
 
     if not has_core_data(data):
-        render_missing_core_data_warning()
+        if has_schedule_only(data):
+            render_preseason_dashboard(data)
+        else:
+            render_missing_core_data_warning(data)
         return
 
     render_summary_cards(data["games"], data["ratings"], data["model_comparison_summary"])
@@ -393,12 +454,16 @@ def render_home_page() -> None:
 
 
 def render_data_freshness() -> None:
-    games_path = PROCESSED / "cvyl_games.csv"
+    games_path = scoped_directory(PROCESSED) / "cvyl_games.csv"
     if games_path.exists():
         modified = format_eastern_timestamp(datetime.fromtimestamp(games_path.stat().st_mtime))
     else:
         modified = "Unavailable"
 
+    games = load_csv("cvyl_games.csv")
+    seasons = sorted(games["season"].dropna().astype(str).unique()) if "season" in games else []
+    if seasons:
+        st.caption(f"{AGE_GROUPS[selected_age_group()]} • Season data: {', '.join(seasons)}")
     st.caption(f"Latest `cvyl_games.csv` update: **{modified}**")
     st.caption(
         "Predictions and rankings are based only on scores currently reported on CVYL.org. "
@@ -420,18 +485,24 @@ def render_summary_cards(
 ) -> None:
     completed_games = int((games["status"] == "completed").sum()) if "status" in games else 0
     total_teams = len(ratings)
-    accuracy = metric_value(model_comparison_summary, POWER_ACCURACY_KEY, percentage=True)
-    brier_score = metric_value(model_comparison_summary, POWER_BRIER_KEY)
+    has_backtest = comparison_has_observations(model_comparison_summary)
+    accuracy = metric_value(model_comparison_summary, POWER_ACCURACY_KEY, percentage=True) if has_backtest else "N/A"
+    brier_score = metric_value(model_comparison_summary, POWER_BRIER_KEY) if has_backtest else "N/A"
 
     st.divider()
     st.subheader("At a Glance")
-    st.caption("Power Rating is the primary prediction model. ELO is retained as supporting context.")
+    policy = load_model_policy()
+    promoted = policy.probability_model != "power_v4"
+    st.caption(
+        f"{policy.probability_label} is the primary prediction model; historical accuracy and Brier shown are V4."
+        if promoted else "Power Rating is the primary prediction model. ELO is retained as supporting context."
+    )
     with st.container(border=True):
         col1, col2, col3, col4 = st.columns(4)
         col1.metric("Completed Games", completed_games)
         col2.metric("Teams Rated", total_teams)
-        col3.metric("Power Rating Accuracy", accuracy)
-        col4.metric("Power Rating Brier", brier_score)
+        col3.metric("Power V4 Accuracy" if promoted else "Power Rating Accuracy", accuracy)
+        col4.metric("Power V4 Brier" if promoted else "Power Rating Brier", brier_score)
 
 
 def render_featured_insights(
@@ -1013,7 +1084,7 @@ def render_power_rankings(ratings: pd.DataFrame, sos: pd.DataFrame, power_rating
     st.subheader("Rankings")
     rankings = rankings_display_data(ratings, sos, power_ratings)
 
-    team_filter = st.text_input("Search teams", "", key="power_filter")
+    team_filter = st.text_input("Search teams", "", key=scope_key("power_filter"))
     if team_filter:
         rankings = rankings[rankings["team"].str.contains(team_filter, case=False, na=False)]
 
@@ -1464,9 +1535,9 @@ def render_matchup_predictor(
 
     with st.container(border=True):
         col1, col2 = st.columns(2)
-        team_a = col1.selectbox("Team A", teams, index=0)
+        team_a = col1.selectbox("Team A", teams, index=0, key=scope_key("matchup_team_a"))
         default_b_index = 1 if len(teams) > 1 else 0
-        team_b = col2.selectbox("Team B", teams, index=default_b_index)
+        team_b = col2.selectbox("Team B", teams, index=default_b_index, key=scope_key("matchup_team_b"))
 
     if team_a == team_b:
         st.warning("Choose two different teams.")
@@ -2090,7 +2161,7 @@ def render_weekly_matchups(
         st.info("No scheduled games found in the next 7 days.")
         return
 
-    team_filter = st.text_input("Search weekly matchups", "", key="weekly_matchup_filter")
+    team_filter = st.text_input("Search weekly matchups", "", key=scope_key("weekly_matchup_filter"))
     weekly_matchups = filter_matchups_by_team(weekly_matchups, team_filter)
     if weekly_matchups.empty:
         st.info("No matchups match that team search.")
@@ -2558,28 +2629,30 @@ def build_matchup_prediction(
     sos: pd.DataFrame,
     power_ratings: pd.DataFrame,
 ):
-    del power_ratings
     return predict_matchup(
         team_a,
         team_b,
         ratings,
         team_games,
         sos if not sos.empty else None,
+        power_ratings=power_ratings if not power_ratings.empty else None,
     )
 
 
-def matchup_power_context(team_a: str, team_b: str, power_ratings: pd.DataFrame) -> dict[str, object]:
+def matchup_power_context(
+    team_a: str, team_b: str, power_ratings: pd.DataFrame, *,
+    scoring_environment_multiplier: float = 1.0,
+) -> dict[str, object]:
     team_a_row = find_team_row(power_ratings, team_a)
     team_b_row = find_team_row(power_ratings, team_b)
     team_a_rating = power_rating_value(team_a_row)
     team_b_rating = power_rating_value(team_b_row)
 
-    if team_a_rating is None or team_b_rating is None:
-        team_a_probability = 0.5
-        team_b_probability = 0.5
-    else:
-        team_a_probability = calibrated_power_v4_probability(team_a_rating - team_b_rating)
-        team_b_probability = 1.0 - team_a_probability
+    team_a_probability = serving_power_probability(
+        team_a, team_b, power_ratings,
+        scoring_environment_multiplier=scoring_environment_multiplier,
+    )
+    team_b_probability = 1.0 - team_a_probability
 
     return {
         "team_a_rating": team_a_rating,
@@ -2600,7 +2673,7 @@ def format_supporting_prediction_context(prediction) -> str:
     hybrid_winner = getattr(prediction, "hybrid_predicted_winner", None)
     hybrid_team_a = getattr(prediction, "hybrid_win_probability_team_a", None)
     hybrid_team_b = getattr(prediction, "hybrid_win_probability_team_b", None)
-    if hybrid_winner is not None and hybrid_team_a is not None and hybrid_team_b is not None:
+    if getattr(prediction, "hybrid_uses_power_rating", True) and hybrid_winner is not None and hybrid_team_a is not None and hybrid_team_b is not None:
         context += f"Hybrid favors {hybrid_winner} ({max(hybrid_team_a, hybrid_team_b):.1%}); "
     return context
 
@@ -2618,34 +2691,6 @@ def find_team_row(frame: pd.DataFrame, team: str) -> pd.Series | None:
 
 def normalize_team_name(team: object) -> str:
     return normalize_team_key(team)
-
-
-def power_rating_value(row: pd.Series | None) -> float | None:
-    if row is None:
-        return None
-    for column in [
-        POWER_RATING_COLUMN,
-        "power_rating_v4",
-        "power_rating_v3_recency",
-        "power_rating_v2",
-    ]:
-        if column in row and pd.notna(row[column]):
-            return float(row[column])
-    return None
-
-
-def power_rank_value(row: pd.Series | None) -> int | None:
-    if row is None:
-        return None
-    for column in [
-        POWER_RANK_COLUMN,
-        "power_rank_v4",
-        "power_rank_v3_recency",
-        "power_rank_v2",
-    ]:
-        if column in row and pd.notna(row[column]):
-            return int(row[column])
-    return None
 
 
 def matchup_confidence_tier(team_a: str, team_b: str, power_ratings: pd.DataFrame) -> str:
@@ -2677,7 +2722,7 @@ def render_team_detail(
     st.divider()
     st.subheader("Team Detail")
     teams = ratings["team"].dropna().sort_values().tolist()
-    team = st.selectbox("Team", teams, key="team_detail")
+    team = st.selectbox("Team", teams, key=scope_key("team_detail"))
 
     rating_row = ratings[ratings["team"] == team].iloc[0]
     sos_row = sos[sos["team"] == team] if not sos.empty else pd.DataFrame()
@@ -2808,15 +2853,30 @@ def render_model_comparison(model_comparison_summary: pd.DataFrame) -> None:
     render_model_comparison_content(model_comparison_summary)
 
 
+def comparison_has_observations(summary: pd.DataFrame) -> bool:
+    if summary.empty:
+        return False
+    # The pipeline writes zeroed metrics for a schedule-only season. Those
+    # zeros are placeholders, not measured accuracy or perfect calibration.
+    if "total_games" in summary.columns:
+        count = pd.to_numeric(summary["total_games"], errors="coerce").iloc[0]
+        return bool(pd.notna(count) and count > 0)
+    return True
+
+
 def render_model_comparison_content(model_comparison_summary: pd.DataFrame) -> None:
-    if model_comparison_summary.empty:
-        st.info("Model comparison summary is not available.")
+    if not comparison_has_observations(model_comparison_summary):
+        st.info("Model comparison results are not available until completed games are recorded.")
         return
 
-    st.caption("Calibrated Power Rating probabilities are primary; Power v3 baseline is shown for comparison.")
+    promoted = load_model_policy().probability_model != "power_v4"
+    st.caption(
+        "Historical V4 and V3 backtests; Adaptive V5 is the active prediction model."
+        if promoted else "Calibrated Power Rating probabilities are primary; Power v3 baseline is shown for comparison."
+    )
     col1, col2 = st.columns(2)
     col1.metric(
-        "Calibrated Power Rating",
+        "Power V4 Backtest" if promoted else "Calibrated Power Rating",
         metric_value(model_comparison_summary, POWER_ACCURACY_KEY, percentage=True),
         f"Brier {metric_value(model_comparison_summary, POWER_BRIER_KEY)}",
     )
@@ -2834,7 +2894,10 @@ def render_model_calibration(calibration: pd.DataFrame) -> None:
 
 def render_model_calibration_content(calibration: pd.DataFrame) -> None:
     st.caption(
+        "Power V4 backtest calibration (not Adaptive V5). "
         "Calibration shows whether teams predicted around 60% actually win around 60% of the time."
+        if load_model_policy().probability_model != "power_v4"
+        else "Calibration shows whether teams predicted around 60% actually win around 60% of the time."
     )
     if calibration.empty:
         st.info("Power Rating calibration is not available.")
@@ -2962,7 +3025,7 @@ def metric_value(summary: pd.DataFrame, column: str, *, percentage: bool = False
 
 
 def log_model_comparison_summary(summary: pd.DataFrame) -> None:
-    path = PROCESSED / PRIMARY_MODEL_COMPARISON_SUMMARY_FILE
+    path = scoped_directory(PROCESSED) / PRIMARY_MODEL_COMPARISON_SUMMARY_FILE
     raw_headers = read_csv_header(path)
     row_values = summary.iloc[0].to_dict() if not summary.empty else {}
     LOGGER.warning("Loaded comparison summary path: %s", path)

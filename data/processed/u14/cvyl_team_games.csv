@@ -1,0 +1,415 @@
+game_id,team,opponent,points_for,points_against,win,game_date,season,division,status
+aa9a403754965781,Meriden 14U,RHAM 14U Gold,10,3,True,2026-04-04,2026,U14 Boys,completed
+aa9a403754965781,RHAM 14U Gold,Meriden 14U,3,10,False,2026-04-04,2026,U14 Boys,completed
+c5304abc197c9d74,East Longmeadow 14U,Suffield 14U Blue,11,10,True,2026-04-07,2026,U14 Boys,completed
+c5304abc197c9d74,Suffield 14U Blue,East Longmeadow 14U,10,11,False,2026-04-07,2026,U14 Boys,completed
+60eec78c6586ca73,East Longmeadow 14U,Somers 14U White,6,5,True,2026-04-08,2026,U14 Boys,completed
+60eec78c6586ca73,Somers 14U White,East Longmeadow 14U,5,6,False,2026-04-08,2026,U14 Boys,completed
+3d3cfdb0cef9c2a2,Farmington 14U,Newington 14U,3,0,True,2026-04-09,2026,U14 Boys,completed
+3d3cfdb0cef9c2a2,Newington 14U,Farmington 14U,0,3,False,2026-04-09,2026,U14 Boys,completed
+dba10f766e94b22e,Ellington 14U,Tolland 14U,15,0,True,2026-04-09,2026,U14 Boys,completed
+dba10f766e94b22e,Tolland 14U,Ellington 14U,0,15,False,2026-04-09,2026,U14 Boys,completed
+f3d09bfe71f75cea,RHAM 14U Gold,Suffield 14U Blue,5,13,False,2026-04-09,2026,U14 Boys,completed
+f3d09bfe71f75cea,Suffield 14U Blue,RHAM 14U Gold,13,5,True,2026-04-09,2026,U14 Boys,completed
+8145194abd29e29b,Minnechaug 14U White,Simsbury 14U Blue,1,15,False,2026-04-10,2026,U14 Boys,completed
+8145194abd29e29b,Simsbury 14U Blue,Minnechaug 14U White,15,1,True,2026-04-10,2026,U14 Boys,completed
+b44c7b6c4826898e,Avon 14U,Simsbury 14U A,1,10,False,2026-04-10,2026,U14 Boys,completed
+b44c7b6c4826898e,Simsbury 14U A,Avon 14U,10,1,True,2026-04-10,2026,U14 Boys,completed
+028286cf87dddcfc,Avon 14U,Berlin 14U,7,8,False,2026-04-11,2026,U14 Boys,completed
+028286cf87dddcfc,Berlin 14U,Avon 14U,8,7,True,2026-04-11,2026,U14 Boys,completed
+869e01d4fdc28a2c,Meriden 14U,Vernon 14U,12,7,True,2026-04-11,2026,U14 Boys,completed
+869e01d4fdc28a2c,Vernon 14U,Meriden 14U,7,12,False,2026-04-11,2026,U14 Boys,completed
+9f66e860a8d7237e,Newington 14U,Southington 14U Blue,0,15,False,2026-04-11,2026,U14 Boys,completed
+9f66e860a8d7237e,Southington 14U Blue,Newington 14U,15,0,True,2026-04-11,2026,U14 Boys,completed
+73767928bc345824,Longmeadow 14U White,Minnechaug 14U White,8,5,True,2026-04-12,2026,U14 Boys,completed
+73767928bc345824,Minnechaug 14U White,Longmeadow 14U White,5,8,False,2026-04-12,2026,U14 Boys,completed
+f289e9c53c148338,Longmeadow 14U Black,Minnechaug 14U Green,8,1,True,2026-04-12,2026,U14 Boys,completed
+f289e9c53c148338,Minnechaug 14U Green,Longmeadow 14U Black,1,8,False,2026-04-12,2026,U14 Boys,completed
+0e4fb7704e50b576,Northampton 14U,Westfield 14U Red,1,9,False,2026-04-14,2026,U14 Boys,completed
+0e4fb7704e50b576,Westfield 14U Red,Northampton 14U,9,1,True,2026-04-14,2026,U14 Boys,completed
+4713ca2cce7056c4,Berlin 14U,Bristol 14U,11,3,True,2026-04-14,2026,U14 Boys,completed
+4713ca2cce7056c4,Bristol 14U,Berlin 14U,3,11,False,2026-04-14,2026,U14 Boys,completed
+77a2e6812b4d1389,Berlin 14U,Newington 14U,13,2,True,2026-04-15,2026,U14 Boys,completed
+77a2e6812b4d1389,Newington 14U,Berlin 14U,2,13,False,2026-04-15,2026,U14 Boys,completed
+89b1ee15e904a572,East Longmeadow 14U,Longmeadow 14U White,18,3,True,2026-04-16,2026,U14 Boys,completed
+89b1ee15e904a572,Longmeadow 14U White,East Longmeadow 14U,3,18,False,2026-04-16,2026,U14 Boys,completed
+018e8b3bd848b4a4,Newington 14U,Vernon 14U,2,8,False,2026-04-18,2026,U14 Boys,completed
+018e8b3bd848b4a4,Vernon 14U,Newington 14U,8,2,True,2026-04-18,2026,U14 Boys,completed
+7e36c996a42fa9da,Meriden 14U,Wolcott 14U,13,3,True,2026-04-18,2026,U14 Boys,completed
+7e36c996a42fa9da,Wolcott 14U,Meriden 14U,3,13,False,2026-04-18,2026,U14 Boys,completed
+55877593a827950f,South Windsor 14U,Southington 14U Blue,1,16,False,2026-04-19,2026,U14 Boys,completed
+55877593a827950f,Southington 14U Blue,South Windsor 14U,16,1,True,2026-04-19,2026,U14 Boys,completed
+c777ffe2784bc657,RHAM 14U Navy,Southington 14U White,4,6,False,2026-04-19,2026,U14 Boys,completed
+c777ffe2784bc657,Southington 14U White,RHAM 14U Navy,6,4,True,2026-04-19,2026,U14 Boys,completed
+38feed10ee8c527b,Glastonbury 14U White,Simsbury 14U A,5,14,False,2026-04-21,2026,U14 Boys,completed
+38feed10ee8c527b,Simsbury 14U A,Glastonbury 14U White,14,5,True,2026-04-21,2026,U14 Boys,completed
+f819d125bbcfc60e,Ellington 14U,Tolland 14U,15,0,True,2026-04-21,2026,U14 Boys,completed
+f819d125bbcfc60e,Tolland 14U,Ellington 14U,0,15,False,2026-04-21,2026,U14 Boys,completed
+8444edde8757d69d,Colchester 14U White,Glastonbury 14U Blue,1,0,True,2026-04-22,2026,U14 Boys,completed
+8444edde8757d69d,Glastonbury 14U Blue,Colchester 14U White,0,1,False,2026-04-22,2026,U14 Boys,completed
+8b933e7795503a15,Meriden 14U,West Hartford 14U Red,19,0,True,2026-04-22,2026,U14 Boys,completed
+8b933e7795503a15,West Hartford 14U Red,Meriden 14U,0,19,False,2026-04-22,2026,U14 Boys,completed
+e73aa90e7e025cfc,Southington 14U Blue,Wethersfield 14U Navy,10,2,True,2026-04-22,2026,U14 Boys,completed
+e73aa90e7e025cfc,Wethersfield 14U Navy,Southington 14U Blue,2,10,False,2026-04-22,2026,U14 Boys,completed
+97541840ef949e70,Simsbury 14U Blue,Somers 14U Red,2,10,False,2026-04-23,2026,U14 Boys,completed
+97541840ef949e70,Somers 14U Red,Simsbury 14U Blue,10,2,True,2026-04-23,2026,U14 Boys,completed
+b129160eac50017d,Meriden 14U,Middletown 14U,19,2,True,2026-04-23,2026,U14 Boys,completed
+b129160eac50017d,Middletown 14U,Meriden 14U,2,19,False,2026-04-23,2026,U14 Boys,completed
+b395c05f0d09a39b,Southington 14U White,Wolcott 14U,6,7,False,2026-04-23,2026,U14 Boys,completed
+b395c05f0d09a39b,Wolcott 14U,Southington 14U White,7,6,True,2026-04-23,2026,U14 Boys,completed
+14562c6a28ffee57,Newington 14U,South Windsor 14U,3,2,True,2026-04-24,2026,U14 Boys,completed
+14562c6a28ffee57,South Windsor 14U,Newington 14U,2,3,False,2026-04-24,2026,U14 Boys,completed
+2f52f07569f15a65,Ellington 14U,RHAM 14U Gold,1,7,False,2026-04-24,2026,U14 Boys,completed
+2f52f07569f15a65,RHAM 14U Gold,Ellington 14U,7,1,True,2026-04-24,2026,U14 Boys,completed
+8132726fc651e3b2,Minnechaug 14U White,Tolland 14U,5,8,False,2026-04-24,2026,U14 Boys,completed
+8132726fc651e3b2,Tolland 14U,Minnechaug 14U White,8,5,True,2026-04-24,2026,U14 Boys,completed
+3c87192f76266c1a,South Hadley 14U B,Suffield 14U White,2,13,False,2026-04-25,2026,U14 Boys,completed
+3c87192f76266c1a,Suffield 14U White,South Hadley 14U B,13,2,True,2026-04-25,2026,U14 Boys,completed
+69f1f546b3bc289e,Farmington 14U,Wolcott 14U,12,6,True,2026-04-25,2026,U14 Boys,completed
+69f1f546b3bc289e,Wolcott 14U,Farmington 14U,6,12,False,2026-04-25,2026,U14 Boys,completed
+6e8f567e8f763b0f,RHAM 14U Gold,Southington 14U Blue,1,6,False,2026-04-25,2026,U14 Boys,completed
+6e8f567e8f763b0f,Southington 14U Blue,RHAM 14U Gold,6,1,True,2026-04-25,2026,U14 Boys,completed
+913c79d018df5ec0,Glastonbury 14U Blue,Southington 14U White,0,1,False,2026-04-25,2026,U14 Boys,completed
+913c79d018df5ec0,Southington 14U White,Glastonbury 14U Blue,1,0,True,2026-04-25,2026,U14 Boys,completed
+ada93b82f1c8f3b1,Vernon 14U,Wethersfield 14U Navy,1,9,False,2026-04-25,2026,U14 Boys,completed
+ada93b82f1c8f3b1,Wethersfield 14U Navy,Vernon 14U,9,1,True,2026-04-25,2026,U14 Boys,completed
+baa630fa541847ac,RHAM 14U Navy,Wethersfield 14U White,5,0,True,2026-04-25,2026,U14 Boys,completed
+baa630fa541847ac,Wethersfield 14U White,RHAM 14U Navy,0,5,False,2026-04-25,2026,U14 Boys,completed
+dc80f294a4469307,Berlin 14U,Granby 14U,9,6,True,2026-04-25,2026,U14 Boys,completed
+dc80f294a4469307,Granby 14U,Berlin 14U,6,9,False,2026-04-25,2026,U14 Boys,completed
+e3b4408e928b4d0f,Colchester 14U Blue,Meriden 14U,7,8,False,2026-04-25,2026,U14 Boys,completed
+e3b4408e928b4d0f,Meriden 14U,Colchester 14U Blue,8,7,True,2026-04-25,2026,U14 Boys,completed
+03ebb98ecd94a3ef,Somers 14U White,Westfield 14U Red,8,4,True,2026-04-26,2026,U14 Boys,completed
+03ebb98ecd94a3ef,Westfield 14U Red,Somers 14U White,4,8,False,2026-04-26,2026,U14 Boys,completed
+5322539acbdda63e,Avon 14U,Southington 14U Blue,1,17,False,2026-04-26,2026,U14 Boys,completed
+5322539acbdda63e,Southington 14U Blue,Avon 14U,17,1,True,2026-04-26,2026,U14 Boys,completed
+8543a41ea3094aa0,Somers 14U Red,Westfield 14U Black,11,1,True,2026-04-26,2026,U14 Boys,completed
+8543a41ea3094aa0,Westfield 14U Black,Somers 14U Red,1,11,False,2026-04-26,2026,U14 Boys,completed
+a4302a646172f0de,Simsbury 14U A,West Hartford 14U Gold,6,5,True,2026-04-26,2026,U14 Boys,completed
+a4302a646172f0de,West Hartford 14U Gold,Simsbury 14U A,5,6,False,2026-04-26,2026,U14 Boys,completed
+b1a0ad634fd1f59d,Minnechaug 14U Green,Suffield 14U Blue,4,15,False,2026-04-26,2026,U14 Boys,completed
+b1a0ad634fd1f59d,Suffield 14U Blue,Minnechaug 14U Green,15,4,True,2026-04-26,2026,U14 Boys,completed
+c7314b4ad84dd6e5,Minnechaug 14U White,Suffield 14U White,3,5,False,2026-04-26,2026,U14 Boys,completed
+c7314b4ad84dd6e5,Suffield 14U White,Minnechaug 14U White,5,3,True,2026-04-26,2026,U14 Boys,completed
+d46a475143fb0898,Colchester 14U White,West Hartford 14U Red,4,5,False,2026-04-26,2026,U14 Boys,completed
+d46a475143fb0898,West Hartford 14U Red,Colchester 14U White,5,4,True,2026-04-26,2026,U14 Boys,completed
+ddd8f1a0cb5ff0f6,Colchester 14U Blue,Ellington 14U,6,3,True,2026-04-26,2026,U14 Boys,completed
+ddd8f1a0cb5ff0f6,Ellington 14U,Colchester 14U Blue,3,6,False,2026-04-26,2026,U14 Boys,completed
+031c8169c00a6fec,Meriden 14U,Newington 14U,14,2,True,2026-04-27,2026,U14 Boys,completed
+031c8169c00a6fec,Newington 14U,Meriden 14U,2,14,False,2026-04-27,2026,U14 Boys,completed
+35aba7de88829640,Amherst 14U,South Hadley 14U,6,7,False,2026-04-27,2026,U14 Boys,completed
+35aba7de88829640,South Hadley 14U,Amherst 14U,7,6,True,2026-04-27,2026,U14 Boys,completed
+9c0cc3ae203cb2db,Suffield 14U White,Westfield 14U Black,13,4,True,2026-04-27,2026,U14 Boys,completed
+9c0cc3ae203cb2db,Westfield 14U Black,Suffield 14U White,4,13,False,2026-04-27,2026,U14 Boys,completed
+abaa13208dd1e815,Berlin 14U,Wethersfield 14U Navy,4,5,False,2026-04-27,2026,U14 Boys,completed
+abaa13208dd1e815,Wethersfield 14U Navy,Berlin 14U,5,4,True,2026-04-27,2026,U14 Boys,completed
+173d9e55ac85cdec,Avon 14U,Glastonbury 14U White,1,13,False,2026-04-28,2026,U14 Boys,completed
+173d9e55ac85cdec,Glastonbury 14U White,Avon 14U,13,1,True,2026-04-28,2026,U14 Boys,completed
+96763621b9ef1931,Bristol 14U,Middletown 14U,4,9,False,2026-04-28,2026,U14 Boys,completed
+96763621b9ef1931,Middletown 14U,Bristol 14U,9,4,True,2026-04-28,2026,U14 Boys,completed
+fd7d43fc01681e11,Farmington 14U,Granby 14U,1,7,False,2026-04-28,2026,U14 Boys,completed
+fd7d43fc01681e11,Granby 14U,Farmington 14U,7,1,True,2026-04-28,2026,U14 Boys,completed
+194c48ff0944af88,Minnechaug 14U Green,Westfield 14U Red,5,5,False,2026-04-29,2026,U14 Boys,completed
+194c48ff0944af88,Westfield 14U Red,Minnechaug 14U Green,5,5,False,2026-04-29,2026,U14 Boys,completed
+19a0c4640e5f461a,Agawam 14U,Berkshire 14U,25,0,True,2026-04-29,2026,U14 Boys,completed
+19a0c4640e5f461a,Berkshire 14U,Agawam 14U,0,25,False,2026-04-29,2026,U14 Boys,completed
+49ca7e135ad984f3,RHAM 14U Gold,South Windsor 14U,14,1,True,2026-04-29,2026,U14 Boys,completed
+49ca7e135ad984f3,South Windsor 14U,RHAM 14U Gold,1,14,False,2026-04-29,2026,U14 Boys,completed
+9ae56539009f006b,Colchester 14U White,Wethersfield 14U White,2,3,False,2026-04-29,2026,U14 Boys,completed
+9ae56539009f006b,Wethersfield 14U White,Colchester 14U White,3,2,True,2026-04-29,2026,U14 Boys,completed
+a66a16c4ff4a6ce2,Somers 14U Red,Suffield 14U White,5,4,True,2026-04-29,2026,U14 Boys,completed
+a66a16c4ff4a6ce2,Suffield 14U White,Somers 14U Red,4,5,False,2026-04-29,2026,U14 Boys,completed
+b601017964494b52,Newington 14U,Wolcott 14U,3,6,False,2026-04-29,2026,U14 Boys,completed
+b601017964494b52,Wolcott 14U,Newington 14U,6,3,True,2026-04-29,2026,U14 Boys,completed
+d38c9fd09beeb89e,Berlin 14U,Southington 14U Blue,3,11,False,2026-04-29,2026,U14 Boys,completed
+d38c9fd09beeb89e,Southington 14U Blue,Berlin 14U,11,3,True,2026-04-29,2026,U14 Boys,completed
+29d42eb5679c20bb,Southington 14U White,Wolcott 14U,5,10,False,2026-04-30,2026,U14 Boys,completed
+29d42eb5679c20bb,Wolcott 14U,Southington 14U White,10,5,True,2026-04-30,2026,U14 Boys,completed
+2dac97bf67a6766b,Avon 14U,Longmeadow 14U White,8,0,True,2026-04-30,2026,U14 Boys,completed
+2dac97bf67a6766b,Longmeadow 14U White,Avon 14U,0,8,False,2026-04-30,2026,U14 Boys,completed
+4da9348c13c76888,Burlington 14U,Farmington 14U,8,4,True,2026-04-30,2026,U14 Boys,completed
+4da9348c13c76888,Farmington 14U,Burlington 14U,4,8,False,2026-04-30,2026,U14 Boys,completed
+7f88df3003a1c8ba,Colchester 14U Blue,Ellington 14U,6,5,True,2026-04-30,2026,U14 Boys,completed
+7f88df3003a1c8ba,Ellington 14U,Colchester 14U Blue,5,6,False,2026-04-30,2026,U14 Boys,completed
+a0384d6816de5153,Simsbury 14U Blue,Westfield 14U Black,11,2,True,2026-04-30,2026,U14 Boys,completed
+a0384d6816de5153,Westfield 14U Black,Simsbury 14U Blue,2,11,False,2026-04-30,2026,U14 Boys,completed
+a05e8f5956accb38,Longmeadow 14U Black,West Hartford 14U Gold,2,5,False,2026-04-30,2026,U14 Boys,completed
+a05e8f5956accb38,West Hartford 14U Gold,Longmeadow 14U Black,5,2,True,2026-04-30,2026,U14 Boys,completed
+569a27b5e078af68,Berkshire 14U,West Springfield 14U,1,11,False,2026-05-01,2026,U14 Boys,completed
+569a27b5e078af68,West Springfield 14U,Berkshire 14U,11,1,True,2026-05-01,2026,U14 Boys,completed
+764f666f586faefc,East Longmeadow 14U,Minnechaug 14U Green,7,6,True,2026-05-01,2026,U14 Boys,completed
+764f666f586faefc,Minnechaug 14U Green,East Longmeadow 14U,6,7,False,2026-05-01,2026,U14 Boys,completed
+ddb5e46e7c663866,RHAM 14U Gold,Vernon 14U,7,1,True,2026-05-01,2026,U14 Boys,completed
+ddb5e46e7c663866,Vernon 14U,RHAM 14U Gold,1,7,False,2026-05-01,2026,U14 Boys,completed
+00cff8ee18453694,Somers 14U Red,Westfield 14U Black,15,2,True,2026-05-02,2026,U14 Boys,completed
+00cff8ee18453694,Westfield 14U Black,Somers 14U Red,2,15,False,2026-05-02,2026,U14 Boys,completed
+1a43f1f436d960b6,Burlington 14U,Wethersfield 14U Navy,6,8,False,2026-05-02,2026,U14 Boys,completed
+1a43f1f436d960b6,Wethersfield 14U Navy,Burlington 14U,8,6,True,2026-05-02,2026,U14 Boys,completed
+241762a5692801f6,Berlin 14U,Farmington 14U,13,2,True,2026-05-02,2026,U14 Boys,completed
+241762a5692801f6,Farmington 14U,Berlin 14U,2,13,False,2026-05-02,2026,U14 Boys,completed
+63ff5583251c8619,West Hartford 14U Red,Wethersfield 14U White,5,4,True,2026-05-02,2026,U14 Boys,completed
+63ff5583251c8619,Wethersfield 14U White,West Hartford 14U Red,4,5,False,2026-05-02,2026,U14 Boys,completed
+8888e1524f53e984,Tolland 14U,Vernon 14U,1,16,False,2026-05-02,2026,U14 Boys,completed
+8888e1524f53e984,Vernon 14U,Tolland 14U,16,1,True,2026-05-02,2026,U14 Boys,completed
+a4f3260a7bccfe30,Bristol 14U,Newington 14U,1,3,False,2026-05-02,2026,U14 Boys,completed
+a4f3260a7bccfe30,Newington 14U,Bristol 14U,3,1,True,2026-05-02,2026,U14 Boys,completed
+deadc0e21040d042,Somers 14U White,Westfield 14U Red,9,4,True,2026-05-02,2026,U14 Boys,completed
+deadc0e21040d042,Westfield 14U Red,Somers 14U White,4,9,False,2026-05-02,2026,U14 Boys,completed
+e999107f47163cbe,Glastonbury 14U White,Suffield 14U Blue,5,8,False,2026-05-02,2026,U14 Boys,completed
+e999107f47163cbe,Suffield 14U Blue,Glastonbury 14U White,8,5,True,2026-05-02,2026,U14 Boys,completed
+6e8a4d308ffd3451,Colchester 14U White,RHAM 14U Navy,6,5,True,2026-05-03,2026,U14 Boys,completed
+6e8a4d308ffd3451,RHAM 14U Navy,Colchester 14U White,5,6,False,2026-05-03,2026,U14 Boys,completed
+756da6bcb64a1955,Ellington 14U,Granby 14U,2,5,False,2026-05-03,2026,U14 Boys,completed
+756da6bcb64a1955,Granby 14U,Ellington 14U,5,2,True,2026-05-03,2026,U14 Boys,completed
+8fe510f5ac2c18e8,Longmeadow 14U Black,Somers 14U White,8,7,True,2026-05-03,2026,U14 Boys,completed
+8fe510f5ac2c18e8,Somers 14U White,Longmeadow 14U Black,7,8,False,2026-05-03,2026,U14 Boys,completed
+9f23d2f75e6eba56,Glastonbury 14U White,West Hartford 14U Gold,3,7,False,2026-05-03,2026,U14 Boys,completed
+9f23d2f75e6eba56,West Hartford 14U Gold,Glastonbury 14U White,7,3,True,2026-05-03,2026,U14 Boys,completed
+a298646110786480,Meriden 14U,Middletown 14U,15,2,True,2026-05-03,2026,U14 Boys,completed
+a298646110786480,Middletown 14U,Meriden 14U,2,15,False,2026-05-03,2026,U14 Boys,completed
+b8f589ea40870899,Southington 14U White,Wethersfield 14U White,6,0,True,2026-05-03,2026,U14 Boys,completed
+b8f589ea40870899,Wethersfield 14U White,Southington 14U White,0,6,False,2026-05-03,2026,U14 Boys,completed
+e544addfa10d200d,East Longmeadow 14U,Suffield 14U Blue,6,12,False,2026-05-03,2026,U14 Boys,completed
+e544addfa10d200d,Suffield 14U Blue,East Longmeadow 14U,12,6,True,2026-05-03,2026,U14 Boys,completed
+fc655ea41019000a,Avon 14U,Berlin 14U,7,8,False,2026-05-03,2026,U14 Boys,completed
+fc655ea41019000a,Berlin 14U,Avon 14U,8,7,True,2026-05-03,2026,U14 Boys,completed
+28bd199d36f41129,Somers 14U White,Suffield 14U Blue,8,9,False,2026-05-04,2026,U14 Boys,completed
+28bd199d36f41129,Suffield 14U Blue,Somers 14U White,9,8,True,2026-05-04,2026,U14 Boys,completed
+9d6cfdbb62eb2e3f,Agawam 14U,Westfield 14U Red,1,9,False,2026-05-04,2026,U14 Boys,completed
+9d6cfdbb62eb2e3f,Westfield 14U Red,Agawam 14U,9,1,True,2026-05-04,2026,U14 Boys,completed
+b6585d5174bc2b46,Northampton 14U,South Hadley 14U,2,9,False,2026-05-04,2026,U14 Boys,completed
+b6585d5174bc2b46,South Hadley 14U,Northampton 14U,9,2,True,2026-05-04,2026,U14 Boys,completed
+457d63ee0503dd37,RHAM 14U Navy,West Hartford 14U Red,1,4,False,2026-05-05,2026,U14 Boys,completed
+457d63ee0503dd37,West Hartford 14U Red,RHAM 14U Navy,4,1,True,2026-05-05,2026,U14 Boys,completed
+4d769447812de593,Granby 14U,Newington 14U,11,2,True,2026-05-05,2026,U14 Boys,completed
+4d769447812de593,Newington 14U,Granby 14U,2,11,False,2026-05-05,2026,U14 Boys,completed
+57b20ecc256d39ef,Simsbury 14U A,Southington 14U Blue,5,8,False,2026-05-05,2026,U14 Boys,completed
+57b20ecc256d39ef,Southington 14U Blue,Simsbury 14U A,8,5,True,2026-05-05,2026,U14 Boys,completed
+aa03cf59a201fd1a,Bristol 14U,Wolcott 14U,4,10,False,2026-05-05,2026,U14 Boys,completed
+aa03cf59a201fd1a,Wolcott 14U,Bristol 14U,10,4,True,2026-05-05,2026,U14 Boys,completed
+c366cb2f8fdf6c51,Longmeadow 14U White,Simsbury 14U Blue,5,7,False,2026-05-05,2026,U14 Boys,completed
+c366cb2f8fdf6c51,Simsbury 14U Blue,Longmeadow 14U White,7,5,True,2026-05-05,2026,U14 Boys,completed
+d613bf6a7380ad99,Glastonbury 14U Blue,Wethersfield 14U White,4,4,False,2026-05-05,2026,U14 Boys,completed
+d613bf6a7380ad99,Wethersfield 14U White,Glastonbury 14U Blue,4,4,False,2026-05-05,2026,U14 Boys,completed
+e374e25920291e47,Ellington 14U,RHAM 14U Gold,2,5,False,2026-05-05,2026,U14 Boys,completed
+e374e25920291e47,RHAM 14U Gold,Ellington 14U,5,2,True,2026-05-05,2026,U14 Boys,completed
+29567c6e2af0d937,Suffield 14U Blue,Westfield 14U Red,9,6,True,2026-05-06,2026,U14 Boys,completed
+29567c6e2af0d937,Westfield 14U Red,Suffield 14U Blue,6,9,False,2026-05-06,2026,U14 Boys,completed
+4f5185851a8f8e30,Minnechaug 14U White,Westfield 14U Black,8,8,False,2026-05-06,2026,U14 Boys,completed
+4f5185851a8f8e30,Westfield 14U Black,Minnechaug 14U White,8,8,False,2026-05-06,2026,U14 Boys,completed
+ee55b24481619394,Simsbury 14U Blue,South Hadley 14U B,9,1,True,2026-05-06,2026,U14 Boys,completed
+ee55b24481619394,South Hadley 14U B,Simsbury 14U Blue,1,9,False,2026-05-06,2026,U14 Boys,completed
+11f6c820a9229f70,Middletown 14U,Wolcott 14U,4,9,False,2026-05-07,2026,U14 Boys,completed
+11f6c820a9229f70,Wolcott 14U,Middletown 14U,9,4,True,2026-05-07,2026,U14 Boys,completed
+1a89d61969cd72a7,Amherst 14U,Northampton 14U,11,2,True,2026-05-07,2026,U14 Boys,completed
+1a89d61969cd72a7,Northampton 14U,Amherst 14U,2,11,False,2026-05-07,2026,U14 Boys,completed
+74140a2efcdf6565,Agawam 14U,Minnechaug 14U Green,8,7,True,2026-05-07,2026,U14 Boys,completed
+74140a2efcdf6565,Minnechaug 14U Green,Agawam 14U,7,8,False,2026-05-07,2026,U14 Boys,completed
+8298c1bb77356fcc,Longmeadow 14U Black,Suffield 14U Blue,8,7,True,2026-05-07,2026,U14 Boys,completed
+8298c1bb77356fcc,Suffield 14U Blue,Longmeadow 14U Black,7,8,False,2026-05-07,2026,U14 Boys,completed
+a936ca9003249c73,Berlin 14U,Meriden 14U,14,9,True,2026-05-07,2026,U14 Boys,completed
+a936ca9003249c73,Meriden 14U,Berlin 14U,9,14,False,2026-05-07,2026,U14 Boys,completed
+ae2fb99cf2c5c527,Burlington 14U,Newington 14U,10,1,True,2026-05-07,2026,U14 Boys,completed
+ae2fb99cf2c5c527,Newington 14U,Burlington 14U,1,10,False,2026-05-07,2026,U14 Boys,completed
+3f9edce87760c719,Bristol 14U,Meriden 14U,2,15,False,2026-05-08,2026,U14 Boys,completed
+3f9edce87760c719,Meriden 14U,Bristol 14U,15,2,True,2026-05-08,2026,U14 Boys,completed
+737ecb2e7d1acc49,Simsbury 14U A,West Hartford 14U Gold,4,13,False,2026-05-08,2026,U14 Boys,completed
+737ecb2e7d1acc49,West Hartford 14U Gold,Simsbury 14U A,13,4,True,2026-05-08,2026,U14 Boys,completed
+8819a1735a8bc2e5,Colchester 14U Blue,RHAM 14U Gold,2,2,False,2026-05-08,2026,U14 Boys,completed
+8819a1735a8bc2e5,RHAM 14U Gold,Colchester 14U Blue,2,2,False,2026-05-08,2026,U14 Boys,completed
+8faf2a903cf6b580,Ellington 14U,Vernon 14U,2,5,False,2026-05-08,2026,U14 Boys,completed
+8faf2a903cf6b580,Vernon 14U,Ellington 14U,5,2,True,2026-05-08,2026,U14 Boys,completed
+b7a29b85f42a174c,Longmeadow 14U White,Somers 14U Red,0,7,False,2026-05-08,2026,U14 Boys,completed
+b7a29b85f42a174c,Somers 14U Red,Longmeadow 14U White,7,0,True,2026-05-08,2026,U14 Boys,completed
+2b2edf82160460e1,RHAM 14U Navy,Wethersfield 14U White,1,2,False,2026-05-09,2026,U14 Boys,completed
+2b2edf82160460e1,Wethersfield 14U White,RHAM 14U Navy,2,1,True,2026-05-09,2026,U14 Boys,completed
+603672863ec2862b,Berlin 14U,Granby 14U,10,4,True,2026-05-09,2026,U14 Boys,completed
+603672863ec2862b,Granby 14U,Berlin 14U,4,10,False,2026-05-09,2026,U14 Boys,completed
+ac39ec873e71c5f6,Bristol 14U,Newington 14U,3,6,False,2026-05-09,2026,U14 Boys,completed
+ac39ec873e71c5f6,Newington 14U,Bristol 14U,6,3,True,2026-05-09,2026,U14 Boys,completed
+fe349c9e5ffaaaf2,Burlington 14U,Wolcott 14U,7,4,True,2026-05-09,2026,U14 Boys,completed
+fe349c9e5ffaaaf2,Wolcott 14U,Burlington 14U,4,7,False,2026-05-09,2026,U14 Boys,completed
+54514a768b35aeda,East Longmeadow 14U,Longmeadow 14U White,14,2,True,2026-05-10,2026,U14 Boys,completed
+54514a768b35aeda,Longmeadow 14U White,East Longmeadow 14U,2,14,False,2026-05-10,2026,U14 Boys,completed
+7ddcaa86bc775ca9,Farmington 14U,Southington 14U Blue,0,17,False,2026-05-10,2026,U14 Boys,completed
+7ddcaa86bc775ca9,Southington 14U Blue,Farmington 14U,17,0,True,2026-05-10,2026,U14 Boys,completed
+8f522089b1875a38,Minnechaug 14U Green,Somers 14U White,6,8,False,2026-05-10,2026,U14 Boys,completed
+8f522089b1875a38,Somers 14U White,Minnechaug 14U Green,8,6,True,2026-05-10,2026,U14 Boys,completed
+e224f1c5d349893a,Minnechaug 14U White,Somers 14U Red,3,13,False,2026-05-10,2026,U14 Boys,completed
+e224f1c5d349893a,Somers 14U Red,Minnechaug 14U White,13,3,True,2026-05-10,2026,U14 Boys,completed
+0331458c58d6636c,Amherst 14U,South Hadley 14U,5,7,False,2026-05-11,2026,U14 Boys,completed
+0331458c58d6636c,South Hadley 14U,Amherst 14U,7,5,True,2026-05-11,2026,U14 Boys,completed
+7eba17dc5a30323e,Agawam 14U,Northampton 14U,13,3,True,2026-05-11,2026,U14 Boys,completed
+7eba17dc5a30323e,Northampton 14U,Agawam 14U,3,13,False,2026-05-11,2026,U14 Boys,completed
+8ebfad818b4e45ce,Minnechaug 14U White,Westfield 14U Black,7,8,False,2026-05-11,2026,U14 Boys,completed
+8ebfad818b4e45ce,Westfield 14U Black,Minnechaug 14U White,8,7,True,2026-05-11,2026,U14 Boys,completed
+e93ab04c06fd4b5d,Somers 14U White,Suffield 14U Blue,6,13,False,2026-05-11,2026,U14 Boys,completed
+e93ab04c06fd4b5d,Suffield 14U Blue,Somers 14U White,13,6,True,2026-05-11,2026,U14 Boys,completed
+16a66bfb881b64ed,Burlington 14U,Wolcott 14U,7,5,True,2026-05-12,2026,U14 Boys,completed
+16a66bfb881b64ed,Wolcott 14U,Burlington 14U,5,7,False,2026-05-12,2026,U14 Boys,completed
+31cd13547272f019,RHAM 14U Gold,Tolland 14U,1,0,True,2026-05-12,2026,U14 Boys,completed
+31cd13547272f019,Tolland 14U,RHAM 14U Gold,0,1,False,2026-05-12,2026,U14 Boys,completed
+3b3dc3bebe7a4b0d,Somers 14U Red,South Hadley 14U B,8,1,True,2026-05-12,2026,U14 Boys,completed
+3b3dc3bebe7a4b0d,South Hadley 14U B,Somers 14U Red,1,8,False,2026-05-12,2026,U14 Boys,completed
+4f423cff42161f8d,Colchester 14U White,RHAM 14U Navy,2,6,False,2026-05-12,2026,U14 Boys,completed
+4f423cff42161f8d,RHAM 14U Navy,Colchester 14U White,6,2,True,2026-05-12,2026,U14 Boys,completed
+a5d0560eb8f10520,Middletown 14U,Southington 14U White,9,2,True,2026-05-12,2026,U14 Boys,completed
+a5d0560eb8f10520,Southington 14U White,Middletown 14U,2,9,False,2026-05-12,2026,U14 Boys,completed
+e8011b131ad1172a,Bristol 14U,West Hartford 14U Red,2,2,False,2026-05-12,2026,U14 Boys,completed
+e8011b131ad1172a,West Hartford 14U Red,Bristol 14U,2,2,False,2026-05-12,2026,U14 Boys,completed
+ef513b2aa17ec1bf,Simsbury 14U A,Wethersfield 14U Navy,14,2,True,2026-05-12,2026,U14 Boys,completed
+ef513b2aa17ec1bf,Wethersfield 14U Navy,Simsbury 14U A,2,14,False,2026-05-12,2026,U14 Boys,completed
+0fba9b1fe3cf50f7,Agawam 14U,Amherst 14U,6,7,False,2026-05-13,2026,U14 Boys,completed
+0fba9b1fe3cf50f7,Amherst 14U,Agawam 14U,7,6,True,2026-05-13,2026,U14 Boys,completed
+4c16a0cbbedf76e1,South Hadley 14U,West Springfield 14U,6,7,False,2026-05-13,2026,U14 Boys,completed
+4c16a0cbbedf76e1,West Springfield 14U,South Hadley 14U,7,6,True,2026-05-13,2026,U14 Boys,completed
+66c34eb1107f2a4d,Ellington 14U,South Windsor 14U,0,3,False,2026-05-13,2026,U14 Boys,completed
+66c34eb1107f2a4d,South Windsor 14U,Ellington 14U,3,0,True,2026-05-13,2026,U14 Boys,completed
+681c0553b4471aa4,Southington 14U Blue,West Hartford 14U Gold,5,4,True,2026-05-13,2026,U14 Boys,completed
+681c0553b4471aa4,West Hartford 14U Gold,Southington 14U Blue,4,5,False,2026-05-13,2026,U14 Boys,completed
+b1e01b4bfd3a96eb,Glastonbury 14U Blue,RHAM 14U Navy,4,4,False,2026-05-13,2026,U14 Boys,completed
+b1e01b4bfd3a96eb,RHAM 14U Navy,Glastonbury 14U Blue,4,4,False,2026-05-13,2026,U14 Boys,completed
+d80b666bd38ea3a5,Farmington 14U,Wethersfield 14U Navy,1,10,False,2026-05-13,2026,U14 Boys,completed
+d80b666bd38ea3a5,Wethersfield 14U Navy,Farmington 14U,10,1,True,2026-05-13,2026,U14 Boys,completed
+e9a873c9583a4ecb,Minnechaug 14U Green,Westfield 14U Red,2,7,False,2026-05-13,2026,U14 Boys,completed
+e9a873c9583a4ecb,Westfield 14U Red,Minnechaug 14U Green,7,2,True,2026-05-13,2026,U14 Boys,completed
+6e5b7af8cb9c6173,Colchester 14U Blue,Tolland 14U,1,0,True,2026-05-14,2026,U14 Boys,completed
+6e5b7af8cb9c6173,Tolland 14U,Colchester 14U Blue,0,1,False,2026-05-14,2026,U14 Boys,completed
+f1ccec60ddf57a7c,Granby 14U,Newington 14U,8,3,True,2026-05-14,2026,U14 Boys,completed
+f1ccec60ddf57a7c,Newington 14U,Granby 14U,3,8,False,2026-05-14,2026,U14 Boys,completed
+4bafea9616a0ee4c,Meriden 14U,Wolcott 14U,14,5,True,2026-05-15,2026,U14 Boys,completed
+4bafea9616a0ee4c,Wolcott 14U,Meriden 14U,5,14,False,2026-05-15,2026,U14 Boys,completed
+a68b8bcde3810b1d,Berlin 14U,Burlington 14U,10,2,True,2026-05-15,2026,U14 Boys,completed
+a68b8bcde3810b1d,Burlington 14U,Berlin 14U,2,10,False,2026-05-15,2026,U14 Boys,completed
+ab2c1d9676a8ec71,South Windsor 14U,Vernon 14U,4,6,False,2026-05-15,2026,U14 Boys,completed
+ab2c1d9676a8ec71,Vernon 14U,South Windsor 14U,6,4,True,2026-05-15,2026,U14 Boys,completed
+dbeb54cf830582aa,Northampton 14U,Westfield 14U Red,1,12,False,2026-05-15,2026,U14 Boys,completed
+dbeb54cf830582aa,Westfield 14U Red,Northampton 14U,12,1,True,2026-05-15,2026,U14 Boys,completed
+ffbaf25dfbe4c23f,Minnechaug 14U White,South Hadley 14U B,7,5,True,2026-05-15,2026,U14 Boys,completed
+ffbaf25dfbe4c23f,South Hadley 14U B,Minnechaug 14U White,5,7,False,2026-05-15,2026,U14 Boys,completed
+7d2844155ca8ee92,Amherst 14U,Berkshire 14U,13,0,True,2026-05-16,2026,U14 Boys,completed
+7d2844155ca8ee92,Berkshire 14U,Amherst 14U,0,13,False,2026-05-16,2026,U14 Boys,completed
+abcc69a6e2ab971a,Avon 14U,Wethersfield 14U Navy,8,6,True,2026-05-16,2026,U14 Boys,completed
+abcc69a6e2ab971a,Wethersfield 14U Navy,Avon 14U,6,8,False,2026-05-16,2026,U14 Boys,completed
+d370665ca4a043ac,Avon 14U,Wethersfield 14U White,5,2,True,2026-05-16,2026,U14 Boys,completed
+d370665ca4a043ac,Wethersfield 14U White,Avon 14U,2,5,False,2026-05-16,2026,U14 Boys,completed
+00cd869986490f09,Berlin 14U,Middletown 14U,13,2,True,2026-05-17,2026,U14 Boys,completed
+00cd869986490f09,Middletown 14U,Berlin 14U,2,13,False,2026-05-17,2026,U14 Boys,completed
+23cc3495a33ffc06,Minnechaug 14U Green,Suffield 14U Blue,4,15,False,2026-05-17,2026,U14 Boys,completed
+23cc3495a33ffc06,Suffield 14U Blue,Minnechaug 14U Green,15,4,True,2026-05-17,2026,U14 Boys,completed
+5c30c9d45a02f1b0,Simsbury 14U Blue,Westfield 14U Black,10,4,True,2026-05-17,2026,U14 Boys,completed
+5c30c9d45a02f1b0,Westfield 14U Black,Simsbury 14U Blue,4,10,False,2026-05-17,2026,U14 Boys,completed
+a2b6bb188e70a3bc,Minnechaug 14U White,Suffield 14U White,4,12,False,2026-05-17,2026,U14 Boys,completed
+a2b6bb188e70a3bc,Suffield 14U White,Minnechaug 14U White,12,4,True,2026-05-17,2026,U14 Boys,completed
+aabf25b804199b40,East Longmeadow 14U,Longmeadow 14U Black,8,10,False,2026-05-17,2026,U14 Boys,completed
+aabf25b804199b40,Longmeadow 14U Black,East Longmeadow 14U,10,8,True,2026-05-17,2026,U14 Boys,completed
+b5e3b554799b097a,West Hartford 14U Red,Wethersfield 14U White,2,7,False,2026-05-17,2026,U14 Boys,completed
+b5e3b554799b097a,Wethersfield 14U White,West Hartford 14U Red,7,2,True,2026-05-17,2026,U14 Boys,completed
+3f5d322fc60f949b,Middletown 14U,Wolcott 14U,3,9,False,2026-05-18,2026,U14 Boys,completed
+3f5d322fc60f949b,Wolcott 14U,Middletown 14U,9,3,True,2026-05-18,2026,U14 Boys,completed
+415ea5b4dedb86c6,Northampton 14U,South Hadley 14U,3,9,False,2026-05-18,2026,U14 Boys,completed
+415ea5b4dedb86c6,South Hadley 14U,Northampton 14U,9,3,True,2026-05-18,2026,U14 Boys,completed
+b20a8d99c6dfb8d4,East Longmeadow 14U,Minnechaug 14U Green,8,6,True,2026-05-18,2026,U14 Boys,completed
+b20a8d99c6dfb8d4,Minnechaug 14U Green,East Longmeadow 14U,6,8,False,2026-05-18,2026,U14 Boys,completed
+ee99cca41f547a67,Ellington 14U,Somers 14U Red,4,12,False,2026-05-18,2026,U14 Boys,completed
+ee99cca41f547a67,Somers 14U Red,Ellington 14U,12,4,True,2026-05-18,2026,U14 Boys,completed
+323d9989a39a2fe1,Amherst 14U,West Springfield 14U,4,3,True,2026-05-19,2026,U14 Boys,completed
+323d9989a39a2fe1,West Springfield 14U,Amherst 14U,3,4,False,2026-05-19,2026,U14 Boys,completed
+387ba849e0c1eb14,Newington 14U,Wethersfield 14U White,3,7,False,2026-05-19,2026,U14 Boys,completed
+387ba849e0c1eb14,Wethersfield 14U White,Newington 14U,7,3,True,2026-05-19,2026,U14 Boys,completed
+6d3f8b093fa3f5b8,Bristol 14U,Burlington 14U,2,13,False,2026-05-19,2026,U14 Boys,completed
+6d3f8b093fa3f5b8,Burlington 14U,Bristol 14U,13,2,True,2026-05-19,2026,U14 Boys,completed
+9babcd93bbf4f033,Berlin 14U,Glastonbury 14U White,4,13,False,2026-05-19,2026,U14 Boys,completed
+9babcd93bbf4f033,Glastonbury 14U White,Berlin 14U,13,4,True,2026-05-19,2026,U14 Boys,completed
+f15426e49a7f7329,East Longmeadow 14U,Westfield 14U Red,4,6,False,2026-05-19,2026,U14 Boys,completed
+f15426e49a7f7329,Westfield 14U Red,East Longmeadow 14U,6,4,True,2026-05-19,2026,U14 Boys,completed
+0cec7c572ffca23a,Minnechaug 14U White,Somers 14U Red,2,8,False,2026-05-20,2026,U14 Boys,completed
+0cec7c572ffca23a,Somers 14U Red,Minnechaug 14U White,8,2,True,2026-05-20,2026,U14 Boys,completed
+7ba75a56ce24a390,South Hadley 14U B,Westfield 14U Black,0,10,False,2026-05-20,2026,U14 Boys,completed
+7ba75a56ce24a390,Westfield 14U Black,South Hadley 14U B,10,0,True,2026-05-20,2026,U14 Boys,completed
+85e35d85f33140c2,Agawam 14U,Suffield 14U Blue,3,13,False,2026-05-20,2026,U14 Boys,completed
+85e35d85f33140c2,Suffield 14U Blue,Agawam 14U,13,3,True,2026-05-20,2026,U14 Boys,completed
+92524291cc34d1cb,Berkshire 14U,South Hadley 14U,0,16,False,2026-05-20,2026,U14 Boys,completed
+92524291cc34d1cb,South Hadley 14U,Berkshire 14U,16,0,True,2026-05-20,2026,U14 Boys,completed
+950172a429e2dde4,Glastonbury 14U White,RHAM 14U Gold,5,2,True,2026-05-20,2026,U14 Boys,completed
+950172a429e2dde4,RHAM 14U Gold,Glastonbury 14U White,2,5,False,2026-05-20,2026,U14 Boys,completed
+b64f8447abb135d4,West Hartford 14U Gold,Wethersfield 14U Navy,12,1,True,2026-05-20,2026,U14 Boys,completed
+b64f8447abb135d4,Wethersfield 14U Navy,West Hartford 14U Gold,1,12,False,2026-05-20,2026,U14 Boys,completed
+d400bd60ba5ad5f4,Ellington 14U,South Windsor 14U,10,1,True,2026-05-20,2026,U14 Boys,completed
+d400bd60ba5ad5f4,South Windsor 14U,Ellington 14U,1,10,False,2026-05-20,2026,U14 Boys,completed
+45b263cd06d27360,Bristol 14U,Meriden 14U,3,19,False,2026-05-21,2026,U14 Boys,completed
+45b263cd06d27360,Meriden 14U,Bristol 14U,19,3,True,2026-05-21,2026,U14 Boys,completed
+5f65b3ae20a991b5,Northampton 14U,West Springfield 14U,3,6,False,2026-05-21,2026,U14 Boys,completed
+5f65b3ae20a991b5,West Springfield 14U,Northampton 14U,6,3,True,2026-05-21,2026,U14 Boys,completed
+9f3b55c53d40c8d4,Ellington 14U,Vernon 14U,7,6,True,2026-05-21,2026,U14 Boys,completed
+9f3b55c53d40c8d4,Vernon 14U,Ellington 14U,6,7,False,2026-05-21,2026,U14 Boys,completed
+a7eab4f987b50955,Suffield 14U Blue,Westfield 14U Red,10,1,True,2026-05-21,2026,U14 Boys,completed
+a7eab4f987b50955,Westfield 14U Red,Suffield 14U Blue,1,10,False,2026-05-21,2026,U14 Boys,completed
+c20ee2103dae3924,Colchester 14U White,Tolland 14U,11,0,True,2026-05-21,2026,U14 Boys,completed
+c20ee2103dae3924,Tolland 14U,Colchester 14U White,0,11,False,2026-05-21,2026,U14 Boys,completed
+dd1a44d6b38e89ed,Glastonbury 14U White,Wethersfield 14U Navy,12,3,True,2026-05-21,2026,U14 Boys,completed
+dd1a44d6b38e89ed,Wethersfield 14U Navy,Glastonbury 14U White,3,12,False,2026-05-21,2026,U14 Boys,completed
+e569ab4f1735015f,RHAM 14U Navy,West Hartford 14U Red,6,5,True,2026-05-21,2026,U14 Boys,completed
+e569ab4f1735015f,West Hartford 14U Red,RHAM 14U Navy,5,6,False,2026-05-21,2026,U14 Boys,completed
+2ac49b7adf324647,Avon 14U,Newington 14U,10,0,True,2026-05-22,2026,U14 Boys,completed
+2ac49b7adf324647,Newington 14U,Avon 14U,0,10,False,2026-05-22,2026,U14 Boys,completed
+b7477ac8ea6690a9,RHAM 14U Gold,South Windsor 14U,15,1,True,2026-05-22,2026,U14 Boys,completed
+b7477ac8ea6690a9,South Windsor 14U,RHAM 14U Gold,1,15,False,2026-05-22,2026,U14 Boys,completed
+98505c110d947cc7,Meriden 14U,Newington 14U,14,0,True,2026-05-23,2026,U14 Boys,completed
+98505c110d947cc7,Newington 14U,Meriden 14U,0,14,False,2026-05-23,2026,U14 Boys,completed
+ae50cb99d8640e0a,Avon 14U,RHAM 14U Gold,6,3,True,2026-05-23,2026,U14 Boys,completed
+ae50cb99d8640e0a,RHAM 14U Gold,Avon 14U,3,6,False,2026-05-23,2026,U14 Boys,completed
+d80e2e8468225222,Colchester 14U Blue,Vernon 14U,7,3,True,2026-05-23,2026,U14 Boys,completed
+d80e2e8468225222,Vernon 14U,Colchester 14U Blue,3,7,False,2026-05-23,2026,U14 Boys,completed
+e0f9a134e540a7b2,Granby 14U,Southington 14U White,15,1,True,2026-05-23,2026,U14 Boys,completed
+e0f9a134e540a7b2,Southington 14U White,Granby 14U,1,15,False,2026-05-23,2026,U14 Boys,completed
+2b45924ae4586312,Avon 14U,Glastonbury 14U White,3,13,False,2026-05-24,2026,U14 Boys,completed
+2b45924ae4586312,Glastonbury 14U White,Avon 14U,13,3,True,2026-05-24,2026,U14 Boys,completed
+d0df1c7fd04ff893,Granby 14U,Southington 14U Blue,3,15,False,2026-05-24,2026,U14 Boys,completed
+d0df1c7fd04ff893,Southington 14U Blue,Granby 14U,15,3,True,2026-05-24,2026,U14 Boys,completed
+1e490e36f0c39167,Bristol 14U,Wolcott 14U,3,9,False,2026-05-26,2026,U14 Boys,completed
+1e490e36f0c39167,Wolcott 14U,Bristol 14U,9,3,True,2026-05-26,2026,U14 Boys,completed
+7831d6bd58a391e6,Burlington 14U,Granby 14U,8,8,False,2026-05-26,2026,U14 Boys,completed
+7831d6bd58a391e6,Granby 14U,Burlington 14U,8,8,False,2026-05-26,2026,U14 Boys,completed
+8d6dffb2f8819b35,Glastonbury 14U Blue,West Hartford 14U Red,5,5,False,2026-05-26,2026,U14 Boys,completed
+8d6dffb2f8819b35,West Hartford 14U Red,Glastonbury 14U Blue,5,5,False,2026-05-26,2026,U14 Boys,completed
+9141484517f34d38,Simsbury 14U A,Westfield 14U Red,12,5,True,2026-05-26,2026,U14 Boys,completed
+9141484517f34d38,Westfield 14U Red,Simsbury 14U A,5,12,False,2026-05-26,2026,U14 Boys,completed
+c6a0411a529c8dee,Longmeadow 14U White,Suffield 14U White,0,14,False,2026-05-26,2026,U14 Boys,completed
+c6a0411a529c8dee,Suffield 14U White,Longmeadow 14U White,14,0,True,2026-05-26,2026,U14 Boys,completed
+dd333fd7b28ad38f,Colchester 14U White,Wethersfield 14U White,5,3,True,2026-05-26,2026,U14 Boys,completed
+dd333fd7b28ad38f,Wethersfield 14U White,Colchester 14U White,3,5,False,2026-05-26,2026,U14 Boys,completed
+270b9f28d24e888a,Minnechaug 14U Green,Somers 14U White,10,9,True,2026-05-27,2026,U14 Boys,completed
+270b9f28d24e888a,Somers 14U White,Minnechaug 14U Green,9,10,False,2026-05-27,2026,U14 Boys,completed
+31571064a9621551,Simsbury 14U Blue,Suffield 14U White,11,13,False,2026-05-27,2026,U14 Boys,completed
+31571064a9621551,Suffield 14U White,Simsbury 14U Blue,13,11,True,2026-05-27,2026,U14 Boys,completed
+7b531d7cfbc43360,RHAM 14U Navy,Tolland 14U,9,1,True,2026-05-27,2026,U14 Boys,completed
+7b531d7cfbc43360,Tolland 14U,RHAM 14U Navy,1,9,False,2026-05-27,2026,U14 Boys,completed
+aa1d5f07bc33bd14,Newington 14U,Wethersfield 14U Navy,1,16,False,2026-05-27,2026,U14 Boys,completed
+aa1d5f07bc33bd14,Wethersfield 14U Navy,Newington 14U,16,1,True,2026-05-27,2026,U14 Boys,completed
+2686667cf7157c86,Farmington 14U,Meriden 14U,1,15,False,2026-05-28,2026,U14 Boys,completed
+2686667cf7157c86,Meriden 14U,Farmington 14U,15,1,True,2026-05-28,2026,U14 Boys,completed
+b36a8f15aad7bca7,Amherst 14U,West Springfield 14U,7,4,True,2026-05-28,2026,U14 Boys,completed
+b36a8f15aad7bca7,West Springfield 14U,Amherst 14U,4,7,False,2026-05-28,2026,U14 Boys,completed
+b7f8ad848a5c6104,Bristol 14U,Middletown 14U,5,6,False,2026-05-28,2026,U14 Boys,completed
+b7f8ad848a5c6104,Middletown 14U,Bristol 14U,6,5,True,2026-05-28,2026,U14 Boys,completed
+cd3cb11e29b622bb,Longmeadow 14U White,Westfield 14U Black,3,3,False,2026-05-28,2026,U14 Boys,completed
+cd3cb11e29b622bb,Westfield 14U Black,Longmeadow 14U White,3,3,False,2026-05-28,2026,U14 Boys,completed
+e7961e9c3ef0ed90,South Hadley 14U,Westfield 14U Red,3,7,False,2026-05-28,2026,U14 Boys,completed
+e7961e9c3ef0ed90,Westfield 14U Red,South Hadley 14U,7,3,True,2026-05-28,2026,U14 Boys,completed
+2a74140905c81903,Berlin 14U,RHAM 14U Gold,5,6,False,2026-05-29,2026,U14 Boys,completed
+2a74140905c81903,RHAM 14U Gold,Berlin 14U,6,5,True,2026-05-29,2026,U14 Boys,completed
+e53a9a120141d74c,South Windsor 14U,Tolland 14U,9,2,True,2026-05-29,2026,U14 Boys,completed
+e53a9a120141d74c,Tolland 14U,South Windsor 14U,2,9,False,2026-05-29,2026,U14 Boys,completed
+30f9c3b7afe6ae9f,Farmington 14U,Granby 14U,3,10,False,2026-05-30,2026,U14 Boys,completed
+30f9c3b7afe6ae9f,Granby 14U,Farmington 14U,10,3,True,2026-05-30,2026,U14 Boys,completed
+5e030bbf521c50a0,Newington 14U,Wolcott 14U,0,6,False,2026-05-30,2026,U14 Boys,completed
+5e030bbf521c50a0,Wolcott 14U,Newington 14U,6,0,True,2026-05-30,2026,U14 Boys,completed
+b75b8f1b3164c286,Minnechaug 14U White,Tolland 14U,7,3,True,2026-05-30,2026,U14 Boys,completed
+b75b8f1b3164c286,Tolland 14U,Minnechaug 14U White,3,7,False,2026-05-30,2026,U14 Boys,completed
+dc5dab0de0b86796,Berlin 14U,Meriden 14U,4,15,False,2026-05-30,2026,U14 Boys,completed
+dc5dab0de0b86796,Meriden 14U,Berlin 14U,15,4,True,2026-05-30,2026,U14 Boys,completed
+6d7804f8e1c8320b,Glastonbury 14U Blue,Southington 14U White,5,2,True,2026-05-31,2026,U14 Boys,completed
+6d7804f8e1c8320b,Southington 14U White,Glastonbury 14U Blue,2,5,False,2026-05-31,2026,U14 Boys,completed
+9cb7cb7cdf29b9ef,Glastonbury 14U White,Southington 14U Blue,2,7,False,2026-05-31,2026,U14 Boys,completed
+9cb7cb7cdf29b9ef,Southington 14U Blue,Glastonbury 14U White,7,2,True,2026-05-31,2026,U14 Boys,completed

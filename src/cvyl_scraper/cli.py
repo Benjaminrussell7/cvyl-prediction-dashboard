@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
+
+import yaml
 
 import pandas as pd
 
@@ -9,6 +12,7 @@ from cvyl_scraper.branding import discover_team_branding
 from cvyl_scraper.calibration import build_power_rating_calibration
 from cvyl_scraper.cleaning import build_canonical_games, split_by_status
 from cvyl_scraper.config import load_sources, load_team_aliases
+from cvyl_scraper.data_quality import validate_canonical_games
 from cvyl_scraper.discovery import discover_team_sources
 from cvyl_scraper.elo import build_elo_outputs
 from cvyl_scraper.export import export_csv
@@ -16,6 +20,8 @@ from cvyl_scraper.historical_snapshots import build_historical_snapshots
 from cvyl_scraper.model_comparison import build_model_comparison_outputs
 from cvyl_scraper.model_comparison_power_v4 import build_model_comparison_power_v4_outputs
 from cvyl_scraper.model_comparison_v3 import build_model_comparison_v3_outputs
+from cvyl_scraper.model_reliability import build_power_v4_reliability_summary
+from cvyl_scraper.league_scope import apply_league_scope, require_age_group
 from cvyl_scraper.modeling import build_team_games
 from cvyl_scraper.parsing import parse_schedule_page
 from cvyl_scraper.prediction import format_matchup_prediction, predict_matchup_from_file
@@ -24,6 +30,12 @@ from cvyl_scraper.power_v2 import build_power_ratings_v2
 from cvyl_scraper.power_v3_recency import build_power_ratings_v3_recency
 from cvyl_scraper.power_v4_opponent_adjusted import build_power_ratings_v4_opponent_adjusted
 from cvyl_scraper.scraping import fetch_page
+from cvyl_scraper.seasons import select_modeling_season
+from cvyl_scraper.season_rollover import (
+    SeasonNotReady, VerifiedSeason, archive_previous_seasons,
+    describe_roster_changes, guard_existing_season, prepare_season,
+    read_existing_games, roster_floor, write_season_manifest,
+)
 from cvyl_scraper.sos import build_sos
 from cvyl_scraper.source_config import generate_discovered_sources_config
 from cvyl_scraper.team_identity import export_team_identity_audit
@@ -34,6 +46,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Scrape CVYL lacrosse schedules and scores into cleaned CSV files."
     )
+    parser.add_argument("--age-group", choices=("u12", "u14"), default="u12",
+                        help="Independent age-group pipeline (default u12; u14 uses separate data paths).")
+    parser.add_argument("--canonical-input", type=Path,
+                        help="Build dashboard tables offline from verified canonical CSV; no scraping.")
     parser.add_argument("--config", default="config/sources.yml", help="YAML source config path.")
     parser.add_argument(
         "--team-aliases",
@@ -156,6 +172,11 @@ def main() -> None:
         help="Opponent-adjusted Power v4 calibration bucket CSV output path.",
     )
     parser.add_argument(
+        "--power-v4-reliability-output",
+        default="data/processed/cvyl_power_v4_reliability.csv",
+        help="Power v4 performance by minimum pregame sample-size bucket.",
+    )
+    parser.add_argument(
         "--trends-output",
         default="data/processed/cvyl_trends.csv",
         help="Recent team trend and momentum CSV output path.",
@@ -164,6 +185,35 @@ def main() -> None:
         "--historical-snapshots-output",
         default="data/processed/cvyl_historical_snapshots.csv",
         help="Weekly league historical snapshots CSV output path.",
+    )
+    parser.add_argument(
+        "--refresh-season", type=int,
+        help="Verify and discover this official CVYL season before replacing dashboard data.",
+    )
+    parser.add_argument(
+        "--season-check-only", action="store_true",
+        help="Check the target season's readiness without changing any files.",
+    )
+    parser.add_argument(
+        "--min-season-teams", type=int,
+        help="Optional reviewed minimum roster size; default is 75%% of the last known roster.",
+    )
+    parser.add_argument(
+        "--season-manifest-dir", default="config/seasons",
+        help="Directory for verified season-specific source inventories.",
+    )
+    parser.add_argument(
+        "--history-dir", default="data/history",
+        help="Directory for immutable completed-game rollover archives.",
+    )
+    parser.add_argument(
+        "--model-season",
+        type=int,
+        default=None,
+        help=(
+            "Season used for all dashboard and model outputs; "
+            "defaults to the latest parsed season."
+        ),
     )
     parser.add_argument(
         "--elo-k-factor",
@@ -265,7 +315,19 @@ def main() -> None:
         default="data/processed/cvyl_power_ratings_v2.csv",
         help="Power Ratings v2 CSV input path for matchup prediction context.",
     )
+    parser.add_argument(
+        "--prediction-power-ratings",
+        default="data/processed/cvyl_power_ratings_v4_opponent_adjusted.csv",
+        help="Current Power Ratings CSV for calibrated matchup prediction.",
+    )
     args = parser.parse_args()
+    age_group = apply_league_scope(parser, args)
+    if args.canonical_input is not None and (args.refresh_season is not None or args.discover_url):
+        parser.error("--canonical-input cannot be combined with live discovery or refresh.")
+    if args.age_group == "u14" and (args.discover_url or args.generate_discovered_config):
+        parser.error("U14 uses verified age-group discovery via --refresh-season.")
+    if args.season_check_only and args.refresh_season is None:
+        parser.error("--season-check-only requires --refresh-season.")
 
     if args.predict_team_a or args.predict_team_b:
         if not args.predict_team_a or not args.predict_team_b:
@@ -277,6 +339,7 @@ def main() -> None:
             args.prediction_team_games,
             args.prediction_sos,
             args.prediction_power_v2,
+            args.prediction_power_ratings,
         )
         print(format_matchup_prediction(prediction))
         return
@@ -314,15 +377,84 @@ def main() -> None:
             f"to {args.discovered_sources_output}"
         )
 
-    sources = load_sources(args.config)
-    raw_frames = []
-    for source in sources:
-        page = fetch_page(source.url)
-        raw_frames.append(parse_schedule_page(page.html, source))
-
-    raw_games = pd.concat(raw_frames, ignore_index=True) if raw_frames else pd.DataFrame()
     team_aliases = load_team_aliases(args.team_aliases)
-    games = build_canonical_games(raw_games, team_aliases=team_aliases)
+    candidate = None
+    offline_candidate = None
+    if args.canonical_input is not None:
+        raw = read_existing_games(args.canonical_input)
+        require_age_group(raw, age_group)
+        games, modeling_season = select_modeling_season(raw, args.model_season)
+        existing = read_existing_games(args.output)
+        offline_candidate = VerifiedSeason(games, (), modeling_season, age_group)
+        guard_existing_season(existing, offline_candidate)
+    elif args.refresh_season is not None:
+        if args.model_season is not None and args.model_season != args.refresh_season:
+            parser.error("--model-season must match --refresh-season.")
+        if args.discover_url:
+            parser.error("--refresh-season performs its own verified division discovery.")
+        existing = read_existing_games(args.output)
+        if not existing.empty:
+            require_age_group(existing, age_group)
+        if not existing.empty and pd.to_numeric(existing["season"]).max() > args.refresh_season:
+            parser.error("Refusing to roll the dashboard backwards to an older season.")
+        manifest_dir = Path(args.season_manifest_dir)
+        references = [manifest_dir / f"{args.refresh_season}.yml",
+                      manifest_dir / f"{args.refresh_season - 1}.yml", Path(args.config)]
+        reference_rosters = {
+            path: yaml.safe_load(path.read_text(encoding="utf-8"))["sources"]
+            for path in references if path.is_file()
+        }
+        if not reference_rosters:
+            parser.error("A reference source config or season manifest is required.")
+        if args.age_group == "u14" and any(
+            row.get("division") != age_group
+            for rows in reference_rosters.values() for row in rows
+        ):
+            parser.error("U14 reference rosters must contain only U14 Boys sources.")
+        reference_sources = next(iter(reference_rosters.values()))
+        # Keep the floor anchored to the preceding season as well as the
+        # current inventory. Repeatedly shrinking partial discovery must
+        # not ratchet the threshold down on each refresh.
+        prior_reference = reference_rosters.get(references[1], reference_rosters.get(references[2], reference_sources))
+        reference_count = max(len(reference_sources), len(prior_reference))
+        minimum = args.min_season_teams if args.min_season_teams is not None else roster_floor(reference_count)
+        try:
+            candidate = prepare_season(
+                args.refresh_season, min_teams=minimum, team_aliases=team_aliases, age_group=age_group,
+            )
+        except SeasonNotReady as exc:
+            # Before a season opens, a clean no-op is expected. Once it is
+            # already published, the same condition is a pipeline problem.
+            if not existing.empty and pd.to_numeric(existing["season"]).eq(args.refresh_season).any():
+                raise
+            print(f"Season {args.refresh_season} not ready: {exc}")
+            print("SEASON_REFRESH_STATUS=not_ready")
+            return
+        require_age_group(candidate.games, age_group)
+        if candidate.excluded_observations:
+            print(f"Excluded {candidate.excluded_observations} non-roster or same-team source observations.")
+        guard_existing_season(existing, candidate)
+        for message in describe_roster_changes(candidate, reference_sources):
+            print(message)
+        games, modeling_season = select_modeling_season(candidate.games, args.refresh_season)
+        if args.season_check_only:
+            print(f"Verified {len(candidate.teams)} teams and {len(games)} games for {modeling_season}.")
+            print("SEASON_REFRESH_STATUS=check_only")
+            return
+    else:
+        if args.age_group == "u14":
+            parser.error("U14 requires --refresh-season or --canonical-input; static unverified scraping is disabled.")
+        sources = load_sources(args.config)
+        raw_frames = []
+        for source in sources:
+            page = fetch_page(source.url)
+            raw_frames.append(parse_schedule_page(page.html, source))
+
+        raw_games = pd.concat(raw_frames, ignore_index=True) if raw_frames else pd.DataFrame()
+        games = build_canonical_games(raw_games, team_aliases=team_aliases)
+        validate_canonical_games(games)
+        games, modeling_season = select_modeling_season(games, args.model_season)
+    require_age_group(games, age_group)
     completed, scheduled = split_by_status(games)
     team_games = build_team_games(games)
     elo_ratings, elo_history = build_elo_outputs(
@@ -366,6 +498,13 @@ def main() -> None:
         model_comparison_power_v4_summary,
         power_v4_opponent_adjusted_calibration,
     ) = build_model_comparison_power_v4_outputs(games)
+    power_v4_reliability = build_power_v4_reliability_summary(model_comparison_power_v4)
+
+    # All model calculations have succeeded. Archive old completed games
+    # before any dashboard table is replaced.
+    if candidate is not None or offline_candidate is not None:
+        for archive in archive_previous_seasons(existing, modeling_season, args.history_dir):
+            print(f"Preserved previous dashboard results in {archive}")
 
     export_csv(games, args.output)
     export_csv(completed, args.completed_output)
@@ -398,7 +537,14 @@ def main() -> None:
         power_v4_opponent_adjusted_calibration,
         args.power_v4_opponent_adjusted_calibration_output,
     )
+    export_csv(power_v4_reliability, args.power_v4_reliability_output)
 
+    if candidate is not None:
+        manifest = write_season_manifest(candidate, args.season_manifest_dir)
+        print(f"Verified {len(candidate.teams)} sources in {manifest}")
+        print("SEASON_REFRESH_STATUS=ready")
+
+    print(f"Selected {modeling_season} {age_group} as the modeling season")
     print(f"Exported {len(games)} games to {args.output}")
     print(f"Exported {len(completed)} completed games to {args.completed_output}")
     print(f"Exported {len(scheduled)} scheduled games to {args.scheduled_output}")
@@ -453,6 +599,10 @@ def main() -> None:
     print(
         f"Exported {len(power_v4_opponent_adjusted_calibration)} Power v4 calibration rows "
         f"to {args.power_v4_opponent_adjusted_calibration_output}"
+    )
+    print(
+        f"Exported {len(power_v4_reliability)} Power v4 reliability rows "
+        f"to {args.power_v4_reliability_output}"
     )
 
 

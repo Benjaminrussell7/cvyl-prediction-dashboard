@@ -1,0 +1,10 @@
+evidence,period,scope,family,model,games,ties,winner_accuracy,pick_coverage,brier_score,log_loss,team_goals_mae,margin_mae,total_goals_mae,total_goals_bias,power_favorite_agreement
+retrospective,season,all,probability,power_v4,59,1.0,0.7586206896551724,1.0,0.16630884449152294,0.5198989480021142,,,,,
+retrospective,season,all,probability,power_v4_research,59,1.0,0.7586206896551724,1.0,0.16630884449152294,0.5198989480021142,,,,,
+retrospective,season,all,probability,power_v5,59,1.0,0.7586206896551724,1.0,0.15447605650743104,0.48380052887040137,,,,,
+retrospective,season,all,probability,adaptive_v5,59,1.0,0.7586206896551724,1.0,0.15447605650743104,0.48380052887040137,,,,,
+retrospective,season,all,probability,faster_learning,59,1.0,0.7586206896551724,1.0,0.16630588781499187,0.5198901240764648,,,,,
+retrospective,season,both_observed,score,current_score,59,,,,,,2.410921329141668,4.1555501936857855,2.34458526407679,0.06281726747828455,0.9152542372881356
+retrospective,season,both_observed,score,score_challenger,59,,,,,,1.9657824124980583,3.202294320222358,2.3445852640767897,0.06281726747828474,0.8983050847457628
+retrospective,season,all,score,current_score,59,,,,,,2.410921329141668,4.1555501936857855,2.34458526407679,0.06281726747828455,0.9152542372881356
+retrospective,season,all,score,score_challenger,59,,,,,,1.9657824124980583,3.202294320222358,2.3445852640767897,0.06281726747828474,0.8983050847457628

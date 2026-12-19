@@ -1,0 +1,208 @@
+game_date,home_team,away_team,actual_winner,elo_predicted_winner,elo_win_probability,power_v2_predicted_winner,power_v2_win_probability,hybrid_predicted_winner,hybrid_win_probability,elo_correct,power_v2_correct,hybrid_correct
+2026-04-04,Meriden 14U,RHAM 14U Gold,Meriden 14U,Meriden 14U,0.5,Meriden 14U,0.5,Meriden 14U,0.5,True,True,True
+2026-04-07,Suffield 14U Blue,East Longmeadow 14U,East Longmeadow 14U,Suffield 14U Blue,0.5,Suffield 14U Blue,0.5,Suffield 14U Blue,0.5,False,False,False
+2026-04-08,Somers 14U White,East Longmeadow 14U,East Longmeadow 14U,East Longmeadow 14U,0.5123327753273192,East Longmeadow 14U,0.5078118642792044,East Longmeadow 14U,0.5069526768274483,True,True,True
+2026-04-09,Farmington 14U,Newington 14U,Farmington 14U,Farmington 14U,0.5,Farmington 14U,0.5,Farmington 14U,0.5,True,True,True
+2026-04-09,Ellington 14U,Tolland 14U,Ellington 14U,Ellington 14U,0.5,Ellington 14U,0.5,Ellington 14U,0.5,True,True,True
+2026-04-09,Suffield 14U Blue,RHAM 14U Gold,Suffield 14U Blue,Suffield 14U Blue,0.513098459030178,Suffield 14U Blue,0.5467381519846138,Suffield 14U Blue,0.5324146854328653,True,True,True
+2026-04-10,Minnechaug 14U White,Simsbury 14U Blue,Simsbury 14U Blue,Minnechaug 14U White,0.5,Minnechaug 14U White,0.5,Minnechaug 14U White,0.5,False,False,False
+2026-04-10,Simsbury 14U A,Avon 14U,Simsbury 14U A,Simsbury 14U A,0.5,Simsbury 14U A,0.5,Simsbury 14U A,0.5,True,True,True
+2026-04-11,Avon 14U,Berlin 14U,Berlin 14U,Berlin 14U,0.5294209633447011,Berlin 14U,0.5596109657638044,Berlin 14U,0.5433008010638345,True,True,True
+2026-04-11,Meriden 14U,Vernon 14U,Meriden 14U,Meriden 14U,0.5254148122865702,Meriden 14U,0.5531834727056181,Meriden 14U,0.5384906773764749,True,True,True
+2026-04-11,Southington 14U Blue,Newington 14U,Southington 14U Blue,Southington 14U Blue,0.5173411980601992,Southington 14U Blue,0.523420348936324,Southington 14U Blue,0.517863741400751,True,True,True
+2026-04-12,Minnechaug 14U White,Longmeadow 14U White,Longmeadow 14U White,Longmeadow 14U White,0.534420678928591,Longmeadow 14U White,0.5467381519846138,Longmeadow 14U White,0.5356484990758342,True,True,True
+2026-04-12,Minnechaug 14U Green,Longmeadow 14U Black,Longmeadow 14U Black,Minnechaug 14U Green,0.5,Minnechaug 14U Green,0.5,Minnechaug 14U Green,0.5,False,False,False
+2026-04-14,Westfield 14U Red,Northampton 14U,Westfield 14U Red,Westfield 14U Red,0.5,Westfield 14U Red,0.5,Westfield 14U Red,0.5,True,True,True
+2026-04-14,Berlin 14U,Bristol 14U,Berlin 14U,Berlin 14U,0.5120908151770786,Bristol 14U,0.5026041431194082,Berlin 14U,0.5001454910244952,True,False,True
+2026-04-15,Newington 14U,Berlin 14U,Berlin 14U,Berlin 14U,0.591207580471081,Berlin 14U,0.6076631698328916,Berlin 14U,0.5843017737871814,True,True,True
+2026-04-16,Longmeadow 14U White,East Longmeadow 14U,East Longmeadow 14U,East Longmeadow 14U,0.5076776415339577,East Longmeadow 14U,0.5143190002345266,East Longmeadow 14U,0.5104754795263233,True,True,True
+2026-04-18,Newington 14U,Vernon 14U,Vernon 14U,Vernon 14U,0.5565586517102241,Vernon 14U,0.563458031330794,Vernon 14U,0.5499383431386375,True,True,True
+2026-04-18,Meriden 14U,Wolcott 14U,Meriden 14U,Meriden 14U,0.5472383750165625,Meriden 14U,0.5905093570922398,Meriden 14U,0.5662958083711461,True,True,True
+2026-04-19,Southington 14U Blue,South Windsor 14U,Southington 14U Blue,Southington 14U Blue,0.5346097793990171,Southington 14U Blue,0.5602526536332625,Southington 14U Blue,0.5445065788040084,True,True,True
+2026-04-19,RHAM 14U Navy,Southington 14U White,Southington 14U White,RHAM 14U Navy,0.5,RHAM 14U Navy,0.5,RHAM 14U Navy,0.5,False,False,False
+2026-04-21,Simsbury 14U A,Glastonbury 14U White,Simsbury 14U A,Simsbury 14U A,0.5294209633447012,Simsbury 14U A,0.5698526514141571,Simsbury 14U A,0.5500125728951936,True,True,True
+2026-04-21,Tolland 14U,Ellington 14U,Ellington 14U,Ellington 14U,0.5693759041677224,Ellington 14U,0.5876276187386233,Ellington 14U,0.5677466972014237,True,True,True
+2026-04-22,Glastonbury 14U Blue,Colchester 14U White,Colchester 14U White,Glastonbury 14U Blue,0.5,Glastonbury 14U Blue,0.5,Glastonbury 14U Blue,0.5,False,False,False
+2026-04-22,West Hartford 14U Red,Meriden 14U,Meriden 14U,Meriden 14U,0.575577339292447,Meriden 14U,0.6206216158802703,Meriden 14U,0.5905473783766317,True,True,True
+2026-04-22,Wethersfield 14U Navy,Southington 14U Blue,Southington 14U Blue,Southington 14U Blue,0.568513517265071,Southington 14U Blue,0.588889130767832,Southington 14U Blue,0.5684462050116219,True,True,True
+2026-04-23,Simsbury 14U Blue,Somers 14U Red,Somers 14U Red,Simsbury 14U Blue,0.534420678928591,Simsbury 14U Blue,0.5608941401625672,Simsbury 14U Blue,0.5448977227326148,False,False,False
+2026-04-23,Meriden 14U,Middletown 14U,Meriden 14U,Meriden 14U,0.6085080246778617,Meriden 14U,0.6289646649499733,Meriden 14U,0.6011108404236072,True,True,True
+2026-04-23,Southington 14U White,Wolcott 14U,Wolcott 14U,Southington 14U White,0.5432970889093619,Southington 14U White,0.5683199834782481,Southington 14U White,0.5511062154487757,False,False,False
+2026-04-24,Newington 14U,South Windsor 14U,Newington 14U,South Windsor 14U,0.5668818786737668,South Windsor 14U,0.5828516403694959,South Windsor 14U,0.5642255176486337,False,False,False
+2026-04-24,RHAM 14U Gold,Ellington 14U,RHAM 14U Gold,Ellington 14U,0.6171402779752744,Ellington 14U,0.6691768175253519,Ellington 14U,0.6295932523660419,False,False,False
+2026-04-24,Minnechaug 14U White,Tolland 14U,Tolland 14U,Minnechaug 14U White,0.5155635813930333,Minnechaug 14U White,0.5022321280285059,Minnechaug 14U White,0.5038172953103751,False,False,False
+2026-04-25,Suffield 14U White,South Hadley 14U B,Suffield 14U White,Suffield 14U White,0.5,Suffield 14U White,0.5,Suffield 14U White,0.5,True,True,True
+2026-04-25,Wolcott 14U,Farmington 14U,Farmington 14U,Farmington 14U,0.5314279267770683,Farmington 14U,0.5488761604203807,Farmington 14U,0.5365892039430464,True,True,True
+2026-04-25,Southington 14U Blue,RHAM 14U Gold,Southington 14U Blue,Southington 14U Blue,0.6125005853485266,Southington 14U Blue,0.6620976826200573,Southington 14U Blue,0.6240604718318227,True,True,True
+2026-04-25,Glastonbury 14U Blue,Southington 14U White,Southington 14U White,Southington 14U White,0.5133484660986096,Southington 14U White,0.5011160695749807,Southington 14U White,0.5027549086076987,True,True,True
+2026-04-25,Wethersfield 14U Navy,Vernon 14U,Wethersfield 14U Navy,Vernon 14U,0.5263236656069491,Vernon 14U,0.574424327848444,Vernon 14U,0.5525481292164909,False,False,False
+2026-04-25,Wethersfield 14U White,RHAM 14U Navy,RHAM 14U Navy,Wethersfield 14U White,0.514620360074526,Wethersfield 14U White,0.5190879411960951,Wethersfield 14U White,0.5146319887504415,False,False,False
+2026-04-25,Berlin 14U,Granby 14U,Berlin 14U,Berlin 14U,0.5665604710316609,Berlin 14U,0.5930437529269773,Berlin 14U,0.5708884294342802,True,True,True
+2026-04-25,Meriden 14U,Colchester 14U Blue,Meriden 14U,Meriden 14U,0.6371475510299283,Meriden 14U,0.6473227473730947,Meriden 14U,0.6178229793637594,True,True,True
+2026-04-26,Somers 14U White,Westfield 14U Red,Somers 14U White,Westfield 14U Red,0.540777399623101,Westfield 14U Red,0.557898829624702,Westfield 14U Red,0.5439025558781505,False,False,False
+2026-04-26,Southington 14U Blue,Avon 14U,Southington 14U Blue,Southington 14U Blue,0.650070657882551,Southington 14U Blue,0.704371926405692,Southington 14U Blue,0.6589179393905921,True,True,True
+2026-04-26,Somers 14U Red,Westfield 14U Black,Somers 14U Red,Somers 14U Red,0.5315512513466547,Somers 14U Red,0.5825702064623147,Somers 14U Red,0.5586970408710685,True,True,True
+2026-04-26,Simsbury 14U A,West Hartford 14U Gold,Simsbury 14U A,Simsbury 14U A,0.5580964504494237,Simsbury 14U A,0.601972454802278,Simsbury 14U A,0.5755134869364135,True,True,True
+2026-04-26,Minnechaug 14U Green,Suffield 14U Blue,Suffield 14U Blue,Suffield 14U Blue,0.541784262939337,Suffield 14U Blue,0.6196576165729375,Suffield 14U Blue,0.5848527038902644,True,True,True
+2026-04-26,Minnechaug 14U White,Suffield 14U White,Suffield 14U White,Suffield 14U White,0.6028257479039019,Suffield 14U White,0.679178699175393,Suffield 14U White,0.6343498809301568,True,True,True
+2026-04-26,Colchester 14U White,West Hartford 14U Red,West Hartford 14U Red,Colchester 14U White,0.5473451725650388,Colchester 14U White,0.5651654184333281,Colchester 14U White,0.5496538613585399,False,False,False
+2026-04-26,Colchester 14U Blue,Ellington 14U,Colchester 14U Blue,Ellington 14U,0.5441298002589936,Ellington 14U,0.5209296031743236,Ellington 14U,0.5203263521356083,False,False,False
+2026-04-27,Newington 14U,Meriden 14U,Meriden 14U,Meriden 14U,0.7206434145272331,Meriden 14U,0.7620735424486469,Meriden 14U,0.7110932213949226,True,True,True
+2026-04-27,Amherst 14U,South Hadley 14U,South Hadley 14U,Amherst 14U,0.5,Amherst 14U,0.5,Amherst 14U,0.5,False,False,False
+2026-04-27,Suffield 14U White,Westfield 14U Black,Suffield 14U White,Suffield 14U White,0.5758532421565706,Suffield 14U White,0.6104977014421156,Suffield 14U White,0.5838483598495111,True,True,True
+2026-04-27,Berlin 14U,Wethersfield 14U Navy,Wethersfield 14U Navy,Berlin 14U,0.5767136531730666,Berlin 14U,0.5698445455552522,Berlin 14U,0.557199766750829,False,False,False
+2026-04-28,Glastonbury 14U White,Avon 14U,Glastonbury 14U White,Glastonbury 14U White,0.539691528096793,Glastonbury 14U White,0.5219476929291686,Glastonbury 14U White,0.5203099475856863,True,True,True
+2026-04-28,Bristol 14U,Middletown 14U,Middletown 14U,Bristol 14U,0.5023565785306361,Middletown 14U,0.5149508987974263,Middletown 14U,0.5093616781360703,False,True,True
+2026-04-28,Farmington 14U,Granby 14U,Granby 14U,Farmington 14U,0.558240804844427,Farmington 14U,0.5713839816769324,Farmington 14U,0.55538370737611,False,False,False
+2026-04-29,Minnechaug 14U Green,Westfield 14U Red,Tie,Westfield 14U Red,0.5629678881720968,Westfield 14U Red,0.6235078799408693,Westfield 14U Red,0.5905867221147909,False,False,False
+2026-04-29,Agawam 14U,Berkshire 14U,Agawam 14U,Agawam 14U,0.5,Agawam 14U,0.5,Agawam 14U,0.5,True,True,True
+2026-04-29,South Windsor 14U,RHAM 14U Gold,RHAM 14U Gold,RHAM 14U Gold,0.5106809715052236,RHAM 14U Gold,0.5314934702425521,RHAM 14U Gold,0.5221072564190448,True,True,True
+2026-04-29,Wethersfield 14U White,Colchester 14U White,Wethersfield 14U White,Colchester 14U White,0.5234747390638124,Colchester 14U White,0.5258326328663291,Colchester 14U White,0.5203657593311009,False,False,False
+2026-04-29,Somers 14U Red,Suffield 14U White,Somers 14U Red,Suffield 14U White,0.5102207248086141,Somers 14U Red,0.5317651959736424,Somers 14U Red,0.5191121088913898,False,True,True
+2026-04-29,Wolcott 14U,Newington 14U,Wolcott 14U,Wolcott 14U,0.5666844846645477,Wolcott 14U,0.5808124113532259,Wolcott 14U,0.5628554749667588,True,True,True
+2026-04-29,Southington 14U Blue,Berlin 14U,Southington 14U Blue,Southington 14U Blue,0.5724477828513728,Southington 14U Blue,0.6028848673274662,Southington 14U Blue,0.5782848180380894,True,True,True
+2026-04-30,Wolcott 14U,Southington 14U White,Wolcott 14U,Southington 14U White,0.535386396323003,Southington 14U White,0.5713465248357512,Southington 14U White,0.5518941961934505,False,False,False
+2026-04-30,Longmeadow 14U White,Avon 14U,Avon 14U,Longmeadow 14U White,0.5812841765087804,Longmeadow 14U White,0.5912687888571001,Longmeadow 14U White,0.5719600516198022,False,False,False
+2026-04-30,Farmington 14U,Burlington 14U,Burlington 14U,Farmington 14U,0.5121056839481907,Farmington 14U,0.5099596199398765,Farmington 14U,0.5083143037016123,False,False,False
+2026-04-30,Ellington 14U,Colchester 14U Blue,Colchester 14U Blue,Ellington 14U,0.5027667990541339,Colchester 14U Blue,0.5334163127857341,Colchester 14U Blue,0.5213195287165242,False,True,True
+2026-04-30,Westfield 14U Black,Simsbury 14U Blue,Simsbury 14U Blue,Simsbury 14U Blue,0.560259257153656,Simsbury 14U Blue,0.6166720402106813,Simsbury 14U Blue,0.5856126733408377,True,True,True
+2026-04-30,West Hartford 14U Gold,Longmeadow 14U Black,West Hartford 14U Gold,Longmeadow 14U Black,0.5391530641877347,Longmeadow 14U Black,0.551036909101804,Longmeadow 14U Black,0.5391730795676402,False,False,False
+2026-05-01,Berkshire 14U,West Springfield 14U,West Springfield 14U,West Springfield 14U,0.544915539383303,West Springfield 14U,0.5182210941613647,West Springfield 14U,0.5186860054867912,True,True,True
+2026-05-01,Minnechaug 14U Green,East Longmeadow 14U,East Longmeadow 14U,East Longmeadow 14U,0.6149933429254812,East Longmeadow 14U,0.6714705667356973,East Longmeadow 14U,0.6308439796521017,True,True,True
+2026-05-01,Vernon 14U,RHAM 14U Gold,RHAM 14U Gold,RHAM 14U Gold,0.527398293088699,RHAM 14U Gold,0.544100137118738,RHAM 14U Gold,0.5328611331840798,True,True,True
+2026-05-02,Somers 14U Red,Westfield 14U Black,Somers 14U Red,Somers 14U Red,0.6568172121060858,Somers 14U Red,0.7539500707100257,Somers 14U Red,0.6956220388577713,True,True,True
+2026-05-02,Wethersfield 14U Navy,Burlington 14U,Wethersfield 14U Navy,Burlington 14U,0.5009437809485762,Burlington 14U,0.513180539395681,Burlington 14U,0.5087119119321859,False,False,False
+2026-05-02,Berlin 14U,Farmington 14U,Berlin 14U,Berlin 14U,0.5520010975405649,Berlin 14U,0.5705720809111371,Berlin 14U,0.5539028830891634,True,True,True
+2026-05-02,Wethersfield 14U White,West Hartford 14U Red,West Hartford 14U Red,Wethersfield 14U White,0.5084064091091216,Wethersfield 14U White,0.5074930614331143,Wethersfield 14U White,0.506148465051792,False,False,False
+2026-05-02,Vernon 14U,Tolland 14U,Vernon 14U,Tolland 14U,0.5087471730276969,Vernon 14U,0.5146029473666829,Vernon 14U,0.5081641575041603,False,True,True
+2026-05-02,Newington 14U,Bristol 14U,Newington 14U,Bristol 14U,0.5691824808924071,Bristol 14U,0.5452916440720805,Bristol 14U,0.5400185456218123,False,False,False
+2026-05-02,Westfield 14U Red,Somers 14U White,Somers 14U White,Somers 14U White,0.5084670655751613,Somers 14U White,0.5304913214219609,Somers 14U White,0.5211185537390755,True,True,True
+2026-05-02,Suffield 14U Blue,Glastonbury 14U White,Suffield 14U Blue,Suffield 14U Blue,0.5422356487344778,Suffield 14U Blue,0.613920156411408,Suffield 14U Blue,0.5810839213604116,True,True,True
+2026-05-03,RHAM 14U Navy,Colchester 14U White,Colchester 14U White,RHAM 14U Navy,0.5266308833991847,RHAM 14U Navy,0.5453548955518941,RHAM 14U Navy,0.5335632041213835,False,False,False
+2026-05-03,Granby 14U,Ellington 14U,Granby 14U,Granby 14U,0.513961530474156,Granby 14U,0.5202748034735092,Granby 14U,0.5153038180561916,True,True,True
+2026-05-03,Longmeadow 14U Black,Somers 14U White,Longmeadow 14U Black,Somers 14U White,0.5298559699797107,Somers 14U White,0.5428632831725053,Somers 14U White,0.5324277106167752,False,False,False
+2026-05-03,West Hartford 14U Gold,Glastonbury 14U White,West Hartford 14U Gold,West Hartford 14U Gold,0.5226865088673102,West Hartford 14U Gold,0.5480976508311435,West Hartford 14U Gold,0.5347550950498766,True,True,True
+2026-05-03,Middletown 14U,Meriden 14U,Meriden 14U,Meriden 14U,0.6690963937237868,Meriden 14U,0.71334830200997,Meriden 14U,0.6681061245265532,True,True,True
+2026-05-03,Southington 14U White,Wethersfield 14U White,Southington 14U White,Southington 14U White,0.5114266418177231,Southington 14U White,0.5225396901941401,Southington 14U White,0.5163920455498795,True,True,True
+2026-05-03,East Longmeadow 14U,Suffield 14U Blue,Suffield 14U Blue,East Longmeadow 14U,0.507474884353665,Suffield 14U Blue,0.5538985575294342,Suffield 14U Blue,0.533981960126515,False,True,True
+2026-05-03,Berlin 14U,Avon 14U,Berlin 14U,Berlin 14U,0.6348265417624925,Berlin 14U,0.6688294477631,Berlin 14U,0.6320302877554498,True,True,True
+2026-05-04,Somers 14U White,Suffield 14U Blue,Suffield 14U Blue,Suffield 14U Blue,0.5694198302843385,Suffield 14U Blue,0.5926302757472538,Suffield 14U Blue,0.5710495803073071,True,True,True
+2026-05-04,Westfield 14U Red,Agawam 14U,Westfield 14U Red,Agawam 14U,0.5660062519480804,Agawam 14U,0.5623474199453102,Agawam 14U,0.5506555174493729,False,False,False
+2026-05-04,Northampton 14U,South Hadley 14U,South Hadley 14U,South Hadley 14U,0.5424093158979342,South Hadley 14U,0.58661757891733,South Hadley 14U,0.5630002595497849,True,True,True
+2026-05-05,RHAM 14U Navy,West Hartford 14U Red,West Hartford 14U Red,RHAM 14U Navy,0.5007162460437747,RHAM 14U Navy,0.5430571538103192,RHAM 14U Navy,0.5281357586069456,False,False,False
+2026-05-05,Granby 14U,Newington 14U,Granby 14U,Granby 14U,0.6342090684970361,Granby 14U,0.6938028642703262,Granby 14U,0.6491540935522168,True,True,True
+2026-05-05,Southington 14U Blue,Simsbury 14U A,Southington 14U Blue,Southington 14U Blue,0.5948235068072565,Southington 14U Blue,0.6008793386480943,Southington 14U Blue,0.5803706419894556,True,True,True
+2026-05-05,Wolcott 14U,Bristol 14U,Wolcott 14U,Wolcott 14U,0.5742207862359008,Wolcott 14U,0.6109508345746012,Wolcott 14U,0.58390265703148,True,True,True
+2026-05-05,Simsbury 14U Blue,Longmeadow 14U White,Simsbury 14U Blue,Simsbury 14U Blue,0.5848470882272551,Simsbury 14U Blue,0.6502007800537716,Simsbury 14U Blue,0.611837154699333,True,True,True
+2026-05-05,Glastonbury 14U Blue,Wethersfield 14U White,Tie,Glastonbury 14U Blue,0.524745716105496,Glastonbury 14U Blue,0.5649703659206148,Glastonbury 14U Blue,0.5461040240924679,False,False,False
+2026-05-05,Ellington 14U,RHAM 14U Gold,RHAM 14U Gold,RHAM 14U Gold,0.5414729904255111,RHAM 14U Gold,0.5300065121423071,RHAM 14U Gold,0.525823241180017,True,True,True
+2026-05-06,Suffield 14U Blue,Westfield 14U Red,Suffield 14U Blue,Suffield 14U Blue,0.5889592975742065,Suffield 14U Blue,0.6121039602225122,Suffield 14U Blue,0.586903032463429,True,True,True
+2026-05-06,Minnechaug 14U White,Westfield 14U Black,Tie,Minnechaug 14U White,0.5283809075976372,Minnechaug 14U White,0.555328055262369,Minnechaug 14U White,0.5403418547389165,False,False,False
+2026-05-06,Simsbury 14U Blue,South Hadley 14U B,Simsbury 14U Blue,Simsbury 14U Blue,0.5768736467928516,Simsbury 14U Blue,0.6192308181258549,Simsbury 14U Blue,0.5898145493051284,True,True,True
+2026-05-07,Middletown 14U,Wolcott 14U,Wolcott 14U,Wolcott 14U,0.5573724915400127,Wolcott 14U,0.5575163278876288,Wolcott 14U,0.5461792301849694,True,True,True
+2026-05-07,Amherst 14U,Northampton 14U,Amherst 14U,Amherst 14U,0.541518272269475,Amherst 14U,0.6210594833312174,Amherst 14U,0.5857522834267859,True,True,True
+2026-05-07,Minnechaug 14U Green,Agawam 14U,Agawam 14U,Agawam 14U,0.5769442111786813,Agawam 14U,0.5573767600783146,Agawam 14U,0.5490906633684459,True,True,True
+2026-05-07,Suffield 14U Blue,Longmeadow 14U Black,Longmeadow 14U Black,Suffield 14U Blue,0.5969503821350001,Suffield 14U Blue,0.6087387953940013,Suffield 14U Blue,0.585892792692029,False,False,False
+2026-05-07,Meriden 14U,Berlin 14U,Berlin 14U,Meriden 14U,0.610293736221729,Meriden 14U,0.6398343261029014,Meriden 14U,0.6086640033649348,False,False,False
+2026-05-07,Newington 14U,Burlington 14U,Burlington 14U,Burlington 14U,0.6330287855355089,Burlington 14U,0.6782763116982928,Burlington 14U,0.6382293148238078,True,True,True
+2026-05-08,Bristol 14U,Meriden 14U,Meriden 14U,Meriden 14U,0.7370658690210438,Meriden 14U,0.806110479213176,Meriden 14U,0.7470398860429424,True,True,True
+2026-05-08,West Hartford 14U Gold,Simsbury 14U A,West Hartford 14U Gold,Simsbury 14U A,0.524601781821517,Simsbury 14U A,0.5515021620541933,Simsbury 14U A,0.5372688755544018,False,False,False
+2026-05-08,RHAM 14U Gold,Colchester 14U Blue,Tie,RHAM 14U Gold,0.5154212252979901,Colchester 14U Blue,0.5105670027299878,Colchester 14U Blue,0.5045246338760805,False,False,False
+2026-05-08,Vernon 14U,Ellington 14U,Vernon 14U,Vernon 14U,0.5200969076403632,Ellington 14U,0.5227836902452525,Ellington 14U,0.511761053371505,True,False,False
+2026-05-08,Somers 14U Red,Longmeadow 14U White,Somers 14U Red,Somers 14U Red,0.6629747578123221,Somers 14U Red,0.7335769853971393,Somers 14U Red,0.6816126457614514,True,True,True
+2026-05-09,RHAM 14U Navy,Wethersfield 14U White,Wethersfield 14U White,RHAM 14U Navy,0.5270616084892292,RHAM 14U Navy,0.5586437804351493,RHAM 14U Navy,0.5423107469681258,False,False,False
+2026-05-09,Granby 14U,Berlin 14U,Berlin 14U,Berlin 14U,0.5571083864888486,Berlin 14U,0.5188561050533207,Berlin 14U,0.5209686738234085,True,True,True
+2026-05-09,Bristol 14U,Newington 14U,Newington 14U,Bristol 14U,0.5392906886720693,Bristol 14U,0.5107299992024481,Bristol 14U,0.5129573127522334,False,False,False
+2026-05-09,Wolcott 14U,Burlington 14U,Burlington 14U,Wolcott 14U,0.5185350311637296,Burlington 14U,0.5472201671309536,Burlington 14U,0.5279370502939678,False,True,True
+2026-05-10,East Longmeadow 14U,Longmeadow 14U White,East Longmeadow 14U,East Longmeadow 14U,0.6278246328428156,East Longmeadow 14U,0.6457992833554763,East Longmeadow 14U,0.6153572481096489,True,True,True
+2026-05-10,Southington 14U Blue,Farmington 14U,Southington 14U Blue,Southington 14U Blue,0.7101002493756489,Southington 14U Blue,0.7519581180681949,Southington 14U Blue,0.7020500335331968,True,True,True
+2026-05-10,Minnechaug 14U Green,Somers 14U White,Somers 14U White,Somers 14U White,0.5876830021535177,Somers 14U White,0.6322000416345195,Somers 14U White,0.6001169671561626,True,True,True
+2026-05-10,Minnechaug 14U White,Somers 14U Red,Somers 14U Red,Somers 14U Red,0.6940601096622938,Somers 14U Red,0.7655092217906552,Somers 14U Red,0.7096217281783885,True,True,True
+2026-05-11,South Hadley 14U,Amherst 14U,South Hadley 14U,South Hadley 14U,0.5245128470626216,South Hadley 14U,0.5089276225092765,South Hadley 14U,0.5095314341050702,True,True,True
+2026-05-11,Northampton 14U,Agawam 14U,Agawam 14U,Agawam 14U,0.605515345845989,Agawam 14U,0.6325027540011314,Agawam 14U,0.6030196384478284,True,True,True
+2026-05-11,Westfield 14U Black,Minnechaug 14U White,Westfield 14U Black,Minnechaug 14U White,0.5061629113193278,Minnechaug 14U White,0.5203131504475987,Minnechaug 14U White,0.5141438735669895,False,False,False
+2026-05-11,Suffield 14U Blue,Somers 14U White,Suffield 14U Blue,Suffield 14U Blue,0.5797413274530948,Suffield 14U Blue,0.5819943788259291,Suffield 14U Blue,0.5656264482254804,True,True,True
+2026-05-12,Burlington 14U,Wolcott 14U,Burlington 14U,Burlington 14U,0.5218959261609908,Burlington 14U,0.5710171370840438,Burlington 14U,0.5496416631719404,True,True,True
+2026-05-12,RHAM 14U Gold,Tolland 14U,RHAM 14U Gold,RHAM 14U Gold,0.6239223049160812,RHAM 14U Gold,0.6768904103111779,RHAM 14U Gold,0.6359051758302943,True,True,True
+2026-05-12,South Hadley 14U B,Somers 14U Red,Somers 14U Red,Somers 14U Red,0.6915461741203683,Somers 14U Red,0.7820174636460644,Somers 14U Red,0.7217324088206061,True,True,True
+2026-05-12,Colchester 14U White,RHAM 14U Navy,RHAM 14U Navy,Colchester 14U White,0.5369299056202782,Colchester 14U White,0.5114158398158017,Colchester 14U White,0.5130423265704754,False,False,False
+2026-05-12,Southington 14U White,Middletown 14U,Middletown 14U,Southington 14U White,0.565116282169929,Southington 14U White,0.6038118592546936,Southington 14U White,0.5777906640374882,False,False,False
+2026-05-12,Bristol 14U,West Hartford 14U Red,Tie,West Hartford 14U Red,0.6444582904788017,West Hartford 14U Red,0.6705194256713807,West Hartford 14U Red,0.6346584754786804,False,False,False
+2026-05-12,Simsbury 14U A,Wethersfield 14U Navy,Simsbury 14U A,Wethersfield 14U Navy,0.5164555808535641,Simsbury 14U A,0.5048826572854919,Simsbury 14U A,0.5006716252578758,False,True,True
+2026-05-13,Agawam 14U,Amherst 14U,Amherst 14U,Agawam 14U,0.5474570734879316,Amherst 14U,0.5233120789627737,Amherst 14U,0.5079277806249896,False,True,True
+2026-05-13,South Hadley 14U,West Springfield 14U,West Springfield 14U,South Hadley 14U,0.5247516339483957,South Hadley 14U,0.5305608158858905,South Hadley 14U,0.5236370929513052,False,False,False
+2026-05-13,South Windsor 14U,Ellington 14U,South Windsor 14U,Ellington 14U,0.5295803570248125,Ellington 14U,0.5918487310681175,Ellington 14U,0.5645268580779748,False,False,False
+2026-05-13,Southington 14U Blue,West Hartford 14U Gold,Southington 14U Blue,Southington 14U Blue,0.6380373599927052,Southington 14U Blue,0.6381917947030055,Southington 14U Blue,0.6118403883921225,True,True,True
+2026-05-13,Glastonbury 14U Blue,RHAM 14U Navy,Tie,RHAM 14U Navy,0.5132450143649042,RHAM 14U Navy,0.5211639567600623,RHAM 14U Navy,0.51577331474182,False,False,False
+2026-05-13,Wethersfield 14U Navy,Farmington 14U,Wethersfield 14U Navy,Wethersfield 14U Navy,0.5648875874753266,Wethersfield 14U Navy,0.5776320320005774,Wethersfield 14U Navy,0.560493537474796,True,True,True
+2026-05-13,Westfield 14U Red,Minnechaug 14U Green,Westfield 14U Red,Westfield 14U Red,0.5884756848057555,Westfield 14U Red,0.5959674183921954,Westfield 14U Red,0.5761565794603334,True,True,True
+2026-05-14,Colchester 14U Blue,Tolland 14U,Colchester 14U Blue,Colchester 14U Blue,0.6201980139959735,Colchester 14U Blue,0.6733568611509434,Colchester 14U Blue,0.632917919825169,True,True,True
+2026-05-14,Newington 14U,Granby 14U,Granby 14U,Granby 14U,0.6576555088099612,Granby 14U,0.7064807720824064,Granby 14U,0.6615404705902567,True,True,True
+2026-05-15,Wolcott 14U,Meriden 14U,Meriden 14U,Meriden 14U,0.6626311269927818,Meriden 14U,0.705933868638835,Meriden 14U,0.6619115440442047,True,True,True
+2026-05-15,Berlin 14U,Burlington 14U,Berlin 14U,Berlin 14U,0.5708022414270497,Berlin 14U,0.5524244992289288,Berlin 14U,0.5449151907247901,True,True,True
+2026-05-15,Vernon 14U,South Windsor 14U,Vernon 14U,Vernon 14U,0.5660275673154148,Vernon 14U,0.5721676344960529,Vernon 14U,0.5570842150690395,True,True,True
+2026-05-15,Northampton 14U,Westfield 14U Red,Westfield 14U Red,Westfield 14U Red,0.6270844411379345,Westfield 14U Red,0.7135841286330409,Westfield 14U Red,0.6620306181726263,True,True,True
+2026-05-15,Minnechaug 14U White,South Hadley 14U B,Minnechaug 14U White,South Hadley 14U B,0.5403563234595411,Minnechaug 14U White,0.5017903569315804,South Hadley 14U B,0.5049837559436782,False,True,False
+2026-05-16,Amherst 14U,Berkshire 14U,Amherst 14U,Amherst 14U,0.5909490146935178,Amherst 14U,0.6563394718974068,Amherst 14U,0.6169177228201633,True,True,True
+2026-05-16,Wethersfield 14U Navy,Avon 14U,Avon 14U,Wethersfield 14U Navy,0.6027182737168751,Wethersfield 14U Navy,0.6152858309087067,Wethersfield 14U Navy,0.5911174081720808,False,False,False
+2026-05-16,Wethersfield 14U White,Avon 14U,Avon 14U,Wethersfield 14U White,0.5214227295683933,Wethersfield 14U White,0.502317428691722,Wethersfield 14U White,0.5047645106287514,False,False,False
+2026-05-17,Middletown 14U,Berlin 14U,Berlin 14U,Berlin 14U,0.6755992714880696,Berlin 14U,0.6824763284454168,Berlin 14U,0.6476845034945977,True,True,True
+2026-05-17,Suffield 14U Blue,Minnechaug 14U Green,Suffield 14U Blue,Suffield 14U Blue,0.7230956016503709,Suffield 14U Blue,0.7379493795236771,Suffield 14U Blue,0.6939969406798375,True,True,True
+2026-05-17,Simsbury 14U Blue,Westfield 14U Black,Simsbury 14U Blue,Simsbury 14U Blue,0.6600028153452145,Simsbury 14U Blue,0.7205291881228917,Simsbury 14U Blue,0.6718208154787675,True,True,True
+2026-05-17,Suffield 14U White,Minnechaug 14U White,Suffield 14U White,Suffield 14U White,0.6547425725118392,Suffield 14U White,0.7161284459248308,Suffield 14U White,0.6679092722965835,True,True,True
+2026-05-17,Longmeadow 14U Black,East Longmeadow 14U,Longmeadow 14U Black,East Longmeadow 14U,0.5324791306974095,East Longmeadow 14U,0.5146760681008553,East Longmeadow 14U,0.5144820225528053,False,False,False
+2026-05-17,West Hartford 14U Red,Wethersfield 14U White,Wethersfield 14U White,West Hartford 14U Red,0.566378801089406,West Hartford 14U Red,0.5607335931451024,West Hartford 14U Red,0.5496581708407872,False,False,False
+2026-05-18,Wolcott 14U,Middletown 14U,Wolcott 14U,Wolcott 14U,0.5347700730892152,Wolcott 14U,0.5421244063885708,Wolcott 14U,0.5326929146806823,True,True,True
+2026-05-18,South Hadley 14U,Northampton 14U,South Hadley 14U,South Hadley 14U,0.6709647353807421,South Hadley 14U,0.7599102459074737,South Hadley 14U,0.7020819971985256,True,True,True
+2026-05-18,Minnechaug 14U Green,East Longmeadow 14U,East Longmeadow 14U,East Longmeadow 14U,0.6779670257313708,East Longmeadow 14U,0.6655364866859984,East Longmeadow 14U,0.6365452178773381,True,True,True
+2026-05-18,Somers 14U Red,Ellington 14U,Somers 14U Red,Somers 14U Red,0.7203538646423859,Somers 14U Red,0.7336012210284335,Somers 14U Red,0.6904575541188281,True,True,True
+2026-05-19,West Springfield 14U,Amherst 14U,Amherst 14U,Amherst 14U,0.5019588206921293,Amherst 14U,0.5156868143761733,Amherst 14U,0.5104959829282557,True,True,True
+2026-05-19,Wethersfield 14U White,Newington 14U,Wethersfield 14U White,Wethersfield 14U White,0.6188531735525542,Wethersfield 14U White,0.6251637524821902,Wethersfield 14U White,0.6001677692081651,True,True,True
+2026-05-19,Burlington 14U,Bristol 14U,Burlington 14U,Burlington 14U,0.6635267283255597,Burlington 14U,0.6937168533427073,Burlington 14U,0.653538055302429,True,True,True
+2026-05-19,Glastonbury 14U White,Berlin 14U,Glastonbury 14U White,Berlin 14U,0.7089076251439164,Berlin 14U,0.6925847611302034,Berlin 14U,0.659989153757734,False,False,False
+2026-05-19,Westfield 14U Red,East Longmeadow 14U,Westfield 14U Red,East Longmeadow 14U,0.5194352087847552,Westfield 14U Red,0.5077031450350978,Westfield 14U Red,0.5020517283859107,False,True,True
+2026-05-20,Somers 14U Red,Minnechaug 14U White,Somers 14U Red,Somers 14U Red,0.7688828133244345,Somers 14U Red,0.8221853054199993,Somers 14U Red,0.7645889550379408,True,True,True
+2026-05-20,Westfield 14U Black,South Hadley 14U B,Westfield 14U Black,South Hadley 14U B,0.520012228278597,South Hadley 14U B,0.5142804515435211,South Hadley 14U B,0.5123258669335774,False,False,False
+2026-05-20,Suffield 14U Blue,Agawam 14U,Suffield 14U Blue,Suffield 14U Blue,0.6114340497483232,Suffield 14U Blue,0.656850972700565,Suffield 14U Blue,0.6203301367920491,True,True,True
+2026-05-20,South Hadley 14U,Berkshire 14U,South Hadley 14U,South Hadley 14U,0.6586258658852187,South Hadley 14U,0.7325918338117745,South Hadley 14U,0.6802608857595607,True,True,True
+2026-05-20,RHAM 14U Gold,Glastonbury 14U White,Glastonbury 14U White,RHAM 14U Gold,0.5396009919958878,RHAM 14U Gold,0.5137396632939673,RHAM 14U Gold,0.5149606694993631,False,False,False
+2026-05-20,Wethersfield 14U Navy,West Hartford 14U Gold,West Hartford 14U Gold,West Hartford 14U Gold,0.5442719632237145,West Hartford 14U Gold,0.5861852985634984,West Hartford 14U Gold,0.5629959697599064,True,True,True
+2026-05-20,Ellington 14U,South Windsor 14U,Ellington 14U,South Windsor 14U,0.515724020482425,Ellington 14U,0.5257792929350703,Ellington 14U,0.5143765604161392,False,True,True
+2026-05-21,Meriden 14U,Bristol 14U,Meriden 14U,Meriden 14U,0.8079859814530247,Meriden 14U,0.8468996523415178,Meriden 14U,0.7908807322508233,True,True,True
+2026-05-21,Northampton 14U,West Springfield 14U,West Springfield 14U,West Springfield 14U,0.6787357856816607,West Springfield 14U,0.748938860444857,West Springfield 14U,0.6951097765986807,True,True,True
+2026-05-21,Ellington 14U,Vernon 14U,Ellington 14U,Vernon 14U,0.574877252458531,Vernon 14U,0.5260484139872497,Vernon 14U,0.5283840806478628,False,False,False
+2026-05-21,Westfield 14U Red,Suffield 14U Blue,Suffield 14U Blue,Suffield 14U Blue,0.6105654627447141,Suffield 14U Blue,0.6274505827729793,Suffield 14U Blue,0.6004153694411573,True,True,True
+2026-05-21,Tolland 14U,Colchester 14U White,Colchester 14U White,Colchester 14U White,0.5815638042678284,Colchester 14U White,0.5997651909288109,Colchester 14U White,0.5776064481712655,True,True,True
+2026-05-21,Wethersfield 14U Navy,Glastonbury 14U White,Glastonbury 14U White,Glastonbury 14U White,0.5542719023876266,Glastonbury 14U White,0.5530213172660075,Glastonbury 14U White,0.5427712549195116,True,True,True
+2026-05-21,West Hartford 14U Red,RHAM 14U Navy,RHAM 14U Navy,RHAM 14U Navy,0.5037857106100584,RHAM 14U Navy,0.5474178734673433,RHAM 14U Navy,0.5314484028211686,True,True,True
+2026-05-22,Newington 14U,Avon 14U,Avon 14U,Avon 14U,0.6264483280945172,Avon 14U,0.6363781710173875,Avon 14U,0.6088255594070731,True,True,True
+2026-05-22,RHAM 14U Gold,South Windsor 14U,RHAM 14U Gold,RHAM 14U Gold,0.6372854325057999,RHAM 14U Gold,0.6438279879778184,RHAM 14U Gold,0.6154975290128375,True,True,True
+2026-05-23,Meriden 14U,Newington 14U,Meriden 14U,Meriden 14U,0.8388569271936392,Meriden 14U,0.8548405412189641,Meriden 14U,0.8027022836313211,True,True,True
+2026-05-23,RHAM 14U Gold,Avon 14U,Avon 14U,RHAM 14U Gold,0.5681091897348658,RHAM 14U Gold,0.5583541130012186,RHAM 14U Gold,0.5483696281590926,False,False,False
+2026-05-23,Vernon 14U,Colchester 14U Blue,Colchester 14U Blue,Colchester 14U Blue,0.5368849423132225,Colchester 14U Blue,0.5479411898749141,Colchester 14U Blue,0.5368079183714745,True,True,True
+2026-05-23,Southington 14U White,Granby 14U,Granby 14U,Granby 14U,0.5685907507161778,Granby 14U,0.5889105640950465,Granby 14U,0.568472062103612,True,True,True
+2026-05-24,Avon 14U,Glastonbury 14U White,Glastonbury 14U White,Glastonbury 14U White,0.5499663309528342,Glastonbury 14U White,0.5757368327983283,Glastonbury 14U White,0.55698255154062,True,True,True
+2026-05-24,Granby 14U,Southington 14U Blue,Southington 14U Blue,Southington 14U Blue,0.6306883756834518,Southington 14U Blue,0.6410160624985889,Southington 14U Blue,0.6125876993738839,True,True,True
+2026-05-26,Bristol 14U,Wolcott 14U,Wolcott 14U,Wolcott 14U,0.6792869452868115,Wolcott 14U,0.6859388199619489,Wolcott 14U,0.6506410562350716,True,True,True
+2026-05-26,Burlington 14U,Granby 14U,Tie,Burlington 14U,0.5080055302624724,Granby 14U,0.5037177236645202,Granby 14U,0.5011995934499307,False,False,False
+2026-05-26,West Hartford 14U Red,Glastonbury 14U Blue,Tie,Glastonbury 14U Blue,0.5053475260175795,Glastonbury 14U Blue,0.5250610445091342,Glastonbury 14U Blue,0.5171095291989283,False,False,False
+2026-05-26,Simsbury 14U A,Westfield 14U Red,Simsbury 14U A,Simsbury 14U A,0.5229349626008635,Simsbury 14U A,0.5638163996430426,Simsbury 14U A,0.5450740621325241,True,True,True
+2026-05-26,Suffield 14U White,Longmeadow 14U White,Suffield 14U White,Suffield 14U White,0.6847515879497743,Suffield 14U White,0.7591082482689817,Suffield 14U White,0.7034906671128963,True,True,True
+2026-05-26,Colchester 14U White,Wethersfield 14U White,Colchester 14U White,Colchester 14U White,0.5139085865166017,Colchester 14U White,0.5418002224667621,Colchester 14U White,0.529314744007015,True,True,True
+2026-05-27,Somers 14U White,Minnechaug 14U Green,Minnechaug 14U Green,Somers 14U White,0.6362262206917647,Somers 14U White,0.643997767734496,Somers 14U White,0.6154466960868832,False,False,False
+2026-05-27,Simsbury 14U Blue,Suffield 14U White,Suffield 14U White,Suffield 14U White,0.5155362941764228,Suffield 14U White,0.5509588159144649,Suffield 14U White,0.5355409207539887,True,True,True
+2026-05-27,Tolland 14U,RHAM 14U Navy,RHAM 14U Navy,RHAM 14U Navy,0.6338339530859689,RHAM 14U Navy,0.660242499923162,RHAM 14U Navy,0.626035894617659,True,True,True
+2026-05-27,Wethersfield 14U Navy,Newington 14U,Wethersfield 14U Navy,Wethersfield 14U Navy,0.6476695234564285,Wethersfield 14U Navy,0.6610079505113117,Wethersfield 14U Navy,0.6286907307046119,True,True,True
+2026-05-28,Meriden 14U,Farmington 14U,Meriden 14U,Meriden 14U,0.7871244850661092,Meriden 14U,0.8103825104109496,Meriden 14U,0.758210694649999,True,True,True
+2026-05-28,Amherst 14U,West Springfield 14U,Amherst 14U,Amherst 14U,0.5175190007869404,Amherst 14U,0.5245769640335013,Amherst 14U,0.5186432964412919,True,True,True
+2026-05-28,Middletown 14U,Bristol 14U,Middletown 14U,Middletown 14U,0.6170740853222244,Middletown 14U,0.6173451347873625,Middletown 14U,0.5946975815778468,True,True,True
+2026-05-28,Westfield 14U Black,Longmeadow 14U White,Tie,Westfield 14U Black,0.5586121084376294,Westfield 14U Black,0.550353852172391,Westfield 14U Black,0.5416946504036847,False,False,False
+2026-05-28,Westfield 14U Red,South Hadley 14U,Westfield 14U Red,South Hadley 14U,0.5780957459499934,South Hadley 14U,0.5878391802855003,South Hadley 14U,0.5692154482964443,False,False,False
+2026-05-29,RHAM 14U Gold,Berlin 14U,RHAM 14U Gold,Berlin 14U,0.6045431128923977,Berlin 14U,0.6025345042682833,Berlin 14U,0.5829605682828212,False,False,False
+2026-05-29,Tolland 14U,South Windsor 14U,South Windsor 14U,South Windsor 14U,0.5208324796686283,South Windsor 14U,0.5277961584284245,South Windsor 14U,0.521241791956085,True,True,True
+2026-05-30,Granby 14U,Farmington 14U,Granby 14U,Granby 14U,0.6597659869976332,Granby 14U,0.6795703731528059,Granby 14U,0.6432121001659639,True,True,True
+2026-05-30,Newington 14U,Wolcott 14U,Wolcott 14U,Wolcott 14U,0.744814849159313,Wolcott 14U,0.7127980795765949,Wolcott 14U,0.679979099135218,True,True,True
+2026-05-30,Tolland 14U,Minnechaug 14U White,Minnechaug 14U White,Minnechaug 14U White,0.5527675769665179,Minnechaug 14U White,0.5549128222385884,Minnechaug 14U White,0.5437763285268937,True,True,True
+2026-05-30,Berlin 14U,Meriden 14U,Meriden 14U,Meriden 14U,0.6233852008359402,Meriden 14U,0.6291898876824678,Meriden 14U,0.6035511188855387,True,True,True
+2026-05-31,Southington 14U White,Glastonbury 14U Blue,Glastonbury 14U Blue,Glastonbury 14U Blue,0.5259497539865672,Glastonbury 14U Blue,0.5452544853985639,Glastonbury 14U Blue,0.5333943369256892,True,True,True
+2026-05-31,Southington 14U Blue,Glastonbury 14U White,Southington 14U Blue,Southington 14U Blue,0.6468398949999673,Southington 14U Blue,0.6454536164391489,Southington 14U Blue,0.6180814827326754,True,True,True

@@ -2,12 +2,30 @@ name: Refresh CVYL Data
 
 on:
   schedule:
-    - cron: "0 11 * * *"  # 7 AM ET
-    - cron: "0 15 * * *"  # 11 AM ET
-    - cron: "0 19 * * *"  # 3 PM ET
-    - cron: "0 23 * * *"  # 7 PM ET
-    - cron: "0 3 * * *"   # 11 PM ET
+    - cron: "0 7,11,15,19,23 * 3-6 *"
+      timezone: "America/New_York"
   workflow_dispatch:
+    inputs:
+      season:
+        description: "Target season (defaults to current Eastern year)"
+        required: false
+        type: string
+      age_group:
+        description: "League to refresh"
+        type: choice
+        options:
+          - both
+          - u12
+          - u14
+        default: both
+      check_only:
+        description: "Verify source readiness without modifying or publishing data"
+        type: boolean
+        default: false
+
+concurrency:
+  group: cvyl-refresh-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -15,10 +33,14 @@ permissions:
 jobs:
   refresh-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 50
 
     steps:
-      - name: Check out repository
+      - name: Check out latest branch
         uses: actions/checkout@v4
+        with:
+          # A queued run must pick up the preceding refresh's commit.
+          ref: ${{ github.ref_name }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -29,42 +51,37 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
 
-      - name: Refresh processed data
-        run: python -m cvyl_scraper.cli --config config/discovered_sources.yml --team-aliases config/team_aliases.yml
-
-      - name: Commit refreshed outputs
+      - name: Refresh and monitor selected leagues independently
+        id: refresh
+        env:
+          REQUESTED_SEASON: ${{ inputs.season }}
+          REQUESTED_AGE_GROUP: ${{ inputs.age_group }}
+          CHECK_ONLY: ${{ inputs.check_only }}
         run: |
+          set -euo pipefail
+          season="${REQUESTED_SEASON:-$(TZ=America/New_York date +%Y)}"
+          league="${REQUESTED_AGE_GROUP:-both}"
+          if [[ "$CHECK_ONLY" == "true" ]]; then
+            mode="--check-only"
+          else
+            mode="--stage-for-publish"
+          fi
+          python -m cvyl_scraper.refresh_workflow --season "$season" --age-group "$league" "$mode"
+
+      - name: Publish only staged successful league outputs
+        run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f \
-            data/processed/cvyl_games.csv \
-            data/processed/cvyl_completed_games.csv \
-            data/processed/cvyl_scheduled_games.csv \
-            data/processed/cvyl_team_games.csv \
-            data/processed/cvyl_elo_ratings.csv \
-            data/processed/cvyl_elo_history.csv \
-            data/processed/cvyl_sos.csv \
-            data/processed/cvyl_trends.csv \
-            data/processed/cvyl_historical_snapshots.csv \
-            data/processed/cvyl_power_ratings_v2.csv \
-            data/processed/cvyl_power_ratings_v3_recency.csv \
-            data/processed/cvyl_power_ratings_v4_opponent_adjusted.csv \
-            data/processed/cvyl_model_comparison.csv \
-            data/processed/cvyl_model_comparison_summary.csv \
-            data/processed/cvyl_model_comparison_v3.csv \
-            data/processed/cvyl_model_comparison_v3_summary.csv \
-            data/processed/cvyl_calibration_power_rating.csv \
-            data/processed/cvyl_model_comparison_v4_calibrated.csv \
-            data/processed/cvyl_model_comparison_v4_calibrated_summary.csv \
-            data/processed/cvyl_calibration_power_rating_v4.csv \
-            data/processed/cvyl_model_comparison_power_v4.csv \
-            data/processed/cvyl_model_comparison_power_v4_summary.csv \
-            data/processed/cvyl_calibration_power_v4_opponent_adjusted.csv \
-            data/processed/cvyl_backtest.csv \
-            data/processed/cvyl_backtest_summary.csv
           if git diff --cached --quiet; then
-            echo "No processed data changes to commit."
+            echo "No verified processed data changes to commit."
           else
-            git commit -m "Refresh CVYL processed data"
+            git commit -m "Refresh verified CVYL league data"
             git push
           fi
+
+      - name: Surface genuine refresh or monitoring failures
+        if: steps.refresh.outputs.failed == 'true'
+        run: |
+          echo "::error::One or more league refreshes or shadow monitors failed. Successful league data was published; see the job summary."
+          exit 1

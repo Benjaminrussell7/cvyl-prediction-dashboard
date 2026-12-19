@@ -32,11 +32,11 @@ def main() -> None:
     dashboard.render_data_freshness()
 
     if not dashboard.has_core_data(data):
-        dashboard.render_missing_core_data_warning()
+        dashboard.render_missing_core_data_warning(data)
         return
 
     teams = data["ratings"]["team"].dropna().sort_values().tolist()
-    team = st.selectbox("Team", teams, key="team_deep_dive")
+    team = st.selectbox("Team", teams, key=dashboard.scope_key("team_deep_dive"))
 
     render_team_headquarters(team, data)
 
@@ -623,7 +623,7 @@ def render_season_trajectory(team: str, data: dict[str, pd.DataFrame]) -> None:
             "Compare trajectory with up to 3 teams",
             options,
             default=[],
-            key="season_trajectory_comparison",
+            key=dashboard.scope_key("season_trajectory_comparison"),
         )
         comparison_teams = comparison_teams[:3]
         trajectory = historical_trajectory_data(source, team, comparison_teams)
@@ -869,8 +869,8 @@ def render_league_comparison(team: str, data: dict[str, pd.DataFrame]) -> None:
     default_x = "Offensive Strength" if "Offensive Strength" in metrics else metrics[0]
     default_y = "Defensive Strength" if "Defensive Strength" in metrics else metrics[min(1, len(metrics) - 1)]
     col1, col2 = st.columns(2)
-    x_metric = col1.selectbox("X-axis metric", metrics, index=metrics.index(default_x), key="league_compare_x")
-    y_metric = col2.selectbox("Y-axis metric", metrics, index=metrics.index(default_y), key="league_compare_y")
+    x_metric = col1.selectbox("X-axis metric", metrics, index=metrics.index(default_x), key=dashboard.scope_key("league_compare_x"))
+    y_metric = col2.selectbox("Y-axis metric", metrics, index=metrics.index(default_y), key=dashboard.scope_key("league_compare_y"))
     comparison_options = sorted(
         value for value in comparison["Team"].dropna().astype(str).unique().tolist()
         if value != team
@@ -879,7 +879,7 @@ def render_league_comparison(team: str, data: dict[str, pd.DataFrame]) -> None:
         "Highlight comparison teams",
         comparison_options,
         default=[],
-        key="league_compare_highlights",
+        key=dashboard.scope_key("league_compare_highlights"),
     )
     st.altair_chart(
         league_comparison_chart(comparison, team, comparison_teams, x_metric, y_metric),

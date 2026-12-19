@@ -1,0 +1,58 @@
+competition_name: "2026 U14 Top Eight \u2014 Hypothetical Test Bracket"
+competition_type: playoffs
+division_name: U14 Boys (hypothetical)
+teams:
+- Southington 14U Blue
+- Meriden 14U
+- Somers 14U Red
+- Suffield 14U Blue
+- West Hartford 14U Gold
+- Suffield 14U White
+- Simsbury 14U A
+- Glastonbury 14U White
+seeds:
+  Southington 14U Blue: 1
+  Meriden 14U: 2
+  Somers 14U Red: 3
+  Suffield 14U Blue: 4
+  West Hartford 14U Gold: 5
+  Suffield 14U White: 6
+  Simsbury 14U A: 7
+  Glastonbury 14U White: 8
+game_format: standard
+game_minutes: 48
+scoring_environment_multiplier: 1.0
+bracket_rounds:
+- name: Quarterfinals
+  matchups:
+  - matchup_id: r1_m1
+    team_a: Southington 14U Blue
+    team_b: Glastonbury 14U White
+  - matchup_id: r1_m2
+    team_a: Meriden 14U
+    team_b: Simsbury 14U A
+  - matchup_id: r1_m3
+    team_a: Somers 14U Red
+    team_b: Suffield 14U White
+  - matchup_id: r1_m4
+    team_a: Suffield 14U Blue
+    team_b: West Hartford 14U Gold
+- name: Semifinals
+  matchups:
+  - matchup_id: r2_m1
+    team_a: Winner of r1_m1
+    team_b: Winner of r1_m4
+    team_a_source: r1_m1
+    team_b_source: r1_m4
+  - matchup_id: r2_m2
+    team_a: Winner of r1_m2
+    team_b: Winner of r1_m3
+    team_a_source: r1_m2
+    team_b_source: r1_m3
+- name: Championship
+  matchups:
+  - matchup_id: r3_m1
+    team_a: Winner of r2_m1
+    team_b: Winner of r2_m2
+    team_a_source: r2_m1
+    team_b_source: r2_m2

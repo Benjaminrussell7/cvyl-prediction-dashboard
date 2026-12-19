@@ -25,7 +25,7 @@ def main() -> None:
     dashboard.render_data_freshness()
 
     if not dashboard.has_core_data(data):
-        dashboard.render_missing_core_data_warning()
+        dashboard.render_missing_core_data_warning(data)
         return
 
     dashboard.render_power_rankings(data["ratings"], data["sos"], data["power_ratings"])
@@ -42,7 +42,7 @@ def load_historical_snapshots(data: dict[str, pd.DataFrame]) -> pd.DataFrame:
     if historical_snapshot_frame_has_required_columns(loaded):
         return loaded
 
-    direct_path = Path(__file__).resolve().parents[1] / "data" / "processed" / HISTORICAL_SNAPSHOTS_FILE
+    direct_path = dashboard.scoped_directory(dashboard.PROCESSED) / HISTORICAL_SNAPSHOTS_FILE
     if not direct_path.exists():
         return pd.DataFrame()
     try:

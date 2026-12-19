@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+from collections import defaultdict
 from pathlib import Path
 
 import pandas as pd
@@ -14,6 +15,7 @@ from cvyl_scraper.model_comparison import (
     _home_result,
 )
 from cvyl_scraper.model_comparison_v3 import _team_game_rows
+from cvyl_scraper.model_reliability import prior_games_bucket
 from cvyl_scraper.power_v3_recency import build_power_ratings_v3_recency
 from cvyl_scraper.power_v4_opponent_adjusted import build_power_ratings_v4_opponent_adjusted
 from cvyl_scraper.probability_calibration import (
@@ -38,6 +40,10 @@ MODEL_COMPARISON_POWER_V4_COLUMNS = [
     "power_v3_recency_win_probability",
     "power_v4_predicted_winner",
     "power_v4_win_probability",
+    "power_v4_home_prior_games",
+    "power_v4_away_prior_games",
+    "power_v4_min_prior_games",
+    "power_v4_reliability_bucket",
     "power_v3_recency_correct",
     "power_v4_correct",
     "power_v3_recency_predicted_margin",
@@ -68,6 +74,7 @@ def build_model_comparison_power_v4_outputs(
     baseline_logistic_scale: float = DEFAULT_POWER_V2_LOGISTIC_SCALE,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     prior_team_game_rows: list[dict[str, object]] = []
+    prior_game_counts: defaultdict[str, int] = defaultdict(int)
     comparison_rows: list[dict[str, object]] = []
     probability_rows: list[dict[str, float]] = []
 
@@ -116,6 +123,9 @@ def build_model_comparison_power_v4_outputs(
         power_v4_margin = power_v4_home_rating - power_v4_away_rating
         power_v4_home_probability = calibrated_power_v4_probability(power_v4_margin)
         power_v4_winner = home_team if power_v4_home_probability >= 0.5 else away_team
+        home_prior_games = prior_game_counts[home_team]
+        away_prior_games = prior_game_counts[away_team]
+        minimum_prior_games = min(home_prior_games, away_prior_games)
 
         comparison_rows.append(
             {
@@ -133,6 +143,10 @@ def build_model_comparison_power_v4_outputs(
                     power_v4_home_probability,
                     1.0 - power_v4_home_probability,
                 ),
+                "power_v4_home_prior_games": home_prior_games,
+                "power_v4_away_prior_games": away_prior_games,
+                "power_v4_min_prior_games": minimum_prior_games,
+                "power_v4_reliability_bucket": prior_games_bucket(minimum_prior_games),
                 "power_v3_recency_correct": power_v3_winner == actual_winner,
                 "power_v4_correct": power_v4_winner == actual_winner,
                 "power_v3_recency_predicted_margin": power_v3_margin,
@@ -150,6 +164,8 @@ def build_model_comparison_power_v4_outputs(
             }
         )
         prior_team_game_rows.extend(_team_game_rows(game))
+        prior_game_counts[home_team] += 1
+        prior_game_counts[away_team] += 1
 
     comparison = pd.DataFrame(comparison_rows, columns=MODEL_COMPARISON_POWER_V4_COLUMNS)
     validate_model_comparison_power_v4(comparison, completed)

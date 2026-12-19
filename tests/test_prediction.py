@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 import pandas as pd
+import pytest
 
 from cvyl_scraper.prediction import (
     elo_win_probability,
     format_matchup_prediction,
     predict_matchup,
 )
+from cvyl_scraper.probability_calibration import calibrated_power_v4_probability
+from cvyl_scraper.model_policy import ModelPolicy
+from cvyl_scraper.power_v5_challenger import adaptive_v5_probability
 
 
 def test_elo_win_probability_equal_ratings_is_about_even() -> None:
@@ -92,7 +96,7 @@ def test_predict_matchup_high_confidence_has_no_warning() -> None:
     prediction = predict_matchup(
         "Avon 12U",
         "Granby 12U",
-        _ratings(5, 6),
+        _ratings(6, 6),
         _team_games_for_prediction(),
     )
 
@@ -141,6 +145,7 @@ def test_predict_matchup_includes_power_v2_context_when_available() -> None:
         "Granby 12U",
         _ratings(5, 6),
         _team_games_for_prediction(),
+        policy=ModelPolicy("power_v4"),
         power_v2=pd.DataFrame(
             [
                 {
@@ -219,17 +224,69 @@ def test_predict_matchup_hybrid_responds_to_stronger_team() -> None:
     assert prediction.hybrid_win_probability_team_a > 0.5
 
 
+@pytest.mark.parametrize("model, expected", [
+    ("power_v4", calibrated_power_v4_probability(-6.0)),
+    ("adaptive_v5", adaptive_v5_probability(-6.0, 6)),
+])
+def test_current_power_rating_precedes_v2_and_agrees_with_calibration(model, expected) -> None:
+    current = pd.DataFrame([
+        {"team": "Avon 12U", "power_rating_v4": -3.0, "power_rating_v3_recency": 4.0},
+        {"team": "Granby 12U", "power_rating_v4": 3.0, "power_rating_v3_recency": -4.0},
+    ])
+    legacy = pd.DataFrame([
+        {"team": "Avon 12U", "power_rating_v2": 3.0, "power_rank_v2": 1},
+        {"team": "Granby 12U", "power_rating_v2": -3.0, "power_rank_v2": 2},
+    ])
+    prediction = predict_matchup(
+        "Avon 12U", "Granby 12U", _ratings(6, 6), _team_games_for_prediction(),
+        power_v2=legacy, power_ratings=current, policy=ModelPolicy(model),
+    )
+    assert prediction.current_power_rating_team_a == -3.0
+    assert prediction.current_power_probability_team_a == pytest.approx(expected)
+    assert prediction.hybrid_uses_power_rating
+    assert prediction.hybrid_predicted_winner == "Granby 12U"
+    assert "Granby 12U Power Rating: 3.00" in format_matchup_prediction(prediction)
+
+
+@pytest.mark.parametrize("model, expected", [
+    ("power_v4", 0.5),
+    ("adaptive_v5", adaptive_v5_probability(9.0, 0)),
+])
+def test_missing_power_does_not_invent_a_hybrid_edge(model, expected) -> None:
+    current = pd.DataFrame([{"team": "Avon 12U", "power_rating_v4": 9.0}])
+    prediction = predict_matchup(
+        "Avon 12U", "Granby 12U", _ratings(6, 6), _team_games_for_prediction(),
+        power_ratings=current, policy=ModelPolicy(model),
+    )
+    assert prediction.current_power_probability_team_a == pytest.approx(expected)
+    assert not prediction.hybrid_uses_power_rating
+    assert prediction.hybrid_win_probability_team_a == prediction.team_a_win_probability
+    assert "Granby 12U Power Rating: unrated" in format_matchup_prediction(prediction)
+
+
 def test_predict_matchup_medium_confidence_has_warning() -> None:
     prediction = predict_matchup(
         "Avon 12U",
         "Granby 12U",
-        _ratings(3, 4),
+        _ratings(4, 5),
         _team_games_for_prediction(),
     )
 
     assert prediction.confidence_level == "Medium"
     assert prediction.confidence_warning is not None
     assert "Warning:" in format_matchup_prediction(prediction)
+
+
+def test_predict_matchup_five_games_remains_medium_confidence() -> None:
+    prediction = predict_matchup(
+        "Avon 12U",
+        "Granby 12U",
+        _ratings(5, 8),
+        _team_games_for_prediction(),
+    )
+
+    assert prediction.confidence_level == "Medium"
+    assert prediction.confidence_warning is not None
 
 
 def test_predict_matchup_low_confidence_has_warning() -> None:

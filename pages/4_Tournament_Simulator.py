@@ -15,6 +15,8 @@ import streamlit as st
 import yaml
 
 import cvyl_scraper.competition as competition
+from cvyl_scraper.model_policy import rating_and_observed
+from cvyl_scraper.power_rating_context import find_power_rating_row
 import cvyl_scraper.club_branding as club_branding
 from cvyl_scraper.competition import (
     BracketRoundConfig,
@@ -57,7 +59,7 @@ def main() -> None:
     dashboard.render_data_freshness()
 
     st.divider()
-    configs = available_competition_configs(COMPETITIONS_DIR)
+    configs = available_competition_configs(dashboard.scoped_directory(COMPETITIONS_DIR))
     st.caption(f"Competition config status: {competition_config_status(configs)}")
 
     try:
@@ -77,7 +79,7 @@ def main() -> None:
         "Competition config",
         configs,
         format_func=lambda path: path.stem.replace("_", " ").title(),
-        key="competition_config",
+        key=dashboard.scope_key("competition_config"),
     )
     try:
         config = resolved_competition_config(load_competition_config(selected), selected, placeholders=False)
@@ -293,7 +295,8 @@ def render_no_configs_message() -> None:
         st.subheader("Simulator foundation ready")
         st.write(
             "No saved competition configs were found yet. Add YAML files to "
-            "`config/competitions/` to preview playoff divisions or weekend tournaments."
+            f"`{dashboard.scoped_directory(Path('config/competitions'))}/` "
+            "to preview playoff divisions or weekend tournaments."
         )
         st.caption(
             "Configs support playoffs, tournament divisions, seeds, matchup pairs, persisted winners, "
@@ -326,7 +329,7 @@ def render_competition_builder(data: dict[str, pd.DataFrame], configs: list[Path
         )
         division_name = st.text_input(
             "Division name",
-            initial_config.division_name if initial_config else "U12 Boys Division",
+            initial_config.division_name if initial_config else f"{dashboard.AGE_GROUPS[dashboard.selected_age_group()]} Division",
             key=builder_field_key(initial_config, "division_name"),
         )
         selected_teams = st.multiselect(
@@ -407,11 +410,11 @@ def render_competition_builder(data: dict[str, pd.DataFrame], configs: list[Path
                 "Saved competition",
                 configs,
                 format_func=lambda path: path.name,
-                key="manage_competition_config",
+                key=dashboard.scope_key("manage_competition_config"),
             )
             st.caption("Existing competitions can be selected above for immediate simulation.")
-            if st.checkbox("Enable delete for selected config"):
-                if st.button("Delete selected competition config"):
+            if st.checkbox("Enable delete for selected config", key=dashboard.scope_key("competition_enable_delete")):
+                if st.button("Delete selected competition config", key=dashboard.scope_key("competition_delete")):
                     try:
                         selected.unlink()
                         st.success(f"Deleted {selected.name}. Refresh the page to update the config list.")
@@ -466,7 +469,7 @@ def render_simulation_settings(
             "Simulation Depth",
             list(SIMULATION_DEPTH_OPTIONS.keys()),
             index=1,
-            key="competition_simulation_depth",
+            key=dashboard.scope_key("competition_simulation_depth"),
             help=SIMULATION_DEPTH_HELP,
         )
         if depth_label == "Deep":
@@ -479,7 +482,7 @@ def render_simulation_settings(
                     max_value=999999,
                     value=42,
                     step=1,
-                    key="competition_random_seed",
+                    key=dashboard.scope_key("competition_random_seed"),
                     help=RANDOM_SEED_HELP,
                 )
             )
@@ -488,15 +491,14 @@ def render_simulation_settings(
             depth_label=depth_label,
             random_seed=random_seed,
             config=config,
+            power_ratings=power_ratings,
         )
         result = stored_simulation_result(config_path)
-        if result is not None and simulation_settings_changed(settings):
-            if simulation_results_changed_due_to_bracket(settings):
-                st.caption("Bracket results updated. Run simulation again to refresh projected paths.")
-            else:
-                st.caption("Settings changed. Run simulation again to update results.")
-        run = st.button("Run Tournament Simulation", key="run_tournament_simulation")
-        if run:
+        inputs_changed = result is not None and simulation_inputs_changed(settings)
+        if result is not None and simulation_settings_changed(settings) and not inputs_changed:
+            st.caption("Settings changed. Run simulation again to update results.")
+        run = st.button("Run Tournament Simulation", key=dashboard.scope_key("run_tournament_simulation"))
+        if run or inputs_changed:
             try:
                 validate_simulation_ready(config, power_ratings)
             except ValueError as exc:
@@ -527,10 +529,17 @@ def simulation_settings(
     depth_label: str,
     random_seed: int,
     config: CompetitionConfig | None = None,
+    power_ratings: pd.DataFrame | None = None,
 ) -> dict[str, object]:
+    policy = competition.load_model_policy()
     return {
         "config_path": str(config_path),
+        "probability_model": policy.probability_model,
         "config_signature": competition_simulation_signature(config) if config is not None else None,
+        "power_rating_signature": tuple(
+            (team, *rating_and_observed(find_power_rating_row(power_ratings, team), policy))
+            for team in config.teams
+        ) if config is not None and power_ratings is not None else None,
         "depth_label": str(depth_label),
         "runs": simulation_depth_runs(depth_label),
         "random_seed": int(random_seed),
@@ -547,6 +556,8 @@ def competition_simulation_signature(config: CompetitionConfig) -> tuple[object,
                     matchup.team_a,
                     matchup.team_b,
                     matchup.completed_winner,
+                    matchup.team_a_source,
+                    matchup.team_b_source,
                 )
                 for matchup in bracket_round.matchups
             ),
@@ -567,7 +578,7 @@ def competition_simulation_signature(config: CompetitionConfig) -> tuple[object,
 
 
 def recorded_winners_key(config_path: Path) -> str:
-    return f"competition_recorded_winners::{Path(config_path).resolve()}"
+    return dashboard.scope_key(f"competition_recorded_winners::{Path(config_path).resolve()}")
 
 
 def recorded_winners(config_path: Path) -> dict[str, dict[str, object]]:
@@ -593,6 +604,8 @@ def record_matchup_winner(
     winners = dict(recorded_winners(config_path))
     winners[matchup.matchup_id] = {
         "winner": winner,
+        "team_a": matchup.team_a,
+        "team_b": matchup.team_b,
         "team_a_score": team_a_score,
         "team_b_score": team_b_score,
     }
@@ -606,12 +619,22 @@ def clear_matchup_winner(config_path: Path, matchup_id: str) -> None:
 
 
 def effective_completed_winner(config_path: Path, matchup: MatchupConfig) -> str | None:
-    session_winner = recorded_matchup_result(config_path, matchup.matchup_id).get("winner")
-    return str(session_winner) if session_winner else matchup.completed_winner
+    result = recorded_matchup_result(config_path, matchup.matchup_id)
+    if not is_playable_matchup(matchup.team_a, matchup.team_b):
+        return None
+    winner = matching_recorded_winner(result, matchup.team_a, matchup.team_b) or matchup.completed_winner
+    return str(winner) if winner in {matchup.team_a, matchup.team_b} else None
+
+
+def matching_recorded_winner(result: dict[str, object], team_a: str, team_b: str) -> str | None:
+    if "team_a" in result and (result["team_a"], result.get("team_b")) != (team_a, team_b):
+        return None
+    winner = result.get("winner")
+    return str(winner) if winner in {team_a, team_b} else None
 
 
 def matchup_widget_key(prefix: str, config_path: Path, matchup_id: str) -> str:
-    return f"{prefix}_{safe_competition_id(Path(config_path).stem)}_{safe_competition_id(matchup_id)}"
+    return dashboard.scope_key(f"{prefix}_{safe_competition_id(Path(config_path).stem)}_{safe_competition_id(matchup_id)}")
 
 
 def apply_recorded_winners_to_config(config: CompetitionConfig, config_path: Path) -> CompetitionConfig:
@@ -627,26 +650,33 @@ def resolved_competition_config(
     winners = recorded_winners(config_path)
     rounds: list[BracketRoundConfig] = []
     completed_by_id: dict[str, str] = {}
-    previous_round_matchups: list[MatchupConfig] | None = None
+    persisted_by_id: dict[str, str] = {}
+    previous_round_matchups: list[MatchupConfig] = []
     for bracket_round in config.bracket_rounds:
         matchups: list[MatchupConfig] = []
-        for index, matchup in enumerate(bracket_round.matchups):
-            team_a, team_b = resolved_matchup_teams(
-                matchup,
-                previous_round_matchups,
-                completed_by_id,
-                index,
-                placeholders=placeholders,
-            )
-            winner = winners.get(matchup.matchup_id, {}).get("winner") or matchup.completed_winner
-            if winner and winner not in {team_a, team_b}:
-                winner = None if placeholders else matchup.completed_winner
+        sources = competition.bracket_round_sources(bracket_round, previous_round_matchups)
+        for matchup in bracket_round.matchups:
+            source_a, source_b = sources[matchup.matchup_id]
+            team_a = resolved_team_slot(matchup.team_a, source_a, previous_round_matchups, completed_by_id, placeholders)
+            team_b = resolved_team_slot(matchup.team_b, source_b, previous_round_matchups, completed_by_id, placeholders)
+            persisted_a = persisted_by_id.get(source_a) if source_a else matchup.team_a
+            persisted_b = persisted_by_id.get(source_b) if source_b else matchup.team_b
+            if matchup.completed_winner and matchup.completed_winner in {persisted_a, persisted_b}:
+                persisted_by_id[matchup.matchup_id] = matchup.completed_winner
+            ready = all(source is None or source in completed_by_id for source in (source_a, source_b))
+            winner = None
+            if ready:
+                winner = matching_recorded_winner(winners.get(matchup.matchup_id, {}), team_a, team_b)
+                if winner is None and (team_a, team_b) == (persisted_a, persisted_b) and matchup.completed_winner in {team_a, team_b}:
+                    winner = matchup.completed_winner
             matchups.append(
                 MatchupConfig(
                     matchup_id=matchup.matchup_id,
                     team_a=team_a,
                     team_b=team_b,
                     completed_winner=str(winner) if winner else None,
+                    team_a_source=source_a,
+                    team_b_source=source_b,
                 )
             )
             if winner and winner in {team_a, team_b}:
@@ -666,63 +696,20 @@ def resolved_competition_config(
     )
 
 
-def resolved_matchup_teams(
-    matchup: MatchupConfig,
-    previous_round_matchups: list[MatchupConfig] | None,
-    completed_by_id: dict[str, str],
-    index: int,
-    *,
-    placeholders: bool,
-) -> tuple[str, str]:
-    if previous_round_matchups is None:
-        return matchup.team_a, matchup.team_b
-    first_default = prior_matchup_id_for_slot(previous_round_matchups, index)
-    second_index = len(previous_round_matchups) - index - 1
-    second_default = prior_matchup_id_for_slot(previous_round_matchups, second_index)
-    return (
-        resolved_team_slot(matchup.team_a, first_default, previous_round_matchups, completed_by_id, placeholders),
-        resolved_team_slot(matchup.team_b, second_default, previous_round_matchups, completed_by_id, placeholders),
-    )
-
-
-def prior_matchup_id_for_slot(previous_round_matchups: list[MatchupConfig], index: int) -> str | None:
-    if 0 <= index < len(previous_round_matchups):
-        return previous_round_matchups[index].matchup_id
-    return None
-
-
 def resolved_team_slot(
     slot_text: str,
-    default_matchup_id: str | None,
+    matchup_id: str | None,
     previous_round_matchups: list[MatchupConfig],
     completed_by_id: dict[str, str],
     placeholders: bool,
 ) -> str:
-    matchup_id = referenced_matchup_id(slot_text, previous_round_matchups) or default_matchup_id
     if matchup_id and matchup_id in completed_by_id:
         return completed_by_id[matchup_id]
     if matchup_id and placeholders:
         return friendly_waiting_placeholder(matchup_id, previous_round_matchups)
+    if matchup_id:
+        return f"Winner of {matchup_id}"
     return str(slot_text)
-
-
-def referenced_matchup_id(slot_text: object, previous_round_matchups: list[MatchupConfig]) -> str | None:
-    text = str(slot_text or "").strip()
-    if not text:
-        return None
-    ids = {matchup.matchup_id for matchup in previous_round_matchups}
-    for matchup_id in ids:
-        if matchup_id in text:
-            return matchup_id
-    prior_match = re.search(r"prior matchup\s+(\d+)", text, flags=re.IGNORECASE)
-    if prior_match:
-        index = int(prior_match.group(1)) - 1
-        return prior_matchup_id_for_slot(previous_round_matchups, index)
-    numeric_match = re.search(r"winner of\s+(\d+)", text, flags=re.IGNORECASE)
-    if numeric_match:
-        index = int(numeric_match.group(1)) - 1
-        return prior_matchup_id_for_slot(previous_round_matchups, index)
-    return None
 
 
 def friendly_waiting_placeholder(matchup_id: str, previous_round_matchups: list[MatchupConfig]) -> str:
@@ -742,7 +729,7 @@ def competition_champion(config: CompetitionConfig) -> str | None:
 
 
 def stored_simulation_result(config_path: Path) -> tuple[pd.DataFrame, pd.DataFrame] | None:
-    payload = st.session_state.get(SIMULATION_RESULT_KEY)
+    payload = st.session_state.get(dashboard.scope_key(SIMULATION_RESULT_KEY))
     if not isinstance(payload, dict) or payload.get("config_path") != str(config_path):
         return None
     simulation = payload.get("simulation")
@@ -757,8 +744,8 @@ def store_simulation_result(
     simulation: pd.DataFrame,
     summary: pd.DataFrame,
 ) -> None:
-    st.session_state[SIMULATION_SETTINGS_KEY] = settings
-    st.session_state[SIMULATION_RESULT_KEY] = {
+    st.session_state[dashboard.scope_key(SIMULATION_SETTINGS_KEY)] = settings
+    st.session_state[dashboard.scope_key(SIMULATION_RESULT_KEY)] = {
         "config_path": settings["config_path"],
         "simulation": simulation,
         "summary": summary,
@@ -766,17 +753,28 @@ def store_simulation_result(
 
 
 def simulation_settings_changed(settings: dict[str, object]) -> bool:
-    previous = st.session_state.get(SIMULATION_SETTINGS_KEY)
+    previous = st.session_state.get(dashboard.scope_key(SIMULATION_SETTINGS_KEY))
     return previous is not None and previous != settings
 
 
 def simulation_results_changed_due_to_bracket(settings: dict[str, object]) -> bool:
-    previous = st.session_state.get(SIMULATION_SETTINGS_KEY)
+    previous = st.session_state.get(dashboard.scope_key(SIMULATION_SETTINGS_KEY))
     if not isinstance(previous, dict):
         return False
-    comparable_keys = {"config_path", "depth_label", "runs", "random_seed"}
-    same_controls = all(previous.get(key) == settings.get(key) for key in comparable_keys)
-    return same_controls and previous.get("config_signature") != settings.get("config_signature")
+    return (
+        previous.get("config_path") == settings.get("config_path")
+        and previous.get("config_signature") != settings.get("config_signature")
+    )
+
+
+def simulation_inputs_changed(settings: dict[str, object]) -> bool:
+    previous = st.session_state.get(dashboard.scope_key(SIMULATION_SETTINGS_KEY))
+    if not isinstance(previous, dict) or previous.get("config_path") != settings.get("config_path"):
+        return False
+    return simulation_results_changed_due_to_bracket(settings) or (
+        previous.get("power_rating_signature") != settings.get("power_rating_signature")
+        or previous.get("probability_model") != settings.get("probability_model")
+    )
 
 
 def should_run_simulation(run_clicked: bool, validation_error: str | None = None) -> bool:
@@ -790,6 +788,12 @@ def validate_simulation_ready(config: CompetitionConfig, power_ratings: pd.DataF
         raise ValueError("This config does not include bracket rounds yet.")
     if power_ratings.empty:
         raise ValueError("Power Rating data is unavailable. Run the data pipeline first.")
+    competition.validate_competition_config(config)
+    if dashboard.selected_age_group() == "u14":
+        rated = set(power_ratings["team"].dropna().astype(str))
+        missing = sorted(set(config.teams) - rated)
+        if missing:
+            raise ValueError(f"These teams are not in the selected U14 ratings: {', '.join(missing)}")
 
 
 def load_builder_initial_config(configs: list[Path]) -> CompetitionConfig | None:
@@ -816,17 +820,17 @@ def builder_initial_teams_and_seeds(
 
 def builder_multiselect_key(config: CompetitionConfig | None) -> str:
     suffix = safe_competition_id(config.competition_name) if config else "new"
-    return f"builder_selected_teams_{suffix}"
+    return dashboard.scope_key(f"builder_selected_teams_{suffix}")
 
 
 def builder_seed_key(config: CompetitionConfig | None, team: str) -> str:
     suffix = safe_competition_id(config.competition_name) if config else "new"
-    return f"builder_seed_{suffix}_{safe_competition_id(team)}"
+    return dashboard.scope_key(f"builder_seed_{suffix}_{safe_competition_id(team)}")
 
 
 def builder_field_key(config: CompetitionConfig | None, field: str) -> str:
     suffix = safe_competition_id(config.competition_name) if config else "new"
-    return f"builder_{field}_{suffix}"
+    return dashboard.scope_key(f"builder_{field}_{suffix}")
 
 
 def render_reactive_seed_controls(
@@ -878,8 +882,8 @@ def apply_reconciled_seed_state(
 ) -> None:
     selected_keys = {builder_seed_key(initial_config, team) for team in selected_teams}
     suffix = safe_competition_id(initial_config.competition_name) if initial_config else "new"
-    prefix = f"builder_seed_{suffix}_"
-    signature_key = f"builder_seed_signature_{suffix}"
+    prefix = dashboard.scope_key(f"builder_seed_{suffix}_")
+    signature_key = dashboard.scope_key(f"builder_seed_signature_{suffix}")
     signature = seed_selection_signature(selected_teams)
     state_changed = st.session_state.get(signature_key) != signature
 
@@ -975,7 +979,7 @@ def competition_config_path(filename: str) -> Path:
     safe_name = Path(filename).name
     if not safe_name.endswith((".yml", ".yaml")):
         safe_name = f"{safe_name}.yml"
-    return COMPETITIONS_DIR / safe_name
+    return dashboard.scoped_directory(COMPETITIONS_DIR) / safe_name
 
 
 def league_team_options(data: dict[str, pd.DataFrame]) -> list[str]:
@@ -1089,39 +1093,11 @@ def validate_builder_inputs(
 
 
 def build_seeded_bracket_rounds(seeded_teams: list[tuple[str, int]]) -> list[BracketRoundConfig]:
-    shared_helper = getattr(competition, "build_seeded_bracket_rounds", None)
-    if callable(shared_helper):
-        return shared_helper(seeded_teams)
-    ordered = sorted(seeded_teams, key=lambda item: (item[1], item[0]))
-    teams = [team for team, _seed in ordered]
-    rounds: list[BracketRoundConfig] = []
-    matchup_count = len(teams) // 2
-    round_index = 1
-    while matchup_count >= 1:
-        representatives = teams[: max(2, matchup_count * 2)]
-        matchups = [
-            MatchupConfig(
-                matchup_id=f"r{round_index}_m{index + 1}",
-                team_a=representatives[index],
-                team_b=representatives[-(index + 1)],
-            )
-            for index in range(matchup_count)
-        ]
-        rounds.append(BracketRoundConfig(name=round_name_for_matchups(matchup_count), matchups=matchups))
-        matchup_count //= 2
-        round_index += 1
-    return rounds
+    return competition.build_seeded_bracket_rounds(seeded_teams)
 
 
 def round_name_for_matchups(matchup_count: int) -> str:
-    shared_helper = getattr(competition, "round_name_for_matchups", None)
-    if callable(shared_helper):
-        return str(shared_helper(matchup_count))
-    if matchup_count >= 4:
-        return "Quarterfinals"
-    if matchup_count == 2:
-        return "Semifinals"
-    return "Championship"
+    return competition.round_name_for_matchups(matchup_count)
 
 
 def save_competition_config(config: CompetitionConfig, path: str | Path) -> Path:
@@ -1162,6 +1138,8 @@ def competition_config_to_dict(config: CompetitionConfig) -> dict[str, object]:
                             "team_a": matchup.team_a,
                             "team_b": matchup.team_b,
                             "completed_winner": matchup.completed_winner,
+                            "team_a_source": matchup.team_a_source,
+                            "team_b_source": matchup.team_b_source,
                         }.items()
                         if value is not None
                     }
@@ -1407,24 +1385,29 @@ def render_bracket_matchup_card(
                 st.caption(score_text)
             badges = [story_badge(completed_matchup_badge(matchup, completed_winner, score_margin))]
         else:
+            waiting = not is_playable_matchup(team_a, team_b)
+            detail_a = "Waiting on prior result" if waiting else bracket_matchup_secondary_text(team_a, summary, team_a_probability)
+            detail_b = "Waiting on prior result" if waiting else bracket_matchup_secondary_text(team_b, summary, 1.0 - team_a_probability)
             render_compact_bracket_team_row(
                 team_a,
                 branding_contexts[team_a],
                 f"{seed_a} {team_a}",
-                bracket_matchup_secondary_text(team_a, summary, team_a_probability),
-                favored=team_a == favorite,
+                detail_a,
+                favored=not waiting and team_a == favorite,
             )
             render_compact_bracket_team_row(
                 team_b,
                 branding_contexts[team_b],
                 f"{seed_b} {team_b}",
-                bracket_matchup_secondary_text(team_b, summary, 1.0 - team_a_probability),
-                favored=team_b == favorite,
+                detail_b,
+                favored=not waiting and team_b == favorite,
             )
             badges = [story_badge(road_matchup_badge(matchup))]
         st.markdown(" ".join(badges), unsafe_allow_html=True)
         if is_playable_matchup(team_a, team_b) and data is not None:
-            render_compact_matchup_preview(matchup, data)
+            preview_row = matchup.copy()
+            preview_row["scoring_environment_multiplier"] = config.scoring_environment_multiplier
+            render_compact_matchup_preview(preview_row, data)
         elif not is_playable_matchup(team_a, team_b):
             st.caption("Waiting on an earlier result before this matchup is ready.")
         if matchup_config is not None and config_path is not None and is_playable_matchup(team_a, team_b):
@@ -1461,7 +1444,7 @@ def bracket_team_line(
 
 
 def is_placeholder_team(team: object) -> bool:
-    return str(team).startswith("Winner of prior matchup")
+    return str(team).casefold().startswith("winner of ")
 
 
 def is_playable_matchup(team_a: object, team_b: object) -> bool:
@@ -1474,9 +1457,7 @@ def completed_winner_for_matchup(
     config_path: Path | None = None,
 ) -> str | None:
     if matchup_config is not None and config_path is not None:
-        winner = effective_completed_winner(config_path, matchup_config)
-        if winner:
-            return winner
+        return effective_completed_winner(config_path, matchup_config)
     value = matchup.get("completed_winner")
     if value is None or pd.isna(value) or str(value) == "":
         return None
@@ -1487,6 +1468,8 @@ def recorded_score_text(config_path: Path | None, matchup: MatchupConfig | None)
     if config_path is None or matchup is None:
         return ""
     result = recorded_matchup_result(config_path, matchup.matchup_id)
+    if matching_recorded_winner(result, matchup.team_a, matchup.team_b) is None:
+        return ""
     team_a_score = result.get("team_a_score")
     team_b_score = result.get("team_b_score")
     if team_a_score is None or team_b_score is None:
@@ -1501,6 +1484,8 @@ def recorded_score_margin(config_path: Path | None, matchup: MatchupConfig | Non
     if config_path is None or matchup is None:
         return None
     result = recorded_matchup_result(config_path, matchup.matchup_id)
+    if matching_recorded_winner(result, matchup.team_a, matchup.team_b) is None:
+        return None
     try:
         return abs(int(result["team_a_score"]) - int(result["team_b_score"]))
     except (KeyError, TypeError, ValueError):
@@ -1545,7 +1530,7 @@ def completed_matchup_secondary_text(team: str, completed_winner: str, score_tex
 
 
 def completed_matchup_badge(matchup: pd.Series, completed_winner: str, score_margin: int | None = None) -> str:
-    favorite = str(matchup.get("expected_winner", ""))
+    favorite = str(matchup["team_a"] if float(matchup.get("team_a_win_probability", 0.5)) >= 0.5 else matchup["team_b"])
     probability = favorite_probability(matchup)
     if completed_winner != favorite:
         return "Upset Complete"
@@ -1625,6 +1610,7 @@ def most_likely_path_story(
 
 
 def toughest_projected_path_team(simulation: pd.DataFrame, team: str) -> str:
+    simulation = unresolved_matchups(simulation)
     rows = simulation[(simulation["team_a"] == team) | (simulation["team_b"] == team)].copy()
     if rows.empty:
         return ""
@@ -1671,6 +1657,7 @@ def toughest_projected_path_card(
     summary: pd.DataFrame,
 ) -> dict[str, str] | None:
     del config
+    simulation = unresolved_matchups(simulation)
     if summary.empty or simulation.empty:
         return None
     team_rows = []
@@ -1705,7 +1692,11 @@ def championship_favorite_cards(summary: pd.DataFrame) -> list[dict[str, str]]:
     )
     cards = []
     for _, row in ranked.head(3).iterrows():
-        finalist_probability = highest_round_advancement_probability(row.get("round_advancement_probabilities"))
+        finalist_probability = (
+            float(row["finalist_probability"])
+            if pd.notna(row.get("finalist_probability"))
+            else highest_round_advancement_probability(row.get("round_advancement_probabilities"))
+        )
         cards.append(
             {
                 "team": str(row["team"]),
@@ -1722,7 +1713,7 @@ def render_championship_favorite_card(card: dict[str, str]) -> None:
     with st.container(border=True):
         st.markdown(f"**{card['seed']} {card['team']}**")
         st.caption(f"Championship odds: {card['championship_probability']}")
-        st.caption(f"Deep-run probability: {card['deep_run_probability']}")
+        st.caption(f"Reach championship game: {card['deep_run_probability']}")
         st.markdown(
             f"""
             <div style="height:0.55rem;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-top:0.35rem;">
@@ -1848,17 +1839,14 @@ def matchup_simulation_row(
             (simulation["round"].astype(str) == round_name)
             & (simulation["matchup_id"].astype(str) == matchup.matchup_id)
         ]
-        if not matches.empty:
+        if not matches.empty and (
+            str(matches.iloc[0]["team_a"]), str(matches.iloc[0]["team_b"])
+        ) == (matchup.team_a, matchup.team_b):
             row = matches.iloc[0].copy()
-            row["team_a"] = matchup.team_a
-            row["team_b"] = matchup.team_b
             row["completed_winner"] = matchup.completed_winner
-            if matchup.completed_winner:
-                row["expected_winner"] = matchup.completed_winner
-            elif is_playable_matchup(matchup.team_a, matchup.team_b):
-                row["note"] = str(row.get("note", ""))
-            else:
-                row["note"] = "Waiting on an earlier result before this matchup is ready."
+            row["expected_winner"] = matchup.completed_winner or (
+                matchup.team_a if float(row["team_a_win_probability"]) >= 0.5 else matchup.team_b
+            )
             return row
     return pd.Series(
         {
@@ -1871,7 +1859,9 @@ def matchup_simulation_row(
             "expected_winner": matchup.completed_winner or matchup.team_a,
             "completed_winner": matchup.completed_winner,
             "upset_likelihood": 0.5,
-            "note": "Run the simulation to update this matchup preview.",
+            "note": "Run the simulation to update this matchup preview."
+            if is_playable_matchup(matchup.team_a, matchup.team_b)
+            else "Waiting on an earlier result before this matchup is ready.",
         }
     )
 
@@ -1882,7 +1872,7 @@ def render_matchup_preview_card(
     config_path: Path | None = None,
     data: dict[str, pd.DataFrame] | None = None,
 ) -> None:
-    favorite = str(matchup["expected_winner"])
+    favorite = str(matchup["team_a"] if float(matchup.get("team_a_win_probability", 0.5)) >= 0.5 else matchup["team_b"])
     probability = favorite_probability(matchup)
     interpretation = road_matchup_badge(matchup)
     upset_watch = interpretation == "Upset Watch"
@@ -1933,7 +1923,11 @@ def render_compact_matchup_preview(matchup: pd.Series, data: dict[str, pd.DataFr
     team_b = str(matchup["team_b"])
     with st.expander("Preview Matchup", expanded=False):
         branding_contexts = tournament_matchup_branding_context(team_a, team_b)
-        preview = tournament_matchup_preview_data(team_a, team_b, data)
+        multiplier = float(matchup.get("scoring_environment_multiplier", 1.0))
+        preview = (
+            tournament_matchup_preview_data(team_a, team_b, data, scoring_environment_multiplier=multiplier)
+            if multiplier != 1.0 else tournament_matchup_preview_data(team_a, team_b, data)
+        )
         if preview.get("unavailable"):
             st.info(str(preview["unavailable"]))
             return
@@ -1968,6 +1962,8 @@ def tournament_matchup_preview_data(
     team_a: str,
     team_b: str,
     data: dict[str, pd.DataFrame],
+    *,
+    scoring_environment_multiplier: float = 1.0,
 ) -> dict[str, object]:
     try:
         ratings = data.get("ratings", pd.DataFrame())
@@ -1978,7 +1974,13 @@ def tournament_matchup_preview_data(
         if ratings.empty or team_games.empty or power_ratings.empty:
             return {"unavailable": "Matchup preview needs current ratings, team games, and Power Rating data."}
         prediction = dashboard.build_matchup_prediction(team_a, team_b, ratings, team_games, sos, power_ratings)
-        power_context = dashboard.matchup_power_context(team_a, team_b, power_ratings)
+        if scoring_environment_multiplier == 1.0:
+            power_context = dashboard.matchup_power_context(team_a, team_b, power_ratings)
+        else:
+            power_context = dashboard.matchup_power_context(
+                team_a, team_b, power_ratings,
+                scoring_environment_multiplier=scoring_environment_multiplier,
+            )
         if hasattr(dashboard, "game_preview_data"):
             preview = dashboard.game_preview_data(team_a, team_b, prediction, power_context, power_ratings, trends, sos)
             favorite_probability = max(float(power_context["team_a_probability"]), float(power_context["team_b_probability"]))
@@ -2017,7 +2019,7 @@ def render_record_result_controls(
     completed_winner: object,
 ) -> object:
     with st.expander("Record Result", expanded=False):
-        st.caption("Recording a winner advances the bracket state. Re-run the simulation to update the projected paths.")
+        st.caption("Recording a winner advances the bracket and refreshes the projected paths.")
         winner_options = [matchup.team_a, matchup.team_b]
         default_index = winner_options.index(completed_winner) if completed_winner in winner_options else 0
         winner = st.selectbox(
@@ -2053,14 +2055,14 @@ def render_record_result_controls(
                     team_a_score=int(team_a_score),
                     team_b_score=int(team_b_score),
                 )
-                st.success("Result saved. Run simulation again to refresh projections.")
+                st.success("Result saved. Refreshing projections.")
                 request_page_rerun()
                 return winner
             except ValueError as exc:
                 st.error(str(exc))
         if completed_winner and col2.button("Clear Result", key=matchup_widget_key("clear_winner", config_path, matchup.matchup_id)):
             clear_matchup_winner(config_path, matchup.matchup_id)
-            st.success("Recorded winner cleared. Re-run the simulation when ready.")
+            st.success("Recorded winner cleared. Refreshing projections.")
             request_page_rerun()
             return None
     return completed_winner
@@ -2073,7 +2075,7 @@ def request_page_rerun() -> None:
 
 
 def matchup_outlook_sentence(matchup: pd.Series, probability: float, upset_watch: bool) -> str:
-    if str(matchup.get("completed_winner", "")) and str(matchup["completed_winner"]) != "nan":
+    if pd.notna(matchup.get("completed_winner")) and str(matchup["completed_winner"]):
         return f"{matchup['completed_winner']} is already recorded as the winner."
     if upset_watch:
         return "The favorite has the edge, but the matchup leaves room for a lower-seed push."
@@ -2090,6 +2092,7 @@ def first_unresolved_round(config: CompetitionConfig):
 
 
 def highest_upset_risk_matchup(simulation: pd.DataFrame) -> pd.Series | None:
+    simulation = unresolved_matchups(simulation)
     if simulation.empty or "upset_likelihood" not in simulation:
         return None
     candidates = simulation.copy()
@@ -2101,6 +2104,7 @@ def highest_upset_risk_matchup(simulation: pd.DataFrame) -> pd.Series | None:
 
 
 def strongest_favorite_matchup(simulation: pd.DataFrame) -> pd.Series | None:
+    simulation = unresolved_matchups(simulation)
     if simulation.empty:
         return None
     candidates = simulation.copy()
@@ -2109,6 +2113,7 @@ def strongest_favorite_matchup(simulation: pd.DataFrame) -> pd.Series | None:
 
 
 def tightest_projected_matchup(simulation: pd.DataFrame) -> pd.Series | None:
+    simulation = unresolved_matchups(simulation)
     if simulation.empty:
         return None
     candidates = simulation.copy()
@@ -2119,6 +2124,12 @@ def tightest_projected_matchup(simulation: pd.DataFrame) -> pd.Series | None:
 def favorite_probability(matchup: pd.Series) -> float:
     team_a_probability = float(matchup.get("team_a_win_probability", 0.5))
     return max(team_a_probability, 1.0 - team_a_probability)
+
+
+def unresolved_matchups(simulation: pd.DataFrame) -> pd.DataFrame:
+    if "completed_winner" not in simulation.columns:
+        return simulation
+    return simulation[simulation["completed_winner"].fillna("").astype(str).eq("")]
 
 
 def favorite_edge(matchup: pd.Series) -> float:

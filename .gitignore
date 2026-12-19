@@ -9,7 +9,36 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
-!data/processed/cvyl_historical_snapshots.csv
+# Publish only the required model tables for both independent leagues.
+!data/processed/u14/
+data/processed/u14/*
+!data/processed/cvyl_club_branding.csv
+!data/processed/**/cvyl_games.csv
+!data/processed/**/cvyl_completed_games.csv
+!data/processed/**/cvyl_scheduled_games.csv
+!data/processed/**/cvyl_team_games.csv
+!data/processed/**/cvyl_elo_ratings.csv
+!data/processed/**/cvyl_elo_history.csv
+!data/processed/**/cvyl_sos.csv
+!data/processed/**/cvyl_trends.csv
+!data/processed/**/cvyl_historical_snapshots.csv
+!data/processed/**/cvyl_power_ratings_v2.csv
+!data/processed/**/cvyl_power_ratings_v3_recency.csv
+!data/processed/**/cvyl_power_ratings_v4_opponent_adjusted.csv
+!data/processed/**/cvyl_model_comparison.csv
+!data/processed/**/cvyl_model_comparison_summary.csv
+!data/processed/**/cvyl_model_comparison_v3.csv
+!data/processed/**/cvyl_model_comparison_v3_summary.csv
+!data/processed/**/cvyl_calibration_power_rating.csv
+!data/processed/**/cvyl_model_comparison_v4_calibrated.csv
+!data/processed/**/cvyl_model_comparison_v4_calibrated_summary.csv
+!data/processed/**/cvyl_calibration_power_rating_v4.csv
+!data/processed/**/cvyl_model_comparison_power_v4.csv
+!data/processed/**/cvyl_model_comparison_power_v4_summary.csv
+!data/processed/**/cvyl_calibration_power_v4_opponent_adjusted.csv
+!data/processed/**/cvyl_power_v4_reliability.csv
+!data/processed/**/cvyl_backtest.csv
+!data/processed/**/cvyl_backtest_summary.csv
 
 config/sources.yml
 modeling_lab/outputs/*.csv

@@ -115,3 +115,15 @@ def test_historical_trend_charts_compile() -> None:
     assert isinstance(rankings_page.rank_movement_chart(movement), alt.Chart)
     assert isinstance(rankings_page.top_five_streak_chart(streaks), alt.Chart)
     assert isinstance(rankings_page.rank_trajectory_chart(history, ["Avon", "RHAM"]), alt.Chart)
+
+
+def test_missing_u14_historical_snapshots_do_not_fall_back_to_u12(monkeypatch, tmp_path):
+    dashboard = rankings_page.dashboard
+    monkeypatch.setattr(dashboard.st, "session_state", {dashboard.AGE_GROUP_KEY: "u14"})
+    monkeypatch.setattr(dashboard, "PROCESSED", tmp_path)
+    _snapshots().to_csv(tmp_path / rankings_page.HISTORICAL_SNAPSHOTS_FILE, index=False)
+    assert rankings_page.load_historical_snapshots({}).empty
+    (tmp_path / "u14").mkdir()
+    u14 = _snapshots().assign(team="Avon 14U")
+    u14.to_csv(tmp_path / "u14" / rankings_page.HISTORICAL_SNAPSHOTS_FILE, index=False)
+    pd.testing.assert_frame_equal(rankings_page.load_historical_snapshots({}), u14)

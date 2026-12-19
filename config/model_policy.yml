@@ -1,0 +1,4 @@
+# Serving selection only. Shadow forecasts always compare both frozen models.
+# Change either independently after explicit review; revert to roll back.
+probability_model: adaptive_v5  # 2027 champion; rollback: power_v4
+score_model: current_formula # current_formula | ridge_light_margin_current_total

@@ -427,7 +427,22 @@ def test_simulation_settings_changed_detects_stale_results(monkeypatch) -> None:
     changed_depth["depth_label"] = "Deep"
     changed_depth["runs"] = 5000
     changed_depth["config_signature"] = ("different",)
-    assert tournament_page.simulation_results_changed_due_to_bracket(changed_depth) is False
+    assert tournament_page.simulation_results_changed_due_to_bracket(changed_depth) is True
+
+
+def test_simulation_inputs_changed_when_power_ratings_refresh(monkeypatch) -> None:
+    config = _config()
+    ratings = pd.DataFrame({"team": config.teams, "power_rating_v4": [1.0, 0.0, -1.0, 0.0]})
+    kwargs = {"config_path": Path("example.yml"), "depth_label": "Quick",
+              "random_seed": 42, "config": config}
+    previous = tournament_page.simulation_settings(**kwargs, power_ratings=ratings)
+    monkeypatch.setattr(tournament_page.st, "session_state", {
+        tournament_page.SIMULATION_SETTINGS_KEY: previous,
+    })
+    assert not tournament_page.simulation_inputs_changed(previous)
+    ratings.loc[0, "power_rating_v4"] = 2.0
+    recent = tournament_page.simulation_settings(**kwargs, power_ratings=ratings)
+    assert tournament_page.simulation_inputs_changed(recent)
 
 
 def test_store_and_load_simulation_result_is_config_scoped(monkeypatch) -> None:
@@ -665,6 +680,53 @@ def test_matchup_simulation_row_handles_waiting_placeholder() -> None:
     assert "Waiting on an earlier result" in row["note"]
 
 
+def test_old_matchup_odds_are_not_relabelled_after_an_upset() -> None:
+    row = tournament_page.matchup_simulation_row(
+        _simulation(), "Final", MatchupConfig("final", "Granby", "Simsbury"),
+    )
+    assert row["team_a"] == "Granby"
+    assert row["team_a_win_probability"] == 0.5
+    assert "Run the simulation" in row["note"]
+
+
+def test_recorded_final_is_invalidated_when_its_opponent_changes(monkeypatch, tmp_path) -> None:
+    config = _config()
+    path = tmp_path / "changed.yml"
+    monkeypatch.setattr(tournament_page.st, "session_state", {})
+    first = config.bracket_rounds[0].matchups[0]
+    tournament_page.record_matchup_winner(path, first, "Avon")
+    resolved = tournament_page.resolved_competition_config(config, path, placeholders=True)
+    final = resolved.bracket_rounds[1].matchups[0]
+    tournament_page.record_matchup_winner(path, final, "Simsbury")
+    assert tournament_page.resolved_competition_config(config, path, placeholders=True).bracket_rounds[1].matchups[0].completed_winner == "Simsbury"
+    tournament_page.record_matchup_winner(path, first, "Granby")
+    changed = tournament_page.resolved_competition_config(config, path, placeholders=False)
+    final = changed.bracket_rounds[1].matchups[0]
+    assert final.team_a == "Granby"
+    assert final.team_b == "Simsbury"
+    assert final.completed_winner is None
+    assert tournament_page.effective_completed_winner(path, final) is None
+    tournament_page.competition.validate_competition_config(changed)
+
+
+def test_bye_slots_resolve_only_their_explicit_feeders(monkeypatch, tmp_path) -> None:
+    config = tournament_page.build_seeded_competition_config(
+        competition_name="Three Team", competition_type="tournament", division_name="U12",
+        seeded_teams=[("Seed 1", 1), ("Seed 2", 2), ("Seed 3", 3)],
+    )
+    path = tmp_path / "bye.yml"
+    monkeypatch.setattr(tournament_page.st, "session_state", {})
+    resolved = tournament_page.resolved_competition_config(config, path, placeholders=True)
+    final = resolved.bracket_rounds[1].matchups[0]
+    assert final.team_a == "Seed 1"
+    assert final.team_b == "Winner of prior matchup 1"
+    tournament_page.record_matchup_winner(path, config.bracket_rounds[0].matchups[0], "Seed 3")
+    resolved = tournament_page.resolved_competition_config(config, path, placeholders=False)
+    final = resolved.bracket_rounds[1].matchups[0]
+    assert (final.team_a, final.team_b) == ("Seed 1", "Seed 3")
+    tournament_page.competition.validate_competition_config(resolved)
+
+
 def test_tournament_matchup_preview_data_uses_existing_dashboard_helpers(monkeypatch) -> None:
     class Prediction:
         projected_team_a_goals = 4.8
@@ -716,6 +778,31 @@ def test_tournament_matchup_preview_data_uses_existing_dashboard_helpers(monkeyp
     assert preview["team_b_probability"] == 0.56
     assert preview["interpretation_label"] == "Competitive Matchup"
     assert preview["game_style"] == "Tight Contest"
+
+
+def test_short_format_preview_matches_simulation_probability(monkeypatch) -> None:
+    from dataclasses import replace
+
+    ratings = pd.DataFrame([
+        {"team": "Avon", "power_rating_v4": 3.0},
+        {"team": "Granby", "power_rating_v4": -1.0},
+    ])
+    monkeypatch.setattr(tournament_page.dashboard, "build_matchup_prediction", lambda *args: object())
+    monkeypatch.setattr(tournament_page.dashboard, "game_preview_data", lambda *args: {
+        "favorite": args[3]["predicted_winner"], "team_a_score": "6.0", "team_b_score": "3.0",
+        "game_style": "Competitive", "observations": [], "keys": [],
+    })
+    data = {"power_ratings": ratings, "ratings": ratings, "team_games": ratings}
+    config = replace(_config(), scoring_environment_multiplier=0.75)
+    preview = tournament_page.tournament_matchup_preview_data(
+        "Avon", "Granby", data, scoring_environment_multiplier=0.75,
+    )
+    assert preview["team_a_probability"] == tournament_page.matchup_win_probability(
+        config, "Avon", "Granby", ratings,
+    )
+    assert preview["team_a_probability"] < tournament_page.dashboard.matchup_power_context(
+        "Avon", "Granby", ratings,
+    )["team_a_probability"]
 
 
 def test_should_run_simulation_requires_explicit_click_and_valid_config() -> None:
@@ -787,9 +874,9 @@ def test_tournament_outlook_cards_include_core_storylines() -> None:
 def test_matchup_selectors_identify_risk_favorite_and_tight_match() -> None:
     simulation = _simulation()
 
-    assert tournament_page.highest_upset_risk_matchup(simulation)["matchup_id"] == "sf2"
+    assert tournament_page.highest_upset_risk_matchup(simulation)["matchup_id"] == "final"
     assert tournament_page.strongest_favorite_matchup(simulation)["matchup_id"] == "sf1"
-    assert tournament_page.tightest_projected_matchup(simulation)["matchup_id"] == "sf2"
+    assert tournament_page.tightest_projected_matchup(simulation)["matchup_id"] == "final"
 
 
 def test_first_unresolved_round_skips_completed_rounds_when_needed() -> None:
@@ -917,6 +1004,8 @@ def test_championship_favorite_cards_include_compact_bar_data() -> None:
     assert cards[0]["championship_probability"] == "58.0%"
     assert cards[0]["deep_run_probability"] == "78.0%"
     assert cards[0]["bar_width"] == "58%"
+    summary = _summary().assign(finalist_probability=[0.65, 0.25, 0.1])
+    assert tournament_page.championship_favorite_cards(summary)[0]["deep_run_probability"] == "65.0%"
 
 
 def test_bracket_team_line_highlights_favorite_and_probabilities() -> None:
@@ -947,6 +1036,8 @@ def test_completed_matchup_badge_logic_is_contextual() -> None:
     assert tournament_page.completed_matchup_badge(favorite_row, "Avon", 4) == "Favorite Advanced"
     assert tournament_page.completed_matchup_badge(favorite_row, "Avon", 6) == "Statement Win"
     assert tournament_page.completed_matchup_badge(favorite_row, "Avon", 1) == "Narrow Escape"
+    assert tournament_page.completed_matchup_badge(upset_row, "Granby", 2) == "Upset Complete"
+    upset_row["expected_winner"] = "Granby"
     assert tournament_page.completed_matchup_badge(upset_row, "Granby", 2) == "Upset Complete"
 
 
@@ -1222,3 +1313,145 @@ def test_render_compact_bracket_team_row_handles_missing_branding(monkeypatch) -
         "1 Unbranded Team",
         "Win Probability 50% | Title 10%",
     )
+
+
+def test_serving_switches_match_frozen_shadow_and_invalidate_tournament(monkeypatch, tmp_path):
+    import pytest
+    from dataclasses import replace
+    from cvyl_scraper import model_policy
+    from cvyl_scraper.elo import build_elo_outputs
+    from cvyl_scraper.modeling import build_team_games
+    from cvyl_scraper.power_v4_opponent_adjusted import build_power_ratings_v4_opponent_adjusted
+    from cvyl_scraper.shadow_monitor import build_scheduled_forecasts
+
+    fixtures = [
+        ("a", "2027-04-01", "Avon", "Granby", 8, 2),
+        ("b", "2027-04-02", "Avon", "RHAM", 6, 4),
+        ("c", "2027-04-03", "Granby", "RHAM", 3, 5),
+        ("d", "2027-04-06", "Avon", "Granby", None, None),
+        ("e", "2027-04-06", "Avon", "Simsbury", None, None),
+    ]
+    games = pd.DataFrame([
+        dict(game_id=gid, game_date=date, game_time=None, season=2027, division="U12 Boys",
+             home_team=home, away_team=away, home_score=hs, away_score=aws,
+             status="scheduled" if hs is None else "completed")
+        for gid, date, home, away, hs, aws in fixtures
+    ])
+    team_games = build_team_games(games)
+    ratings, _ = build_elo_outputs(team_games)
+    power = build_power_ratings_v4_opponent_adjusted(team_games)
+    data = dict(ratings=ratings, team_games=team_games, power_ratings=power)
+    shadow = build_scheduled_forecasts(games, None, as_of="2027-04-05").set_index("game_id")
+    policy_file = tmp_path / "model_policy.yml"
+    monkeypatch.setattr(model_policy, "DEFAULT_MODEL_POLICY_PATH", policy_file)
+    config = _config()
+    kwargs = dict(config_path=Path("example.yml"), depth_label="Quick", random_seed=42,
+                  config=config, power_ratings=power)
+
+    def select(prob, score):
+        policy_file.write_text(f"probability_model: {prob}\nscore_model: {score}\n")
+
+    def matchup():
+        return tournament_page.dashboard.build_matchup_prediction(
+            "Avon", "Granby", ratings, team_games, pd.DataFrame(), power
+        )
+
+    select("power_v4", "current_formula")
+    baseline = matchup()
+    old_settings = tournament_page.simulation_settings(**kwargs)
+    monkeypatch.setattr(tournament_page.st, "session_state", {tournament_page.SIMULATION_SETTINGS_KEY: old_settings})
+    assert baseline.current_power_probability_team_a == pytest.approx(shadow.loc["d", "power_v4_serving_probability"])
+    assert baseline.projected_team_a_goals == pytest.approx(shadow.loc["d", "current_score_home"])
+
+    select("adaptive_v5", "current_formula")
+    v5 = matchup()
+    assert v5.current_power_probability_team_a == pytest.approx(shadow.loc["d", "adaptive_v5_home_probability"])
+    assert v5.current_power_probability_team_a != baseline.current_power_probability_team_a
+    assert v5.projected_team_a_goals == baseline.projected_team_a_goals
+    assert tournament_page.simulation_inputs_changed(tournament_page.simulation_settings(**kwargs))
+    assert tournament_page.dashboard.matchup_power_context("Avon", "Simsbury", power)["team_a_probability"] == pytest.approx(
+        shadow.loc["e", "adaptive_v5_home_probability"]
+    )
+    assert model_policy.serving_power_probability("Simsbury", "Avon", power) == pytest.approx(
+        1 - shadow.loc["e", "adaptive_v5_home_probability"]
+    )
+
+    for multiplier in (1.0, 0.75):
+        variant = replace(config, scoring_environment_multiplier=multiplier)
+        simulation, summary = tournament_page.build_competition_simulation(variant, power, simulations=100)
+        preview = tournament_page.tournament_matchup_preview_data(
+            "Avon", "Granby", data, scoring_environment_multiplier=multiplier
+        )
+        assert "unavailable" not in preview, preview
+        assert preview["team_a_probability"] == pytest.approx(simulation.iloc[0]["team_a_win_probability"])
+        assert summary["championship_probability"].sum() == pytest.approx(1.0)
+
+    select("adaptive_v5", "ridge_light_margin_current_total")
+    both = matchup()
+    assert both.current_power_probability_team_a == v5.current_power_probability_team_a
+    assert both.projected_team_a_goals == pytest.approx(shadow.loc["d", "score_challenger_home"])
+    assert both.projected_team_b_goals == pytest.approx(shadow.loc["d", "score_challenger_away"])
+    assert both.projected_total_goals == pytest.approx(baseline.projected_total_goals)
+    assert both.projected_margin != baseline.projected_margin
+    preview = tournament_page.tournament_matchup_preview_data("Avon", "Granby", data)
+    assert preview["team_a_score"] == f"{both.projected_team_a_goals:.1f}"
+    assert preview["team_b_score"] == f"{both.projected_team_b_goals:.1f}"
+    pd.testing.assert_frame_equal(build_scheduled_forecasts(games, None, as_of="2027-04-05").set_index("game_id"), shadow)
+
+    select("power_v4", "ridge_light_margin_current_total")
+    score_only = matchup()
+    assert score_only.current_power_probability_team_a == baseline.current_power_probability_team_a
+    assert score_only.projected_margin == both.projected_margin
+    select("power_v4", "current_formula")
+    assert matchup() == baseline
+
+
+def test_age_group_competition_files_and_state_are_independent(monkeypatch, tmp_path):
+    page = tournament_page
+    dashboard = page.dashboard
+    state = {}
+    monkeypatch.setattr(page.st, "session_state", state)
+    monkeypatch.setattr(page, "COMPETITIONS_DIR", tmp_path)
+    config = _config()
+    matchup = config.bracket_rounds[0].matchups[0]
+    simulation, summary = _simulation(), _summary()
+    paths = {}
+    keys = {}
+
+    for group in ("u12", "u14"):
+        state[dashboard.AGE_GROUP_KEY] = group
+        path = page.competition_config_path("same_name.yml")
+        paths[group] = path
+        keys[group] = (
+            page.builder_field_key(config, "division_name"),
+            page.builder_seed_key(config, "Avon"),
+            page.matchup_widget_key("winner", path, matchup.matchup_id),
+        )
+        assert page.stored_simulation_result(path) is None
+        assert not page.recorded_winners(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(group)
+        page.store_simulation_result({"config_path": str(path)}, simulation, summary)
+        page.record_matchup_winner(path, matchup, matchup.team_a if group == "u12" else matchup.team_b)
+
+    assert paths["u12"] != paths["u14"]
+    assert paths["u12"].read_text() == "u12"
+    assert paths["u14"].read_text() == "u14"
+    assert set(keys["u12"]).isdisjoint(keys["u14"])
+    for group, winner in [("u12", matchup.team_a), ("u14", matchup.team_b)]:
+        state[dashboard.AGE_GROUP_KEY] = group
+        assert page.available_competition_configs(dashboard.scoped_directory(tmp_path)) == [paths[group]]
+        assert page.stored_simulation_result(paths[group]) is not None
+        assert page.recorded_matchup_result(paths[group], matchup.matchup_id)["winner"] == winner
+        other = "u14" if group == "u12" else "u12"
+        assert page.stored_simulation_result(paths[other]) is None
+        assert not page.recorded_winners(paths[other])
+
+
+def test_u14_simulator_rejects_teams_outside_its_rating_roster(monkeypatch):
+    import pytest
+
+    page = tournament_page
+    monkeypatch.setattr(page.st, "session_state", {page.dashboard.AGE_GROUP_KEY: "u14"})
+    with pytest.raises(ValueError, match="not in the selected U14 ratings"):
+        page.validate_simulation_ready(_config(), pd.DataFrame({"team": ["Avon 14U", "RHAM 14U"]}))

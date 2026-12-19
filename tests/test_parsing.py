@@ -112,3 +112,21 @@ def test_parse_crossbar_team_games_with_scores_and_scheduled_times() -> None:
     assert games.iloc[2]["game_time"] == "6:30 PM"
     assert pd.isna(games.iloc[2]["home_score"])
     assert pd.isna(games.iloc[2]["away_score"])
+
+
+def test_crossbar_new_responsive_date_column_preserves_u14_scores():
+    source = Source("test_u14", "https://www.cvyl.org/team/225864/games", 2026, "U14 Boys")
+    html = """
+    <html><head><title>West Hartford 14U Gold | Connecticut Valley Youth Lacrosse</title></head>
+    <body><div class="box"><div class="row">
+      <div class="col-2"><h1>Apr</h1><h1>26</h1></div>
+      <div class="col-5"><h2 class="nomargin"><span class="small">@</span> Simsbury 14U A</h2></div>
+      <div class="col-3 text-center"><h3>5 - 6 (L)</h3><p>Final</p></div>
+      <div class="col-2 stacked-buttons"></div>
+    </div></div></body></html>
+    """
+    row = parse_schedule_page(html, source).iloc[0]
+    assert row["home_team"] == "Simsbury 14U A"
+    assert row["away_team"] == "West Hartford 14U Gold"
+    assert (row["home_score"], row["away_score"]) == (6, 5)
+    assert row["division"] == "U14 Boys"

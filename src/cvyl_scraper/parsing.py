@@ -30,9 +30,9 @@ HEADER_ALIASES = {
 }
 
 
-def parse_schedule_page(html: str, source: Source) -> pd.DataFrame:
+def parse_schedule_page(html: str, source: Source, *, league_only: bool = False) -> pd.DataFrame:
     soup = BeautifulSoup(html, "html.parser")
-    frames = [_parse_crossbar_game_boxes(soup, source)]
+    frames = [_parse_crossbar_game_boxes(soup, source, league_only=league_only)]
     frames.extend(_parse_table(table) for table in soup.find_all("table"))
     frames = [frame for frame in frames if not frame.empty]
 
@@ -47,14 +47,17 @@ def parse_schedule_page(html: str, source: Source) -> pd.DataFrame:
     return combined
 
 
-def _parse_crossbar_game_boxes(soup: BeautifulSoup, source: Source) -> pd.DataFrame:
+def _parse_crossbar_game_boxes(soup: BeautifulSoup, source: Source, *, league_only: bool = False) -> pd.DataFrame:
     team_name = _extract_crossbar_team_name(soup)
     if not team_name:
         return _empty_raw_frame()
 
     records: list[dict[str, str | int | None]] = []
     for box in soup.select("div.box"):
-        date_columns = box.select("div.col-xs-2 h1")
+        if league_only and re.search(r"\b(?:practice|scrimmage|jamboree|tournaments?)\b",
+                                    box.get_text(" ", strip=True), re.I):
+            continue
+        date_columns = box.select("div.col-xs-2 h1, div.col-2 h1")
         opponent_heading = box.select_one("h2.nomargin")
         result_heading = box.select_one("div.text-center h3")
         marker = opponent_heading.select_one("span.small") if opponent_heading else None
@@ -202,8 +205,15 @@ def _extract_crossbar_team_name(soup: BeautifulSoup) -> str | None:
     title = soup.find("title")
     if title:
         parts = [_clean_text(part) for part in title.get_text(" ", strip=True).split("|")]
-        if len(parts) >= 2 and parts[1]:
-            return parts[1]
+        if len(parts) >= 2:
+            # Crossbar serves both "League | Team | ..." and the newer
+            # "Team | League" titles. Never parse the league as the team.
+            if parts[0].casefold() == "connecticut valley youth lacrosse":
+                return parts[1] or None
+            if parts[1].casefold() == "connecticut valley youth lacrosse":
+                return parts[0] or None
+            if parts[1]:
+                return parts[1]
 
     for heading in reversed(soup.find_all("h1")):
         value = _clean_text(heading.get_text(" ", strip=True))

@@ -3,6 +3,10 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 import yaml
+from dataclasses import replace
+
+from cvyl_scraper.model_policy import ModelPolicy
+from cvyl_scraper.power_v5_challenger import adaptive_v5_probability
 
 from cvyl_scraper.competition import (
     COMPETITION_SIMULATION_COLUMNS,
@@ -54,10 +58,10 @@ def _config(*, completed_winner: str | None = None, multiplier: float = 1.0) -> 
 def _ratings() -> pd.DataFrame:
     return pd.DataFrame(
         [
-            {"team": "Avon", "power_rating_v3_recency": 3.0},
-            {"team": "Granby", "power_rating_v3_recency": -1.0},
-            {"team": "RHAM", "power_rating_v3_recency": 1.2},
-            {"team": "Simsbury", "power_rating_v3_recency": 0.5},
+            {"team": "Avon", "power_rating_v4": 3.0},
+            {"team": "Granby", "power_rating_v4": -1.0},
+            {"team": "RHAM", "power_rating_v4": 1.2},
+            {"team": "Simsbury", "power_rating_v4": 0.5},
         ]
     )
 
@@ -111,8 +115,8 @@ def test_validate_competition_config_errors_on_unknown_matchup_team() -> None:
         competition_name="Bad",
         competition_type="playoffs",
         division_name="Division A",
-        teams=["Avon"],
-        seeds={"Avon": 1},
+        teams=["Avon", "Granby"],
+        seeds={"Avon": 1, "Granby": 2},
         bracket_rounds=[
             BracketRoundConfig(
                 name="Final",
@@ -168,6 +172,7 @@ def test_persisted_winner_overrides_expected_advancement() -> None:
     assert winners["sf1"] == "Granby"
     assert semifinal["completed_winner"] == "Granby"
     assert semifinal["team_a_win_probability"] > 0.5
+    assert rows.loc[rows["matchup_id"] == "final", "team_a"].iloc[0] == "Granby"
 
 
 def test_monte_carlo_simulation_is_repeatable_with_fixed_seed() -> None:
@@ -178,6 +183,76 @@ def test_monte_carlo_simulation_is_repeatable_with_fixed_seed() -> None:
     assert first["champion"].isin([True, False]).all()
 
 
+def test_every_simulated_final_uses_actual_semifinal_winners() -> None:
+    config = _config(completed_winner="Granby")
+    trials = monte_carlo_competition_advancement(config, _ratings(), simulations=500)
+    semis = trials[trials["round"] == "Semifinals"]
+    finals = trials[trials["champion"]]
+    assert len(finals) == 500
+    assert set(finals["team_a"]) == {"Granby"}
+    assert set(finals["team_b"]) == {"RHAM", "Simsbury"}
+    for final in finals.itertuples():
+        winners = set(semis.loc[semis["simulation"] == final.simulation, "team"])
+        assert {final.team_a, final.team_b} == winners
+        assert final.team in winners
+    _, summary = build_competition_simulation(config, _ratings(), simulations=500)
+    assert summary.loc[summary["team"] == "Avon", "championship_probability"].item() == 0.0
+    assert summary["championship_probability"].sum() == pytest.approx(1.0)
+    assert summary["most_likely_finalist"].sum() == 2
+    assert summary["finalist_probability"].sum() == pytest.approx(2.0)
+    assert summary.loc[summary["team"] == "Granby", "finalist_probability"].item() == 1.0
+    assert summary.loc[summary["team"] == "Granby", "most_likely_finalist"].item()
+
+
+@pytest.mark.parametrize("team_count", [2, 3, 5, 6, 8, 10, 16, 17])
+def test_seeded_brackets_give_every_team_a_valid_path(team_count, tmp_path) -> None:
+    seeded = [(f"Seed {i}", i) for i in range(1, team_count + 1)]
+    config = build_seeded_competition_config(
+        competition_name=" seeded field ", competition_type="tournament", division_name="U12",
+        seeded_teams=seeded,
+    )
+    validate_competition_config(config)
+    assert sum(len(round_.matchups) for round_ in config.bracket_rounds) == team_count - 1
+    assert load_competition_config(save_competition_config(config, tmp_path / "field.yml")) == config
+    neutral = pd.DataFrame({"team": config.teams, "power_rating_v4": 0.0})
+    _, summary = build_competition_simulation(config, neutral, simulations=1500, random_seed=42)
+    assert (summary["championship_probability"] > 0).all()
+    assert summary["championship_probability"].sum() == pytest.approx(1.0)
+    if team_count == 10:
+        assert config.bracket_rounds[0].name == "Play-in"
+        assert {team for m in config.bracket_rounds[0].matchups for team in (m.team_a, m.team_b)} == {
+            "Seed 7", "Seed 8", "Seed 9", "Seed 10"
+        }
+
+
+def test_completed_final_is_locked_and_both_finalists_are_reported() -> None:
+    config = replace(_config(), bracket_rounds=[
+        BracketRoundConfig("Semifinals", [
+            MatchupConfig("sf1", "Avon", "Granby", "Granby"),
+            MatchupConfig("sf2", "RHAM", "Simsbury", "Simsbury"),
+        ]),
+        BracketRoundConfig("Final", [
+            MatchupConfig("final", "Winner of sf1", "Winner of sf2", "Granby"),
+        ]),
+    ])
+    _, summary = build_competition_simulation(config, _ratings(), simulations=50)
+    assert summary.loc[summary["team"] == "Granby", "championship_probability"].item() == 1.0
+    assert set(summary.loc[summary["most_likely_finalist"], "team"]) == {"Granby", "Simsbury"}
+    assert set(summary.loc[summary["finalist_probability"] == 1.0, "team"]) == {"Granby", "Simsbury"}
+
+
+def test_invalid_feeder_topologies_and_unresolved_results_are_rejected() -> None:
+    config = _config()
+    for final in [
+        MatchupConfig("final", "Winner of sf1", "Winner of sf1"),
+        MatchupConfig("final", "Winner of sf1", "Winner of invalid"),
+        MatchupConfig("final", "Winner of sf1", "Winner of sf2", "Avon"),
+    ]:
+        bad = replace(config, bracket_rounds=[config.bracket_rounds[0], BracketRoundConfig("Final", [final])])
+        with pytest.raises(ValueError):
+            validate_competition_config(bad)
+
+
 def test_game_format_multiplier_reduces_probability_confidence() -> None:
     standard = matchup_win_probability(_config(multiplier=1.0), "Avon", "Granby", _ratings())
     shorter = matchup_win_probability(_config(multiplier=0.75), "Avon", "Granby", _ratings())
@@ -185,13 +260,17 @@ def test_game_format_multiplier_reduces_probability_confidence() -> None:
     assert standard > shorter > 0.5
 
 
-def test_missing_team_rating_is_graceful() -> None:
+@pytest.mark.parametrize("model, expected", [
+    ("power_v4", 0.5),
+    ("adaptive_v5", adaptive_v5_probability(3.0, 0)),
+])
+def test_missing_team_rating_is_graceful(model, expected) -> None:
     ratings = _ratings()[_ratings()["team"] != "Granby"]
 
-    rows, _ = deterministic_competition_advancement(_config(), ratings)
+    rows, _ = deterministic_competition_advancement(_config(), ratings, policy=ModelPolicy(model))
     semifinal = rows[rows["matchup_id"] == "sf1"].iloc[0]
 
-    assert semifinal["team_a_win_probability"] == 0.5
+    assert semifinal["team_a_win_probability"] == pytest.approx(expected)
     assert "Granby" in semifinal["note"]
 
 

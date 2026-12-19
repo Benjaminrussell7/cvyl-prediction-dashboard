@@ -1,0 +1,6 @@
+model,family,scope,games,weeks,coverage,matched_games_to_date,promotion_min_games,promotion_min_weeks,primary_metric,baseline,challenger,relative_improvement,recent_weeks_improved,decision,reason
+power_v5,probability,all,207,9,1.0,207,40,2,brier_score,0.18771337156182938,0.1709734172302091,0.0891782731956655,3,historical_only,Replayed predictions are not prospective promotion evidence.
+adaptive_v5,probability,all,207,9,1.0,207,40,2,brier_score,0.18771337156182938,0.17658651631156627,0.05927577325836973,3,historical_only,Replayed predictions are not prospective promotion evidence.
+faster_learning,probability,early,136,9,1.0,136,50,3,brier_score,0.20733617433116927,0.1923626285043759,0.07221868482475591,1,historical_only,Replayed predictions are not prospective promotion evidence.
+weak_prior,probability,prior_active,0,0,1.0,0,50,3,brier_score,,,,0,historical_only,Replayed predictions are not prospective promotion evidence.
+score_challenger,score,both_observed,174,8,1.0,174,40,2,team_goals_mae,2.871370069107138,2.4923494981284136,0.13199990313215954,3,historical_only,Replayed predictions are not prospective promotion evidence.

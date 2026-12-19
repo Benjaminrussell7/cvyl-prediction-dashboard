@@ -58,6 +58,14 @@ def is_boys_junior_division(value: object) -> bool:
     return has_junior_a_or_b or has_u12
 
 
+def is_boys_senior_division(value: object) -> bool:
+    """CVYL U14 boys (including legacy Senior A/B labels)."""
+    text = _normalized_words(value)
+    if not text or re.search(r"\b(girls?|female|womens?|12u|u12|10u|u10|15u|u15|16u|u16|junior|high school|hs)\b", text):
+        return False
+    return bool(re.search(r"\b(14u|u14|senior\s+[ab])\b", text))
+
+
 def _team_games_url(href: str, page_url: str) -> str | None:
     absolute_url = urljoin(page_url, href)
     if not re.search(r"/team/|/teams/", absolute_url, re.IGNORECASE):

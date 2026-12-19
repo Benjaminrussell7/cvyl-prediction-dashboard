@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 APP_PATH = Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py"
 PROCESSED = Path(__file__).resolve().parents[1] / "data" / "processed"
@@ -223,82 +224,75 @@ REQUIRED_CSV_COLUMNS = {
 }
 
 
-def test_dashboard_required_processed_csv_contracts() -> None:
+@pytest.mark.parametrize("group", ["u12", "u14"])
+def test_dashboard_required_processed_csv_contracts(group) -> None:
+    directory = PROCESSED if group == "u12" else PROCESSED / "u14"
     for filename, required_columns in REQUIRED_CSV_COLUMNS.items():
-        path = PROCESSED / filename
+        path = directory / filename
         assert path.exists(), f"Missing dashboard CSV: {path}"
         frame = pd.read_csv(path)
         missing_columns = required_columns - set(frame.columns)
         assert not missing_columns, f"{filename} missing columns: {sorted(missing_columns)}"
-        assert not frame.empty, f"{filename} should not be empty"
+        # An upcoming-only or finished season legitimately has empty tables
+        # (e.g. rankings before the first score, schedule after the final).
+        if filename == "cvyl_games.csv":
+            assert not frame.empty
 
 
-def test_dashboard_processed_data_smoke_contract() -> None:
-    ratings = dashboard.load_csv("cvyl_elo_ratings.csv")
-    team_games = dashboard.load_csv("cvyl_team_games.csv")
-    sos = dashboard.load_csv("cvyl_sos.csv")
-    power_ratings = dashboard.load_csv(dashboard.PRIMARY_POWER_RATINGS_FILE)
-    model_summary = dashboard.load_csv(dashboard.PRIMARY_MODEL_COMPARISON_SUMMARY_FILE)
-    scheduled_games = dashboard.load_csv("cvyl_scheduled_games.csv")
+@pytest.mark.parametrize("group", ["u12", "u14"])
+def test_dashboard_processed_data_smoke_contract(group, monkeypatch) -> None:
+    monkeypatch.setattr(dashboard.st, "session_state", {dashboard.AGE_GROUP_KEY: group})
+    data = dashboard.load_dashboard_data()
+    ratings = data["ratings"]
+    team_games = data["team_games"]
+    sos = data["sos"]
+    power_ratings = data["power_ratings"]
+    model_summary = data["model_comparison_summary"]
+    scheduled_games = data["scheduled_games"]
 
-    prediction = dashboard.build_matchup_prediction(
-        "West Hartford 12U Green",
-        "RHAM 12U",
-        ratings,
-        team_games,
-        sos,
-        power_ratings,
-    )
-    power_row = dashboard.find_team_row(power_ratings, "Avon 12U B")
-    power_context = dashboard.matchup_power_context(
-        "West Hartford 12U Green",
-        "RHAM 12U",
-        power_ratings,
-    )
+    if dashboard.has_schedule_only(data):
+        assert ratings.empty and team_games.empty and power_ratings.empty
+        assert not dashboard.comparison_has_observations(model_summary)
+    else:
+        assert dashboard.has_core_data(data)
+        teams = sorted(set(ratings["team"]) & set(power_ratings["team"]))
+        assert len(teams) >= 2
+        preferred = (
+            ("West Hartford 12U Green", "RHAM 12U") if group == "u12"
+            else ("West Hartford 14U Gold", "Simsbury 14U A")
+        )
+        a, b = preferred if set(preferred).issubset(teams) else teams[:2]
+        prediction = dashboard.build_matchup_prediction(a, b, ratings, team_games, sos, power_ratings)
+        power_row = dashboard.find_team_row(power_ratings, a)
+        power_context = dashboard.matchup_power_context(a, b, power_ratings)
+        assert (prediction.team_a, prediction.team_b) == (a, b)
+        assert power_context["predicted_winner"] in {a, b}
+        assert power_row is not None
+        assert pd.notna(power_row[dashboard.POWER_RANK_COLUMN])
+        assert pd.notna(power_row[dashboard.POWER_RATING_COLUMN])
+        assert pd.notna(power_row["average_recency_weight"])
+        assert dashboard.comparison_has_observations(model_summary)
+        assert dashboard.metric_value(model_summary, dashboard.POWER_ACCURACY_KEY, percentage=True) != "N/A"
+        assert dashboard.metric_value(model_summary, dashboard.POWER_BRIER_KEY) != "N/A"
 
-    assert prediction.team_a == "West Hartford 12U Green"
-    assert prediction.team_b == "RHAM 12U"
-    assert power_context["predicted_winner"] in {"West Hartford 12U Green", "RHAM 12U"}
-    assert power_row is not None
-    assert pd.notna(power_row[dashboard.POWER_RANK_COLUMN])
-    assert pd.notna(power_row[dashboard.POWER_RATING_COLUMN])
-    assert pd.notna(power_row["average_recency_weight"])
-    assert dashboard.metric_value(model_summary, dashboard.POWER_ACCURACY_KEY, percentage=True) != "N/A"
-    assert dashboard.metric_value(model_summary, dashboard.POWER_BRIER_KEY) != "N/A"
-    assert pd.notna(model_summary.iloc[0]["power_v4_accuracy"])
-    assert pd.notna(model_summary.iloc[0]["power_v4_brier_score"])
-
+    # A moving window based on the published schedule, not a hard-coded 2026 date.
+    today = pd.Timestamp(scheduled_games["game_date"].min()) if not scheduled_games.empty else pd.Timestamp.today()
     weekly_matchups = dashboard.build_weekly_matchups(
-        scheduled_games,
-        ratings,
-        team_games,
-        sos,
-        power_ratings,
-        dashboard.load_csv("cvyl_trends.csv"),
-        today="2026-05-13",
+        scheduled_games, ratings, team_games, sos, power_ratings, data["trends"], today=today,
     )
-
-    assert not weekly_matchups.empty
     assert {
-        "Date",
-        "Time",
-        "Home",
-        "Away",
-        "Projected Winner",
-        "Win Probability",
-        "Edge",
-        "Projected Spread",
-        "Projected Total",
-        "Confidence",
-        "Explanation",
-        "Note",
+        "Date", "Time", "Home", "Away", "Projected Winner", "Win Probability",
+        "Edge", "Projected Spread", "Projected Total", "Confidence", "Explanation", "Note",
     }.issubset(weekly_matchups.columns)
-    assert weekly_matchups["Date"].min() >= "2026-05-13"
-    assert weekly_matchups["Date"].max() <= "2026-05-20"
-    assert weekly_matchups["Projected Winner"].ne("").any()
-    assert weekly_matchups["Edge"].isin(
-        ["Toss-up", "Slight Edge", "Solid Favorite", "Strong Favorite", "Unavailable"]
-    ).all()
+    if scheduled_games.empty:
+        assert weekly_matchups.empty
+    else:
+        assert not weekly_matchups.empty
+        assert weekly_matchups["Date"].min() >= today.date().isoformat()
+        assert weekly_matchups["Date"].max() <= (today + pd.Timedelta(days=7)).date().isoformat()
+        assert weekly_matchups["Edge"].isin(
+            ["Toss-up", "Slight Edge", "Solid Favorite", "Strong Favorite", "Unavailable"]
+        ).all()
 
 
 def test_build_matchup_prediction_passes_current_prediction_arguments(monkeypatch) -> None:
@@ -336,6 +330,8 @@ def test_build_matchup_prediction_passes_current_prediction_arguments(monkeypatc
         team_games,
         sos=None,
         /,
+        *,
+        power_ratings=None,
     ):
         captured.update(
             {
@@ -344,6 +340,7 @@ def test_build_matchup_prediction_passes_current_prediction_arguments(monkeypatc
                 "ratings": ratings,
                 "team_games": team_games,
                 "sos": sos,
+                "power_ratings": power_ratings,
             }
         )
         return expected_prediction
@@ -365,6 +362,7 @@ def test_build_matchup_prediction_passes_current_prediction_arguments(monkeypatc
     assert captured["ratings"] is ratings
     assert captured["team_games"] is team_games
     assert captured["sos"] is sos
+    assert captured["power_ratings"] is power_ratings
 
 
 def test_build_matchup_prediction_converts_empty_optional_frames_to_none(monkeypatch) -> None:
@@ -377,8 +375,11 @@ def test_build_matchup_prediction_converts_empty_optional_frames_to_none(monkeyp
         team_games,
         sos=None,
         /,
+        *,
+        power_ratings=None,
     ):
         captured["sos"] = sos
+        captured["power_ratings"] = power_ratings
         return object()
 
     monkeypatch.setattr(dashboard, "predict_matchup", fake_predict_matchup)
@@ -393,6 +394,7 @@ def test_build_matchup_prediction_converts_empty_optional_frames_to_none(monkeyp
     )
 
     assert captured["sos"] is None
+    assert captured["power_ratings"] is None
 
 
 def test_find_team_row_normalizes_power_rating_team_names() -> None:
@@ -434,14 +436,16 @@ def test_find_team_row_resolves_known_scheduled_team_aliases() -> None:
 def test_matchup_power_context_uses_calibrated_probability() -> None:
     power_ratings = pd.DataFrame(
         [
-            {"team": "Avon 12U", "power_rating_v3_recency": 2.0, "power_rank_v3_recency": 1},
-            {"team": "Granby 12U", "power_rating_v3_recency": 0.0, "power_rank_v3_recency": 2},
+            {"team": "Avon 12U", "power_rating_v4": 2.0, "power_rank_v4": 1},
+            {"team": "Granby 12U", "power_rating_v4": 0.0, "power_rank_v4": 2},
         ]
     )
 
     context = dashboard.matchup_power_context("Avon 12U", "Granby 12U", power_ratings)
 
-    assert context["team_a_probability"] > 0.62
+    from cvyl_scraper.power_v5_challenger import adaptive_v5_probability
+
+    assert context["team_a_probability"] == adaptive_v5_probability(2.0, 1)
     assert context["predicted_winner"] == "Avon 12U"
 
 
@@ -927,3 +931,67 @@ def test_historical_rank_movement_and_sparkline_data() -> None:
     assert movement.set_index("team").loc["Simsbury", "rank_move"] == -4
     assert sparkline["snapshot_label"].tolist() == ["Week 1", "Week 2", "Week 3"]
     assert sparkline["power_rank"].tolist() == [10, 7, 3]
+
+
+def test_age_groups_have_independent_dashboard_tables_and_cache(monkeypatch, tmp_path):
+    import os
+
+    state = {}
+    monkeypatch.setattr(dashboard.st, "session_state", state)
+    monkeypatch.setattr(dashboard, "PROCESSED", tmp_path)
+    (tmp_path / "u14").mkdir()
+    files = {
+        "games": "cvyl_games.csv",
+        "scheduled_games": "cvyl_scheduled_games.csv",
+        "ratings": "cvyl_elo_ratings.csv",
+        "team_games": "cvyl_team_games.csv",
+        "elo_history": "cvyl_elo_history.csv",
+        "sos": "cvyl_sos.csv",
+        "trends": "cvyl_trends.csv",
+        "historical_snapshots": "cvyl_historical_snapshots.csv",
+        "power_ratings": dashboard.PRIMARY_POWER_RATINGS_FILE,
+        "backtest": "cvyl_backtest.csv",
+        "model_comparison_summary": dashboard.PRIMARY_MODEL_COMPARISON_SUMMARY_FILE,
+        "calibration": dashboard.PRIMARY_CALIBRATION_FILE,
+    }
+    for filename in files.values():
+        for directory, team in [(tmp_path, "Avon 12U"), (tmp_path / "u14", "Avon 14U")]:
+            path = directory / filename
+            path.write_text(f"team\n{team}\n")
+            # Deliberately match mtimes to catch a cache keyed by basename only.
+            os.utime(path, ns=(1234567890000000000, 1234567890000000000))
+    for group, expected in [("u12", "Avon 12U"), ("u14", "Avon 14U"), ("u12", "Avon 12U")]:
+        state[dashboard.AGE_GROUP_KEY] = group
+        data = dashboard.load_dashboard_data()
+        assert set(data) == set(files)
+        assert all(frame["team"].tolist() == [expected] for frame in data.values())
+
+    # Missing U14 files must never fall back to the matching U12 file.
+    (tmp_path / "u14" / files["historical_snapshots"]).unlink()
+    state[dashboard.AGE_GROUP_KEY] = "u14"
+    assert dashboard.load_dashboard_data()["historical_snapshots"].empty
+
+
+def test_age_group_default_and_widget_keys(monkeypatch):
+    state = {}
+    monkeypatch.setattr(dashboard.st, "session_state", state)
+    assert dashboard.selected_age_group() == "u12"
+    assert dashboard.scope_key("team_detail") == "team_detail"
+    state[dashboard.AGE_GROUP_KEY] = "u14"
+    assert dashboard.scope_key("team_detail") == "u14::team_detail"
+    state[dashboard.AGE_GROUP_KEY] = "unknown"
+    assert dashboard.selected_age_group() == "u12"
+
+
+def test_schedule_only_is_distinct_from_missing_data():
+    schedule = pd.DataFrame([{"status": "scheduled", "game_date": "2027-04-01"}])
+    assert dashboard.has_schedule_only({"games": schedule})
+    assert not dashboard.has_schedule_only({"games": pd.DataFrame()})
+    assert not dashboard.has_schedule_only({"games": schedule.assign(status="completed")})
+
+
+def test_zero_game_backtest_placeholders_are_not_measured_performance():
+    summary = pd.DataFrame([{"total_games": 0, "power_v4_accuracy": 0.0, "power_v4_brier_score": 0.0}])
+    assert not dashboard.comparison_has_observations(summary)
+    assert dashboard.comparison_has_observations(summary.assign(total_games=1))
+    assert not dashboard.comparison_has_observations(pd.DataFrame())

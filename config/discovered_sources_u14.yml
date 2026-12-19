@@ -1,0 +1,324 @@
+season: 2026
+sources:
+- name: agawam_14u
+  team_name: Agawam 14U
+  url: https://www.cvyl.org/team/225839/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - Northwest
+  division_url: https://www.cvyl.org/division/27345
+- name: amherst_14u
+  team_name: Amherst 14U
+  url: https://www.cvyl.org/team/225846/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - Northwest
+  division_url: https://www.cvyl.org/division/27345
+- name: avon_14u
+  team_name: Avon 14U
+  url: https://www.cvyl.org/team/225847/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - Central
+  division_url: https://www.cvyl.org/division/27346
+- name: berkshire_14u
+  team_name: Berkshire 14U
+  url: https://www.cvyl.org/team/225849/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - Northwest
+  division_url: https://www.cvyl.org/division/27345
+- name: berlin_14u
+  team_name: Berlin 14U
+  url: https://www.cvyl.org/team/225850/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - West
+  division_url: https://www.cvyl.org/division/27348
+- name: bristol_14u
+  team_name: Bristol 14U
+  url: https://www.cvyl.org/team/225851/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - South
+  division_url: https://www.cvyl.org/division/27347
+- name: burlington_14u
+  team_name: Burlington 14U
+  url: https://www.cvyl.org/team/225852/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - West
+  division_url: https://www.cvyl.org/division/27348
+- name: colchester_14u_blue
+  team_name: Colchester 14U Blue
+  url: https://www.cvyl.org/team/225870/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - East
+  division_url: https://www.cvyl.org/division/27349
+- name: colchester_14u_white
+  team_name: Colchester 14U White
+  url: https://www.cvyl.org/team/231934/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys Big South
+  division_url: https://www.cvyl.org/division/27351
+- name: east_longmeadow_14u
+  team_name: East Longmeadow 14U
+  url: https://www.cvyl.org/team/225840/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - North
+  division_url: https://www.cvyl.org/division/27343
+- name: ellington_14u
+  team_name: Ellington 14U
+  url: https://www.cvyl.org/team/225841/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - East
+  division_url: https://www.cvyl.org/division/27349
+- name: farmington_14u
+  team_name: Farmington 14U
+  url: https://www.cvyl.org/team/225854/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - West
+  division_url: https://www.cvyl.org/division/27348
+- name: glastonbury_14u_blue
+  team_name: Glastonbury 14U Blue
+  url: https://www.cvyl.org/team/225873/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys Big South
+  division_url: https://www.cvyl.org/division/27351
+- name: glastonbury_14u_white
+  team_name: Glastonbury 14U White
+  url: https://www.cvyl.org/team/225855/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - Central
+  division_url: https://www.cvyl.org/division/27346
+- name: granby_14u
+  team_name: Granby 14U
+  url: https://www.cvyl.org/team/225842/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - West
+  division_url: https://www.cvyl.org/division/27348
+- name: longmeadow_14u_black
+  team_name: Longmeadow 14U Black
+  url: https://www.cvyl.org/team/225856/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - North
+  division_url: https://www.cvyl.org/division/27343
+- name: longmeadow_14u_white
+  team_name: Longmeadow 14U White
+  url: https://www.cvyl.org/team/225874/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys Big North
+  division_url: https://www.cvyl.org/division/27350
+- name: meriden_14u
+  team_name: Meriden 14U
+  url: https://www.cvyl.org/team/225857/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - South
+  division_url: https://www.cvyl.org/division/27347
+- name: middletown_14u
+  team_name: Middletown 14U
+  url: https://www.cvyl.org/team/225858/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - South
+  division_url: https://www.cvyl.org/division/27347
+- name: minnechaug_14u_green
+  team_name: Minnechaug 14U Green
+  url: https://www.cvyl.org/team/225843/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - North
+  division_url: https://www.cvyl.org/division/27343
+- name: minnechaug_14u_white
+  team_name: Minnechaug 14U White
+  url: https://www.cvyl.org/team/225875/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys Big North
+  division_url: https://www.cvyl.org/division/27350
+- name: newington_14u
+  team_name: Newington 14U
+  url: https://www.cvyl.org/team/225859/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - West
+  division_url: https://www.cvyl.org/division/27348
+- name: northampton_14u
+  team_name: Northampton 14U
+  url: https://www.cvyl.org/team/225860/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - Northwest
+  division_url: https://www.cvyl.org/division/27345
+- name: rham_14u_gold
+  team_name: RHAM 14U Gold
+  url: https://www.cvyl.org/team/225877/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - East
+  division_url: https://www.cvyl.org/division/27349
+- name: rham_14u_navy
+  team_name: RHAM 14U Navy
+  url: https://www.cvyl.org/team/225876/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys Big South
+  division_url: https://www.cvyl.org/division/27351
+- name: simsbury_14u_a
+  team_name: Simsbury 14U A
+  url: https://www.cvyl.org/team/225861/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - Central
+  division_url: https://www.cvyl.org/division/27346
+- name: simsbury_14u_blue
+  team_name: Simsbury 14U Blue
+  url: https://www.cvyl.org/team/225878/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys Big North
+  division_url: https://www.cvyl.org/division/27350
+- name: somers_14u_red
+  team_name: Somers 14U Red
+  url: https://www.cvyl.org/team/225879/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys Big North
+  division_url: https://www.cvyl.org/division/27350
+- name: somers_14u_white
+  team_name: Somers 14U White
+  url: https://www.cvyl.org/team/225844/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - North
+  division_url: https://www.cvyl.org/division/27343
+- name: south_hadley_14u
+  team_name: South Hadley 14U
+  url: https://www.cvyl.org/team/225862/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - Northwest
+  division_url: https://www.cvyl.org/division/27345
+- name: south_hadley_14u_b
+  team_name: South Hadley 14U B
+  url: https://www.cvyl.org/team/232016/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys Big North
+  division_url: https://www.cvyl.org/division/27350
+- name: south_windsor_14u
+  team_name: South Windsor 14U
+  url: https://www.cvyl.org/team/225881/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - East
+  division_url: https://www.cvyl.org/division/27349
+- name: southington_14u_blue
+  team_name: Southington 14U Blue
+  url: https://www.cvyl.org/team/225863/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - Central
+  division_url: https://www.cvyl.org/division/27346
+- name: southington_14u_white
+  team_name: Southington 14U White
+  url: https://www.cvyl.org/team/225884/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys Big South
+  division_url: https://www.cvyl.org/division/27351
+- name: suffield_14u_blue
+  team_name: Suffield 14U Blue
+  url: https://www.cvyl.org/team/225845/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - North
+  division_url: https://www.cvyl.org/division/27343
+- name: suffield_14u_white
+  team_name: Suffield 14U White
+  url: https://www.cvyl.org/team/225885/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys Big North
+  division_url: https://www.cvyl.org/division/27350
+- name: tolland_14u
+  team_name: Tolland 14U
+  url: https://www.cvyl.org/team/225886/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - East
+  division_url: https://www.cvyl.org/division/27349
+- name: vernon_14u
+  team_name: Vernon 14U
+  url: https://www.cvyl.org/team/225887/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - East
+  division_url: https://www.cvyl.org/division/27349
+- name: west_hartford_14u_gold
+  team_name: West Hartford 14U Gold
+  url: https://www.cvyl.org/team/225864/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - Central
+  division_url: https://www.cvyl.org/division/27346
+- name: west_hartford_14u_red
+  team_name: West Hartford 14U Red
+  url: https://www.cvyl.org/team/225888/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys Big South
+  division_url: https://www.cvyl.org/division/27351
+- name: west_springfield_14u
+  team_name: West Springfield 14U
+  url: https://www.cvyl.org/team/225865/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - Northwest
+  division_url: https://www.cvyl.org/division/27345
+- name: westfield_14u_black
+  team_name: Westfield 14U Black
+  url: https://www.cvyl.org/team/225889/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys Big North
+  division_url: https://www.cvyl.org/division/27350
+- name: westfield_14u_red
+  team_name: Westfield 14U Red
+  url: https://www.cvyl.org/team/225866/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - North
+  division_url: https://www.cvyl.org/division/27343
+- name: wethersfield_14u_navy
+  team_name: Wethersfield 14U Navy
+  url: https://www.cvyl.org/team/225867/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - Central
+  division_url: https://www.cvyl.org/division/27346
+- name: wethersfield_14u_white
+  team_name: Wethersfield 14U White
+  url: https://www.cvyl.org/team/225890/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys Big South
+  division_url: https://www.cvyl.org/division/27351
+- name: wolcott_14u
+  team_name: Wolcott 14U
+  url: https://www.cvyl.org/team/225868/games
+  season: 2026
+  division: U14 Boys
+  league_division: U14 Boys - South
+  division_url: https://www.cvyl.org/division/27347
