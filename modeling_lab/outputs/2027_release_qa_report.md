@@ -167,3 +167,20 @@ pages carry explicit 2027 BOYS labels and each league has at least one valid
 
 GitHub Actions reports the refresh workflow as manually disabled. The local
 check wrote no season data and triggered no GitHub workflow run.
+
+## Live matchup predictor wording — December 19, 2026
+
+Commit `8d5eb83edf4a7245c395257b513f3a933503a8a1` reached `main`. All 427
+local tests passed. Both leagues showed **Adaptive V5 win odds** and
+**Estimated goals by team** on the
+[live dashboard](https://cvyl-prediction-dashboard.streamlit.app/).
+
+| League | Teams in display order | Win odds | Estimated goals | Live disagreement note |
+| --- | --- | --- | --- | --- |
+| U12 | Agawam 12U, Avon 12U | 30.1%, 69.9% | 5.6, 7.6 | Hidden. Both forecasts favored Avon. |
+| U12 | Agawam 12U, Ellington 12U | 42.7%, 57.3% | 7.1, 6.8 | Shown. Adaptive V5 favored Ellington and the goal estimates gave Agawam more goals. |
+| U14 | Agawam 14U, Amherst 14U | 31.9%, 68.1% | 6.7, 7.0 | Hidden. Both forecasts favored Amherst. |
+| U14 | Agawam 14U, Avon 14U | 47.7%, 52.3% | 8.3, 5.8 | Shown. Adaptive V5 favored Avon and the goal estimates gave Agawam more goals. |
+
+GitHub confirmed the refresh workflow was still manually disabled after the
+wording update was pushed.
