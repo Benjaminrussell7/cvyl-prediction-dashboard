@@ -76,3 +76,40 @@ synthetic QA games are not prospective evidence.
 Existing Streamlit `use_container_width` deprecation warnings are non-blocking
 in the tested local version; the cloud deployment and its Python/dependency
 versions still require a live smoke check.
+
+## Post-checkpoint production reconciliation — December 19, 2026
+
+After the owner committed checkpoint `c667db7` and fetched, the remote
+`main` tip was `ff25906` (October 6, 2026). The branches diverged at
+`b6c2334`; **the entire remote-only net diff consists of 21 generated
+U12 CSVs**, with no remote-only code or configuration changes. All 21
+files are replaced by the reconciled rebuild. Every legacy production
+canonical row contains the league name as a team, and the 461 scored rows
+are not 461 independent matches. The original 483-row CSV is archived
+byte-for-byte (SHA-256
+`adc53dbda346ec07262519120c90c8092f418b8fad9b16802a7aba2c63e8509b`).
+Every row matches a captured source-page observation, and the checked-in
+crosswalk links it to its recovery disposition. See
+`data/history/README.md` for details.
+
+The verified regular-season datasets now serve **221 U12 games across
+46 rated teams** and **207 U14 games across 46 rated teams**. All 26 U12
+tables were rebuilt offline in a clean exported checkpoint and checked
+against the recovered canonical archive before copying to the release
+tree. The June-window games (12 U12 and 13 U14), prior snapshots and
+unvalidated October production snapshot remain separately archived.
+
+Revalidation in the clean exported checkpoint: **416 automated tests
+passed** (including the new production-row trace regression). All five
+Streamlit pages and a tournament simulation ran without exceptions for
+each age group. The earlier synthetic 2027 QA remains valid for the
+unchanged serving code; these final smoke checks use the updated 2026 U12
+tables. No UI or model-policy code was changed during this reconciliation.
+
+The owner must commit the reviewed reconciliation and merge the exact
+remote tip, keeping the release tree because it intentionally supersedes
+all remote-only generated CSV changes. A normal fast-forward push to
+`main` must be refused if a newer, unreviewed remote tip appears. There
+is no need to force push or drop the October commit history. The live
+Streamlit branch/configuration and production runtime are still
+unverified; deployment is pending owner Git operations.

@@ -254,10 +254,11 @@ tasks. Do not mix the U14 model tables into U12 or treat the historical
 backtest as a locked forecast.
 
 The release allowlist in `.gitignore` includes all 26 required model CSVs
-for each league; raw/scratch outputs stay ignored. The U12 release keeps
-the existing 2026 dashboard games and ratings, while the more complete
-recovered 2026 archive remains separate for research and previous-season
-priors. The U14 release starts with the verified 2026 regular-season dataset.
+for each league; raw/scratch outputs stay ignored. Both leagues start with the verified 2026 regular-season archive: 221 U12
+and 207 U14 completed games. The former U12 production snapshot contained
+league-name placeholder teams and reciprocal duplicates; every source row
+is preserved and traced in the historical recovery audit. June-window
+results remain separate from regular-season ratings.
 The dashboard displays the actual data season for the selected league.
 A verified schedule-only rollover shows the schedule and unavailable
 performance metrics until the first final score rather than implying a

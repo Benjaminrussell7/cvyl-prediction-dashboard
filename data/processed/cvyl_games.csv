@@ -1,25 +1,23 @@
 game_date,game_time,season,division,raw_home_team,raw_away_team,home_team,away_team,home_score,away_score,status,source_name,source_url,game_id
 2026-04-04,,2026,U12 Boys,Meriden 12U,Burlington 12U,Meriden 12U,Burlington 12U,2,9,completed,burlington_12u,https://www.cvyl.org/team/225898/games,d05ea47d15eae67c
-2026-04-06,6:00 PM,2026,U12 Boys,Farmington 12U Black,Burlington 12U,Farmington 12U Black,Burlington 12U,,,scheduled,burlington_12u,https://www.cvyl.org/team/225898/games,80f7a02f76bc7407
-2026-04-09,,2026,U12 Boys,Suffield 12U White,Westfield 12U Black,Suffield 12U White,Westfield 12U Black,4,2,completed,suffield_12u_white,https://www.cvyl.org/team/225938/games,3e3ed7e49b8e8a61
+2026-04-06,,2026,U12 Boys,Farmington 12U Black,Burlington 12U,Farmington 12U Black,Burlington 12U,4,13,completed,burlington_12u,https://www.cvyl.org/team/225898/games,fd822da19e9acc3e
+2026-04-09,,2026,U12 Boys,Suffield 12U White,Westfield 12U Black,Suffield 12U White,Westfield 12U Black,4,2,completed,westfield_12u_black,https://www.cvyl.org/team/225922/games,3e3ed7e49b8e8a61
 2026-04-09,,2026,U12 Boys,West Hartford 12U Gold,Ellington 12U,West Hartford 12U Gold,Ellington 12U,15,2,completed,ellington_12u,https://www.cvyl.org/team/225901/games,ad6481562c9661d8
 2026-04-10,,2026,U12 Boys,East Longmeadow 12U A,Westfield 12U Red,East Longmeadow 12U A,Westfield 12U Red,0,14,completed,east_longmeadow_12u_a,https://www.cvyl.org/team/225900/games,8a401abd81bd6384
 2026-04-11,,2026,U12 Boys,Meriden 12U,Newington 12U,Meriden 12U,Newington 12U,2,4,completed,meriden_12u,https://www.cvyl.org/team/225906/games,df4edf5d3e859650
 2026-04-11,,2026,U12 Boys,Minnechaug 12U,South Hadley 12U,Minnechaug 12U,South Hadley 12U,20,3,completed,minnechaug_12u,https://www.cvyl.org/team/225908/games,4ddca04c0f49d47c
-2026-04-11,,2026,U12 Boys,Minnechaug 12U White,Westfield 12U Black,Minnechaug 12U White,Westfield 12U Black,5,5,completed,minnechaug_12u_white,https://www.cvyl.org/team/225933/games,39cd61ca8b599f04
-2026-04-12,,2026,U12 Boys,East Longmeadow 12U White,Northampton 12U,East Longmeadow 12U White,Northampton 12U,10,6,completed,east_longmeadow_12u_white,https://www.cvyl.org/team/225928/games,c1369fec51ccde34
+2026-04-11,,2026,U12 Boys,Minnechaug 12U White,Westfield 12U Black,Minnechaug 12U White,Westfield 12U Black,5,5,completed,westfield_12u_black,https://www.cvyl.org/team/225922/games,39cd61ca8b599f04
+2026-04-12,,2026,U12 Boys,East Longmeadow 12U White,Northampton 12U,East Longmeadow 12U White,Northampton 12U,10,6,completed,northampton_12u,https://www.cvyl.org/team/225910/games,c1369fec51ccde34
 2026-04-13,,2026,U12 Boys,Minnechaug 12U,Westfield 12U Red,Minnechaug 12U,Westfield 12U Red,2,6,completed,minnechaug_12u,https://www.cvyl.org/team/225908/games,07d8018206c7ea62
 2026-04-14,,2026,U12 Boys,South Hadley 12U,East Longmeadow 12U A,South Hadley 12U,East Longmeadow 12U A,6,11,completed,east_longmeadow_12u_a,https://www.cvyl.org/team/225900/games,d479799de2f2eb4f
-2026-04-15,6:00 PM,2026,U12 Boys,Northampton 12U,Westfield 12U Black,Northampton 12U,Westfield 12U Black,,,scheduled,northampton_12u,https://www.cvyl.org/team/225910/games,d635ca8c363ba4fd
 2026-04-15,,2026,U12 Boys,Agawam 12U,Westfield 12U Red,Agawam 12U,Westfield 12U Red,3,10,completed,agawam_12u,https://www.cvyl.org/team/225891/games,7664ba11c25d5d22
-2026-04-15,,2026,U12 Boys,Granby,Somers 12U White,Granby 12U,Somers 12U White,1,7,completed,somers_12u_white,https://www.cvyl.org/team/225913/games,1b18cad2358eeed9
 2026-04-15,,2026,U12 Boys,Newington 12U,Wolcott 12U,Newington 12U,Wolcott 12U,4,9,completed,newington_12u,https://www.cvyl.org/team/225909/games,f7e6b3881ea21f53
-2026-04-15,,2026,U12 Boys,Somers Juniors,Granby 12U,Somers Juniors,Granby 12U,8,1,completed,granby_12u,https://www.cvyl.org/team/225904/games,4a6cbe0bf830460d
+2026-04-15,,2026,U12 Boys,Northampton 12U,Westfield 12U Black,Northampton 12U,Westfield 12U Black,5,8,completed,northampton_12u,https://www.cvyl.org/team/225910/games,1194c38d2f96ffd0
 2026-04-16,,2026,U12 Boys,Northampton 12U,East Longmeadow 12U A,Northampton 12U,East Longmeadow 12U A,7,10,completed,east_longmeadow_12u_a,https://www.cvyl.org/team/225900/games,ffa588bc897c3391
 2026-04-16,,2026,U12 Boys,Southington 12U Blue,Bristol 12U,Southington 12U Blue,Bristol 12U,14,1,completed,bristol_12u,https://www.cvyl.org/team/225897/games,492b8ebbbdb273b9
 2026-04-17,,2026,U12 Boys,Agawam 12U,Minnechaug 12U,Agawam 12U,Minnechaug 12U,2,11,completed,agawam_12u,https://www.cvyl.org/team/225891/games,3edbbdb8add73e9f
 2026-04-17,,2026,U12 Boys,Minnechaug 12U White,Belchertown 12U,Minnechaug 12U White,Belchertown 12U,8,3,completed,belchertown_12u,https://www.cvyl.org/team/225894/games,d4c08072b854220f
-2026-04-17,,2026,U12 Boys,Somers 12U Red,Westfield 12U Black,Somers 12U Red,Westfield 12U Black,3,4,completed,somers_12u_red,https://www.cvyl.org/team/225936/games,c89d9b40be5b0a5d
+2026-04-17,,2026,U12 Boys,Somers 12U Red,Westfield 12U Black,Somers 12U Red,Westfield 12U Black,3,4,completed,westfield_12u_black,https://www.cvyl.org/team/225922/games,c89d9b40be5b0a5d
 2026-04-18,,2026,U12 Boys,Meriden 12U,Wolcott 12U,Meriden 12U,Wolcott 12U,3,6,completed,meriden_12u,https://www.cvyl.org/team/225906/games,c40f5ae40ba864be
 2026-04-19,,2026,U12 Boys,Middletown 12U,Bristol 12U,Middletown 12U,Bristol 12U,0,1,completed,bristol_12u,https://www.cvyl.org/team/225897/games,f030d15991323a10
 2026-04-19,,2026,U12 Boys,Simsbury 12U Blue,Somers 12U Red,Simsbury 12U Blue,Somers 12U Red,4,5,completed,simsbury_12u_blue,https://www.cvyl.org/team/225935/games,966a774eec8e8383
@@ -29,7 +27,7 @@ game_date,game_time,season,division,raw_home_team,raw_away_team,home_team,away_t
 2026-04-21,,2026,U12 Boys,Somers 12U White,West Springfield,Somers 12U White,West Springfield 12U,5,3,completed,somers_12u_white,https://www.cvyl.org/team/225913/games,c86ccfa2614ef767
 2026-04-21,,2026,U12 Boys,Suffield 12U White,East Longmeadow 12U White,Suffield 12U White,East Longmeadow 12U White,9,3,completed,east_longmeadow_12u_white,https://www.cvyl.org/team/225928/games,11f1b5cfb0db3078
 2026-04-21,,2026,U12 Boys,Wethersfield 12U B,Simsbury 12U Blue,Wethersfield 12U B,Simsbury 12U Blue,6,4,completed,simsbury_12u_blue,https://www.cvyl.org/team/225935/games,5204869c10f67268
-2026-04-22,6:15 PM,2026,U12 Boys,Glastonbury 12U Blue,West Hartford 12U White,Glastonbury 12U Blue,West Hartford 12U White,,,scheduled,glastonbury_12u_blue,https://www.cvyl.org/team/225930/games,9cf8c14a5e6c3a83
+2026-04-22,,2026,U12 Boys,Glastonbury 12U Blue,West Hartford 12U White,Glastonbury 12U Blue,West Hartford 12U White,6,2,completed,glastonbury_12u_blue,https://www.cvyl.org/team/225930/games,35f7da165561fb63
 2026-04-22,,2026,U12 Boys,Granby 12U,Newington 12U,Granby 12U,Newington 12U,7,1,completed,granby_12u,https://www.cvyl.org/team/225904/games,53ce0a58eed0cce1
 2026-04-22,,2026,U12 Boys,RHAM 12U,Vernon 12U,RHAM 12U,Vernon 12U,10,2,completed,rham_12u,https://www.cvyl.org/team/225911/games,5814dd3acdfc68dd
 2026-04-22,,2026,U12 Boys,South Windsor 12U,Suffield 12U,South Windsor 12U,Suffield 12U,1,12,completed,south_windsor_12u,https://www.cvyl.org/team/225915/games,1fb8d605946b98dd
@@ -43,11 +41,10 @@ game_date,game_time,season,division,raw_home_team,raw_away_team,home_team,away_t
 2026-04-24,,2026,U12 Boys,Southington 12U White,Bristol 12U,Southington 12U White,Bristol 12U,2,7,completed,bristol_12u,https://www.cvyl.org/team/225897/games,c09881889401d47d
 2026-04-25,,2026,U12 Boys,Avon 12U,Southington 12U Blue,Avon 12U,Southington 12U Blue,8,3,completed,avon_12u,https://www.cvyl.org/team/225893/games,891dd55ea3c8ae28
 2026-04-25,,2026,U12 Boys,Avon 12U B,West Hartford 12U White,Avon 12U B,West Hartford 12U White,4,1,completed,avon_12u_b,https://www.cvyl.org/team/225869/games,2c16475e59ca2df5
-2026-04-25,,2026,U12 Boys,Ellington 12U,Vernon,Ellington 12U,Vernon 12U,7,5,completed,ellington_12u,https://www.cvyl.org/team/225901/games,616512d7fe4b14aa
-2026-04-25,,2026,U12 Boys,Granby 12U,Suffield Juniors 1 Blue,Granby 12U,Suffield Juniors 1 Blue,0,13,completed,granby_12u,https://www.cvyl.org/team/225904/games,8b43b577819bdcab
 2026-04-25,,2026,U12 Boys,Suffield 12U White,Simsbury 12U Blue,Suffield 12U White,Simsbury 12U Blue,6,3,completed,simsbury_12u_blue,https://www.cvyl.org/team/225935/games,e41c1bef3e9002e6
+2026-04-25,,2026,U12 Boys,Vernon 12U,Ellington 12U,Vernon 12U,Ellington 12U,5,7,completed,ellington_12u,https://www.cvyl.org/team/225901/games,616512d7fe4b14aa
 2026-04-25,,2026,U12 Boys,West Hartford 12U Gold,Newington 12U,West Hartford 12U Gold,Newington 12U,17,1,completed,newington_12u,https://www.cvyl.org/team/225909/games,91bb3d8d88b59b33
-2026-04-25,,2026,U12 Boys,Westfield 12U Black,Minnechaug 12U White,Westfield 12U Black,Minnechaug 12U White,2,9,completed,minnechaug_12u_white,https://www.cvyl.org/team/225933/games,3bf2d41b33a33585
+2026-04-25,,2026,U12 Boys,Westfield 12U Black,Minnechaug 12U White,Westfield 12U Black,Minnechaug 12U White,2,9,completed,westfield_12u_black,https://www.cvyl.org/team/225922/games,3bf2d41b33a33585
 2026-04-26,,2026,U12 Boys,Avon 12U,West Hartford 12U Gold,Avon 12U,West Hartford 12U Gold,5,8,completed,avon_12u,https://www.cvyl.org/team/225893/games,42f096cf25d21849
 2026-04-26,,2026,U12 Boys,Avon 12U B,West Hartford 12U Green,Avon 12U B,West Hartford 12U Green,4,5,completed,avon_12u_b,https://www.cvyl.org/team/225869/games,1e090b21cb3dc379
 2026-04-26,,2026,U12 Boys,Farmington 12U Red,Simsbury 12U Blue,Farmington 12U Red,Simsbury 12U Blue,8,1,completed,farmington_12u_red,https://www.cvyl.org/team/225929/games,54c2dffcc1d63ff4
@@ -61,7 +58,7 @@ game_date,game_time,season,division,raw_home_team,raw_away_team,home_team,away_t
 2026-04-27,,2026,U12 Boys,Farmington 12U Black,Simsbury 12U A,Farmington 12U Black,Simsbury 12U A,13,9,completed,farmington_12u_black,https://www.cvyl.org/team/225902/games,69988470e0ef2a00
 2026-04-27,,2026,U12 Boys,Minnechaug 12U,Longmeadow 12U Black,Minnechaug 12U,Longmeadow 12U Black,11,2,completed,longmeadow_12u_black,https://www.cvyl.org/team/225905/games,2589d952bb384ca7
 2026-04-27,,2026,U12 Boys,Southington 12U White,West Hartford 12U White,Southington 12U White,West Hartford 12U White,7,1,completed,southington_12u_white,https://www.cvyl.org/team/225937/games,e260cfafeb9a0887
-2026-04-27,,2026,U12 Boys,Westfield 12U Black,East Longmeadow 12U White,Westfield 12U Black,East Longmeadow 12U White,8,8,completed,east_longmeadow_12u_white,https://www.cvyl.org/team/225928/games,6492fbf7bb2df32d
+2026-04-27,,2026,U12 Boys,Westfield 12U Black,East Longmeadow 12U White,Westfield 12U Black,East Longmeadow 12U White,8,8,completed,westfield_12u_black,https://www.cvyl.org/team/225922/games,6492fbf7bb2df32d
 2026-04-28,,2026,U12 Boys,Agawam 12U,East Longmeadow 12U A,Agawam 12U,East Longmeadow 12U A,13,9,completed,agawam_12u,https://www.cvyl.org/team/225891/games,2b33716b4f521aa2
 2026-04-28,,2026,U12 Boys,Colchester 12U,Glastonbury 12U Blue,Colchester 12U,Glastonbury 12U Blue,8,1,completed,colchester_12u,https://www.cvyl.org/team/225899/games,4d7dc39c0a1c1123
 2026-04-28,,2026,U12 Boys,South Hadley 12U,Belchertown 12U,South Hadley 12U,Belchertown 12U,7,8,completed,belchertown_12u,https://www.cvyl.org/team/225894/games,4b79b06df5378d3b
@@ -86,14 +83,13 @@ game_date,game_time,season,division,raw_home_team,raw_away_team,home_team,away_t
 2026-05-01,,2026,U12 Boys,East Longmeadow 12U A,Minnechaug 12U,East Longmeadow 12U A,Minnechaug 12U,4,16,completed,east_longmeadow_12u_a,https://www.cvyl.org/team/225900/games,97c34c6bbcbb0a44
 2026-05-01,,2026,U12 Boys,Somers 12U White,South Hadley,Somers 12U White,South Hadley 12U,14,2,completed,somers_12u_white,https://www.cvyl.org/team/225913/games,9607ceec5c868a57
 2026-05-01,,2026,U12 Boys,Wolcott 12U,Middletown 12U,Wolcott 12U,Middletown 12U,11,4,completed,middletown_12u,https://www.cvyl.org/team/225907/games,8b72e2246a5ce728
-2026-05-02,12:00 PM,2026,U12 Boys,Avon 12U,Farmington 12U Black,Avon 12U,Farmington 12U Black,,,scheduled,avon_12u,https://www.cvyl.org/team/225893/games,d4e4f0c12658c34c
 2026-05-02,,2026,U12 Boys,Avon 12U B,Farmington 12U Red,Avon 12U B,Farmington 12U Red,6,5,completed,avon_12u_b,https://www.cvyl.org/team/225869/games,dff8b2aa3b2aa89e
 2026-05-02,,2026,U12 Boys,Middletown 12U,Burlington 12U,Middletown 12U,Burlington 12U,4,10,completed,burlington_12u,https://www.cvyl.org/team/225898/games,355a5457f34c1c2c
 2026-05-02,,2026,U12 Boys,Newington 12U,West Hartford 12U White,Newington 12U,West Hartford 12U White,4,2,completed,newington_12u,https://www.cvyl.org/team/225909/games,75792c0d182b5f74
 2026-05-02,,2026,U12 Boys,Simsbury 12U A,Granby 12U,Simsbury 12U A,Granby 12U,9,4,completed,granby_12u,https://www.cvyl.org/team/225904/games,b0e9706b9dc83d58
 2026-05-02,,2026,U12 Boys,South Windsor 12U,Tolland 12U,South Windsor 12U,Tolland 12U,16,4,completed,south_windsor_12u,https://www.cvyl.org/team/225915/games,d9cc3c6eac670ce6
 2026-05-02,,2026,U12 Boys,Vernon 12U,RHAM 12U,Vernon 12U,RHAM 12U,6,8,completed,rham_12u,https://www.cvyl.org/team/225911/games,302eb1dcb8003867
-2026-05-02,,2026,U12 Boys,Westfield 12U Black,Simsbury 12U Blue,Westfield 12U Black,Simsbury 12U Blue,13,4,completed,simsbury_12u_blue,https://www.cvyl.org/team/225935/games,2085dacc82877b69
+2026-05-02,,2026,U12 Boys,Westfield 12U Black,Simsbury 12U Blue,Westfield 12U Black,Simsbury 12U Blue,13,4,completed,westfield_12u_black,https://www.cvyl.org/team/225922/games,2085dacc82877b69
 2026-05-02,,2026,U12 Boys,Westfield 12U Red,Somers 12U White,Westfield 12U Red,Somers 12U White,10,0,completed,somers_12u_white,https://www.cvyl.org/team/225913/games,fd6ce41f0a0d9173
 2026-05-03,,2026,U12 Boys,Farmington 12U Black,Wethersfield 12U A,Farmington 12U Black,Wethersfield 12U A,3,10,completed,farmington_12u_black,https://www.cvyl.org/team/225902/games,fbbd696c97a71b1b
 2026-05-03,,2026,U12 Boys,Farmington 12U Red,Wethersfield 12U B,Farmington 12U Red,Wethersfield 12U B,7,5,completed,farmington_12u_red,https://www.cvyl.org/team/225929/games,887c2c4fe584fc29
@@ -109,21 +105,17 @@ game_date,game_time,season,division,raw_home_team,raw_away_team,home_team,away_t
 2026-05-05,,2026,U12 Boys,East Longmeadow 12U A,Longmeadow 12U Black,East Longmeadow 12U A,Longmeadow 12U Black,6,4,completed,east_longmeadow_12u_a,https://www.cvyl.org/team/225900/games,c8f7e9bb590e3579
 2026-05-05,,2026,U12 Boys,Northampton 12U,Belchertown 12U,Northampton 12U,Belchertown 12U,6,7,completed,belchertown_12u,https://www.cvyl.org/team/225894/games,b2db52ab321da508
 2026-05-05,,2026,U12 Boys,West Hartford 12U Green,Colchester 12U,West Hartford 12U Green,Colchester 12U,8,5,completed,colchester_12u,https://www.cvyl.org/team/225899/games,aa871ccbefa577c5
-2026-05-05,,2026,U12 Boys,West Hartford 12U White,Wethersfield 12U B,West Hartford 12U White,Wethersfield 12U B,10,6,completed,west_hartford_12u_white,https://www.cvyl.org/team/225940/games,e0e6c1d3295270be
-2026-05-06,6:00 PM,2026,U12 Boys,West Hartford 12U White,Newington 12U,West Hartford 12U White,Newington 12U,,,scheduled,newington_12u,https://www.cvyl.org/team/225909/games,1413bbf95c0ffa1d
+2026-05-05,,2026,U12 Boys,West Hartford 12U White,Wethersfield 12U B,West Hartford 12U White,Wethersfield 12U B,4,7,completed,west_hartford_12u_white,https://www.cvyl.org/team/225940/games,e0e6c1d3295270be
 2026-05-06,,2026,U12 Boys,Granby 12U,West Springfield 12U,Granby 12U,West Springfield 12U,3,5,completed,granby_12u,https://www.cvyl.org/team/225904/games,490b6386fc0bec82
 2026-05-06,,2026,U12 Boys,Simsbury 12U Blue,Southington 12U White,Simsbury 12U Blue,Southington 12U White,5,6,completed,simsbury_12u_blue,https://www.cvyl.org/team/225935/games,cf07d773e14b264a
 2026-05-06,,2026,U12 Boys,South Windsor 12U,Somers 12U White,South Windsor 12U,Somers 12U White,4,14,completed,somers_12u_white,https://www.cvyl.org/team/225913/games,1048a8626adef5ff
 2026-05-07,,2026,U12 Boys,Agawam 12U,Longmeadow 12U Black,Agawam 12U,Longmeadow 12U Black,1,11,completed,agawam_12u,https://www.cvyl.org/team/225891/games,122a20e601ca951b
 2026-05-07,,2026,U12 Boys,Bristol 12U,Burlington 12U,Bristol 12U,Burlington 12U,3,5,completed,bristol_12u,https://www.cvyl.org/team/225897/games,0233589df3007f39
-2026-05-07,,2026,U12 Boys,Somers 12U Red,Suffield B,Somers 12U Red,Suffield B,5,6,completed,somers_12u_red,https://www.cvyl.org/team/225936/games,d96b7202084f33d1
 2026-05-07,,2026,U12 Boys,Suffield 12U White,Somers 12U Red,Suffield 12U White,Somers 12U Red,6,5,completed,somers_12u_red,https://www.cvyl.org/team/225936/games,fc4520e84414c277
 2026-05-08,,2026,U12 Boys,Belchertown 12U,Minnechaug 12U White,Belchertown 12U,Minnechaug 12U White,8,4,completed,belchertown_12u,https://www.cvyl.org/team/225894/games,66b11ff9f3979316
 2026-05-08,,2026,U12 Boys,South Hadley 12U,Minnechaug 12U,South Hadley 12U,Minnechaug 12U,0,20,completed,minnechaug_12u,https://www.cvyl.org/team/225908/games,fa3465388573d634
 2026-05-08,,2026,U12 Boys,Southington 12U Blue,Farmington 12U Black,Southington 12U Blue,Farmington 12U Black,10,9,completed,farmington_12u_black,https://www.cvyl.org/team/225902/games,e18fd02ae77e13cb
 2026-05-08,,2026,U12 Boys,Southington 12U White,Farmington 12U Red,Southington 12U White,Farmington 12U Red,1,7,completed,farmington_12u_red,https://www.cvyl.org/team/225929/games,42596b71e414a689
-2026-05-09,10:00 AM,2026,U12 Boys,Tolland 12U,Granby 12U,Tolland 12U,Granby 12U,,,scheduled,tolland_12u,https://www.cvyl.org/team/225918/games,60cd4b4eb2d08c66
-2026-05-09,,2026,U12 Boys,Belchertown 12U,Berkshire,Belchertown 12U,Berkshire,5,9,completed,belchertown_12u,https://www.cvyl.org/team/225894/games,7a3375828320c9eb
 2026-05-09,,2026,U12 Boys,Bristol 12U,Meriden 12U,Bristol 12U,Meriden 12U,3,8,completed,bristol_12u,https://www.cvyl.org/team/225897/games,6ea0f27283433899
 2026-05-09,,2026,U12 Boys,Granby 12U,Tolland 12U,Granby 12U,Tolland 12U,12,2,completed,granby_12u,https://www.cvyl.org/team/225904/games,4a382d3304b60238
 2026-05-09,,2026,U12 Boys,Middletown 12U,Newington 12U,Middletown 12U,Newington 12U,3,5,completed,middletown_12u,https://www.cvyl.org/team/225907/games,f4251bbac3d2907f
@@ -132,106 +124,99 @@ game_date,game_time,season,division,raw_home_team,raw_away_team,home_team,away_t
 2026-05-10,,2026,U12 Boys,Avon 12U,Simsbury 12U A,Avon 12U,Simsbury 12U A,11,0,completed,avon_12u,https://www.cvyl.org/team/225893/games,f5de61c3d069709c
 2026-05-10,,2026,U12 Boys,Avon 12U B,Simsbury 12U Blue,Avon 12U B,Simsbury 12U Blue,5,3,completed,avon_12u_b,https://www.cvyl.org/team/225869/games,c2feb0da40937837
 2026-05-10,,2026,U12 Boys,Middletown 12U,Vernon 12U,Middletown 12U,Vernon 12U,1,5,completed,middletown_12u,https://www.cvyl.org/team/225907/games,082d3835323f91b7
-2026-05-11,6:00 PM,2026,U12 Boys,Farmington 12U Black,Glastonbury 12U White,Farmington 12U Black,Glastonbury 12U White,,,scheduled,farmington_12u_black,https://www.cvyl.org/team/225902/games,bd4ac2539bbe965a
 2026-05-11,,2026,U12 Boys,Berlin 12U A,Meriden 12U,Berlin 12U A,Meriden 12U,1,6,completed,berlin_12u_a,https://www.cvyl.org/team/225896/games,22bbf2afe92d9de3
+2026-05-11,,2026,U12 Boys,Farmington 12U Black,Glastonbury 12U White,Farmington 12U Black,Glastonbury 12U White,4,10,completed,farmington_12u_black,https://www.cvyl.org/team/225902/games,73cdfa4baa8d4dc4
 2026-05-11,,2026,U12 Boys,Minnechaug 12U,East Longmeadow 12U A,Minnechaug 12U,East Longmeadow 12U A,14,0,completed,east_longmeadow_12u_a,https://www.cvyl.org/team/225900/games,d381cbfe385c039f
 2026-05-11,,2026,U12 Boys,Minnechaug 12U White,East Longmeadow 12U White,Minnechaug 12U White,East Longmeadow 12U White,6,4,completed,east_longmeadow_12u_white,https://www.cvyl.org/team/225928/games,ceb132d6d7f70515
 2026-05-11,,2026,U12 Boys,Tolland 12U,West Hartford 12U Green,Tolland 12U,West Hartford 12U Green,0,8,completed,tolland_12u,https://www.cvyl.org/team/225918/games,fbae43a7461850be
 2026-05-11,,2026,U12 Boys,Vernon 12U,South Windsor 12U,Vernon 12U,South Windsor 12U,9,12,completed,south_windsor_12u,https://www.cvyl.org/team/225915/games,b4d80cff366a8d44
 2026-05-12,,2026,U12 Boys,Glastonbury 12U White,Suffield 12U,Glastonbury 12U White,Suffield 12U,5,10,completed,glastonbury_12u_white,https://www.cvyl.org/team/225903/games,0893268810469108
+2026-05-12,,2026,U12 Boys,Longmeadow 12U Black,East Longmeadow 12U A,Longmeadow 12U Black,East Longmeadow 12U A,8,6,completed,east_longmeadow_12u_a,https://www.cvyl.org/team/225900/games,0c678cf30cf34a65
 2026-05-12,,2026,U12 Boys,Somers 12U White,Agawam,Somers 12U White,Agawam 12U,13,3,completed,somers_12u_white,https://www.cvyl.org/team/225913/games,1a985386ba4c6b69
 2026-05-12,,2026,U12 Boys,West Springfield 12U,South Hadley 12U,West Springfield 12U,South Hadley 12U,9,3,completed,south_hadley_12u,https://www.cvyl.org/team/225914/games,5c05511095b052a4
 2026-05-12,,2026,U12 Boys,Wolcott 12U,Southington 12U Blue,Wolcott 12U,Southington 12U Blue,5,9,completed,southington_12u_blue,https://www.cvyl.org/team/225916/games,ddd8b5c19b323bd1
-2026-05-13,6:00 PM,2026,U12 Boys,Avon 12U B,Southington 12U White,Avon 12U B,Southington 12U White,,,scheduled,avon_12u_b,https://www.cvyl.org/team/225869/games,60e88e49dc5b1cfd
-2026-05-13,6:30 PM,2026,U12 Boys,Tolland 12U,Ellington 12U,Tolland 12U,Ellington 12U,,,scheduled,ellington_12u,https://www.cvyl.org/team/225901/games,9b2852d31cf5a8f5
+2026-05-13,,2026,U12 Boys,Avon 12U B,Southington 12U White,Avon 12U B,Southington 12U White,5,1,completed,avon_12u_b,https://www.cvyl.org/team/225869/games,e6e9fb6947cdecd7
 2026-05-13,,2026,U12 Boys,Farmington 12U Red,Glastonbury 12U Blue,Farmington 12U Red,Glastonbury 12U Blue,6,5,completed,farmington_12u_red,https://www.cvyl.org/team/225929/games,532fd5e2eab9093d
 2026-05-13,,2026,U12 Boys,Newington 12U,Berlin 12U A,Newington 12U,Berlin 12U A,2,15,completed,berlin_12u_a,https://www.cvyl.org/team/225896/games,a0e7cb7ff9349848
 2026-05-13,,2026,U12 Boys,RHAM 12U,Granby 12U,RHAM 12U,Granby 12U,14,2,completed,granby_12u,https://www.cvyl.org/team/225904/games,24480a4327977f5a
+2026-05-13,,2026,U12 Boys,Tolland 12U,Ellington 12U,Tolland 12U,Ellington 12U,3,10,completed,ellington_12u,https://www.cvyl.org/team/225901/games,c84fe08a07746ed7
 2026-05-13,,2026,U12 Boys,West Hartford 12U White,Suffield 12U White,West Hartford 12U White,Suffield 12U White,2,5,completed,suffield_12u_white,https://www.cvyl.org/team/225938/games,1b808e6ea65c033c
 2026-05-13,,2026,U12 Boys,Wethersfield 12U A,West Hartford 12U Gold,Wethersfield 12U A,West Hartford 12U Gold,6,10,completed,west_hartford_12u_gold,https://www.cvyl.org/team/225920/games,880f09678b462075
-2026-05-14,6:00 PM,2026,U12 Boys,Southington 12U Blue,Burlington 12U,Southington 12U Blue,Burlington 12U,,,scheduled,burlington_12u,https://www.cvyl.org/team/225898/games,1fdf1847b036acec
 2026-05-14,,2026,U12 Boys,East Longmeadow 12U A,Agawam 12U,East Longmeadow 12U A,Agawam 12U,9,10,completed,agawam_12u,https://www.cvyl.org/team/225891/games,5c09ce9961199508
 2026-05-14,,2026,U12 Boys,Meriden 12U,Bristol 12U,Meriden 12U,Bristol 12U,5,5,completed,bristol_12u,https://www.cvyl.org/team/225897/games,7deb99b80a88b533
+2026-05-14,,2026,U12 Boys,Southington 12U Blue,Burlington 12U,Southington 12U Blue,Burlington 12U,17,13,completed,burlington_12u,https://www.cvyl.org/team/225898/games,291e3b210d0deda2
 2026-05-14,,2026,U12 Boys,Westfield 12U Red,Suffield 12U,Westfield 12U Red,Suffield 12U,7,5,completed,suffield_12u,https://www.cvyl.org/team/225917/games,ae63c32982e3b27b
 2026-05-15,,2026,U12 Boys,Berlin 12U A,Middletown 12U,Berlin 12U A,Middletown 12U,7,2,completed,berlin_12u_a,https://www.cvyl.org/team/225896/games,04c932faba87d7ee
 2026-05-15,,2026,U12 Boys,East Longmeadow 12U A,South Hadley 12U,East Longmeadow 12U A,South Hadley 12U,6,4,completed,east_longmeadow_12u_a,https://www.cvyl.org/team/225900/games,f5d4154715a39e04
 2026-05-15,,2026,U12 Boys,Glastonbury 12U White,Simsbury 12U A,Glastonbury 12U White,Simsbury 12U A,12,7,completed,glastonbury_12u_white,https://www.cvyl.org/team/225903/games,eb32d0d8165ca954
 2026-05-15,,2026,U12 Boys,Suffield 12U White,Glastonbury 12U Blue,Suffield 12U White,Glastonbury 12U Blue,5,3,completed,glastonbury_12u_blue,https://www.cvyl.org/team/225930/games,b72d8c3e18e91ae4
 2026-05-15,,2026,U12 Boys,Wolcott 12U,Meriden 12U,Wolcott 12U,Meriden 12U,9,3,completed,meriden_12u,https://www.cvyl.org/team/225906/games,228fc14a07acfd56
-2026-05-16,11:30 AM,2026,U12 Boys,West Springfield 12U,Agawam 12U,West Springfield 12U,Agawam 12U,,,scheduled,agawam_12u,https://www.cvyl.org/team/225891/games,5f8ef39b624d62de
-2026-05-16,3:00 PM,2026,U12 Boys,Meriden 12U,Burlington 12U,Meriden 12U,Burlington 12U,,,scheduled,burlington_12u,https://www.cvyl.org/team/225898/games,e32d503c19f2743b
-2026-05-16,5:30 PM,2026,U12 Boys,Avon 12U B,Glastonbury 12U Blue,Avon 12U B,Glastonbury 12U Blue,,,scheduled,avon_12u_b,https://www.cvyl.org/team/225869/games,bf9d6b321c450258
+2026-05-16,,2026,U12 Boys,Avon 12U B,Glastonbury 12U Blue,Avon 12U B,Glastonbury 12U Blue,7,2,completed,avon_12u_b,https://www.cvyl.org/team/225869/games,2fec8c3af25382c3
 2026-05-16,,2026,U12 Boys,Belchertown 12U,Northampton 12U,Belchertown 12U,Northampton 12U,4,2,completed,belchertown_12u,https://www.cvyl.org/team/225894/games,2d4f76a8539a4161
+2026-05-16,,2026,U12 Boys,Longmeadow 12U Black,South Hadley 12U,Longmeadow 12U Black,South Hadley 12U,8,3,completed,longmeadow_12u_black,https://www.cvyl.org/team/225905/games,e07b10f66ce4c105
+2026-05-16,,2026,U12 Boys,West Springfield 12U,Agawam 12U,West Springfield 12U,Agawam 12U,7,6,completed,agawam_12u,https://www.cvyl.org/team/225891/games,fd3387753677c31f
 2026-05-17,,2026,U12 Boys,RHAM 12U,West Hartford 12U Green,RHAM 12U,West Hartford 12U Green,7,4,completed,rham_12u,https://www.cvyl.org/team/225911/games,ecf5fd6c69d08979
 2026-05-17,,2026,U12 Boys,Simsbury 12U A,Glastonbury 12U White,Simsbury 12U A,Glastonbury 12U White,6,13,completed,glastonbury_12u_white,https://www.cvyl.org/team/225903/games,f402056dd658d86b
 2026-05-17,,2026,U12 Boys,Suffield 12U,Minnechaug 12U,Suffield 12U,Minnechaug 12U,14,3,completed,minnechaug_12u,https://www.cvyl.org/team/225908/games,8de26f0a17979e98
 2026-05-17,,2026,U12 Boys,Suffield 12U White,Minnechaug 12U White,Suffield 12U White,Minnechaug 12U White,3,3,completed,minnechaug_12u_white,https://www.cvyl.org/team/225933/games,d70b5d653ddfffe2
 2026-05-17,,2026,U12 Boys,Wethersfield 12U A,Avon 12U,Wethersfield 12U A,Avon 12U,7,8,completed,avon_12u,https://www.cvyl.org/team/225893/games,ac68cd92b5ae355c
 2026-05-17,,2026,U12 Boys,Wethersfield 12U B,Avon 12U,Wethersfield 12U B,Avon 12U,5,4,completed,avon_12u,https://www.cvyl.org/team/225893/games,df09488d0e9ec6f3
-2026-05-18,5:30 PM,2026,U12 Boys,Minnechaug 12U,Somers 12U White,Minnechaug 12U,Somers 12U White,,,scheduled,minnechaug_12u,https://www.cvyl.org/team/225908/games,b94294fa135d5681
-2026-05-18,6:00 PM,2026,U12 Boys,Ellington 12U,Granby 12U,Ellington 12U,Granby 12U,,,scheduled,ellington_12u,https://www.cvyl.org/team/225901/games,9856e0cbc6c878df
-2026-05-18,6:00 PM,2026,U12 Boys,Northampton 12U,East Longmeadow 12U White,Northampton 12U,East Longmeadow 12U White,,,scheduled,east_longmeadow_12u_white,https://www.cvyl.org/team/225928/games,21e44b42d876675b
-2026-05-18,6:00 PM,2026,U12 Boys,Somers 12U Red,Minnechaug 12U White,Somers 12U Red,Minnechaug 12U White,,,scheduled,minnechaug_12u_white,https://www.cvyl.org/team/225933/games,5dc79f1823cab97b
-2026-05-18,6:00 PM,2026,U12 Boys,Somers 12U White,Minnechaug,Somers 12U White,Minnechaug 12U,,,scheduled,somers_12u_white,https://www.cvyl.org/team/225913/games,097e9a414c83439c
-2026-05-18,6:00 PM,2026,U12 Boys,Southington 12U Blue,Glastonbury 12U White,Southington 12U Blue,Glastonbury 12U White,,,scheduled,glastonbury_12u_white,https://www.cvyl.org/team/225903/games,ef1ee70250a56889
-2026-05-18,6:00 PM,2026,U12 Boys,Southington 12U White,Glastonbury 12U Blue,Southington 12U White,Glastonbury 12U Blue,,,scheduled,glastonbury_12u_blue,https://www.cvyl.org/team/225930/games,fa50a099322324e5
-2026-05-18,6:15 PM,2026,U12 Boys,Bristol 12U,Berlin 12U A,Bristol 12U,Berlin 12U A,,,scheduled,berlin_12u_a,https://www.cvyl.org/team/225896/games,f0ed31a9259593cf
-2026-05-19,6:00 PM,2026,U12 Boys,Belchertown 12U,West Springfield 12U,Belchertown 12U,West Springfield 12U,,,scheduled,belchertown_12u,https://www.cvyl.org/team/225894/games,1d7736f759f4d09a
-2026-05-19,6:00 PM,2026,U12 Boys,Suffield 12U,Agawam 12U,Suffield 12U,Agawam 12U,,,scheduled,agawam_12u,https://www.cvyl.org/team/225891/games,025303e9f7ba9beb
-2026-05-19,6:00 PM,2026,U12 Boys,Suffield 12U White,Wethersfield 12U B,Suffield 12U White,Wethersfield 12U B,,,scheduled,suffield_12u_white,https://www.cvyl.org/team/225938/games,e7449b6173a0df0b
-2026-05-19,6:15 PM,2026,U12 Boys,South Hadley 12U,Longmeadow 12U Black,South Hadley 12U,Longmeadow 12U Black,,,scheduled,longmeadow_12u_black,https://www.cvyl.org/team/225905/games,40932f626f0dff6b
-2026-05-19,6:15 PM,2026,U12 Boys,Wolcott 12U,Bristol 12U,Wolcott 12U,Bristol 12U,,,scheduled,bristol_12u,https://www.cvyl.org/team/225897/games,c53989f353d4574d
-2026-05-19,6:30 PM,2026,U12 Boys,Newington 12U,Meriden 12U,Newington 12U,Meriden 12U,,,scheduled,meriden_12u,https://www.cvyl.org/team/225906/games,27b2611bd282fdfa
-2026-05-20,6:00 PM,2026,U12 Boys,Belchertown 12U,East Longmeadow 12U A,Belchertown 12U,East Longmeadow 12U A,,,scheduled,belchertown_12u,https://www.cvyl.org/team/225894/games,4d425f4401a01050
-2026-05-20,6:00 PM,2026,U12 Boys,Ellington 12U,Simsbury 12U A,Ellington 12U,Simsbury 12U A,,,scheduled,ellington_12u,https://www.cvyl.org/team/225901/games,30d7642273429b6e
-2026-05-20,6:00 PM,2026,U12 Boys,Simsbury 12U Blue,Glastonbury 12U Blue,Simsbury 12U Blue,Glastonbury 12U Blue,,,scheduled,glastonbury_12u_blue,https://www.cvyl.org/team/225930/games,168263fe3db9a38e
-2026-05-20,6:00 PM,2026,U12 Boys,South Windsor 12U,West Hartford 12U Green,South Windsor 12U,West Hartford 12U Green,,,scheduled,south_windsor_12u,https://www.cvyl.org/team/225915/games,d08739193667f213
-2026-05-20,6:00 PM,2026,U12 Boys,Vernon 12U,Tolland 12U,Vernon 12U,Tolland 12U,,,scheduled,tolland_12u,https://www.cvyl.org/team/225918/games,86e27eddc261452a
-2026-05-20,6:15 PM,2026,U12 Boys,Westfield 12U Red,South Hadley 12U,Westfield 12U Red,South Hadley 12U,,,scheduled,south_hadley_12u,https://www.cvyl.org/team/225914/games,3f3cec093ef40d14
-2026-05-21,6:00 PM,2026,U12 Boys,Northampton 12U,West Springfield 12U,Northampton 12U,West Springfield 12U,,,scheduled,northampton_12u,https://www.cvyl.org/team/225910/games,2cdb914d24bc2220
-2026-05-21,6:00 PM,2026,U12 Boys,Suffield 12U White,Westfield 12U Black,Suffield 12U White,Westfield 12U Black,,,scheduled,suffield_12u_white,https://www.cvyl.org/team/225938/games,dcf7589a0cb2840a
-2026-05-21,6:00 PM,2026,U12 Boys,West Hartford 12U Gold,Longmeadow 12U Black,West Hartford 12U Gold,Longmeadow 12U Black,,,scheduled,longmeadow_12u_black,https://www.cvyl.org/team/225905/games,92c676525c64c2e6
-2026-05-21,6:30 PM,2026,U12 Boys,Colchester 12U,Tolland 12U,Colchester 12U,Tolland 12U,,,scheduled,colchester_12u,https://www.cvyl.org/team/225899/games,388bff8a98f04fde
-2026-05-21,7:00 PM,2026,U12 Boys,Meriden 12U,Farmington 12U Red,Meriden 12U,Farmington 12U Red,,,scheduled,farmington_12u_red,https://www.cvyl.org/team/225929/games,566cc52cf7724bf5
-2026-05-21,7:00 PM,2026,U12 Boys,West Hartford 12U Green,Longmeadow 12U White,West Hartford 12U Green,Longmeadow 12U White,,,scheduled,longmeadow_12u_white,https://www.cvyl.org/team/225932/games,d538a11da6db69eb
-2026-05-22,5:30 PM,2026,U12 Boys,Somers 12U Red,East Longmeadow 12U White,Somers 12U Red,East Longmeadow 12U White,,,scheduled,east_longmeadow_12u_white,https://www.cvyl.org/team/225928/games,080f8f4615a63449
-2026-05-22,6:00 PM,2026,U12 Boys,Southington 12U White,Wethersfield 12U B,Southington 12U White,Wethersfield 12U B,,,scheduled,southington_12u_white,https://www.cvyl.org/team/225937/games,33d528a7876f9c1e
-2026-05-22,6:15 PM,2026,U12 Boys,Simsbury 12U A,Westfield 12U Red,Simsbury 12U A,Westfield 12U Red,,,scheduled,simsbury_12u_a,https://www.cvyl.org/team/225912/games,bc3c6c633669f758
-2026-05-22,6:30 PM,2026,U12 Boys,Suffield 12U,Burlington 12U,Suffield 12U,Burlington 12U,,,scheduled,burlington_12u,https://www.cvyl.org/team/225898/games,0e87f9c025c14e7e
-2026-05-22,7:15 PM,2026,U12 Boys,Southington 12U Blue,Wethersfield 12U A,Southington 12U Blue,Wethersfield 12U A,,,scheduled,southington_12u_blue,https://www.cvyl.org/team/225916/games,a29e308fd4280302
-2026-05-23,2:30 PM,2026,U12 Boys,Meriden 12U,Berlin 12U A,Meriden 12U,Berlin 12U A,,,scheduled,berlin_12u_a,https://www.cvyl.org/team/225896/games,4fac96f545e5569d
-2026-05-23,4:00 PM,2026,U12 Boys,Colchester 12U,Vernon 12U,Colchester 12U,Vernon 12U,,,scheduled,colchester_12u,https://www.cvyl.org/team/225899/games,33caf3dae0ae13d7
-2026-05-23,4:30 PM,2026,U12 Boys,Newington 12U,RHAM 12U,Newington 12U,RHAM 12U,,,scheduled,newington_12u,https://www.cvyl.org/team/225909/games,4576e9e536960f0a
-2026-05-23,8:15 AM,2026,U12 Boys,Glastonbury 12U White,West Hartford 12U Gold,Glastonbury 12U White,West Hartford 12U Gold,,,scheduled,glastonbury_12u_white,https://www.cvyl.org/team/225903/games,a7fbe98fa0630575
-2026-05-24,1:00 PM,2026,U12 Boys,East Longmeadow 12U A,Northampton 12U,East Longmeadow 12U A,Northampton 12U,,,scheduled,east_longmeadow_12u_a,https://www.cvyl.org/team/225900/games,f6f53847ca4ca8fd
-2026-05-24,8:00 AM,2026,U12 Boys,Avon 12U,Somers 12U White,Avon 12U,Somers 12U White,,,scheduled,avon_12u,https://www.cvyl.org/team/225893/games,1dc60c18503e87f8
-2026-05-24,9:00 AM,2026,U12 Boys,Avon 12U B,Somers Red,Avon 12U B,Somers 12U Red,,,scheduled,avon_12u_b,https://www.cvyl.org/team/225869/games,d4d528872a24014d
-2026-05-26,6:00 PM,2026,U12 Boys,Northampton 12U,Belchertown 12U,Northampton 12U,Belchertown 12U,,,scheduled,belchertown_12u,https://www.cvyl.org/team/225894/games,e360d5b6f69551a5
-2026-05-26,6:00 PM,2026,U12 Boys,Suffield 12U White,Somers 12U Red,Suffield 12U White,Somers 12U Red,,,scheduled,somers_12u_red,https://www.cvyl.org/team/225936/games,399b69b8b6d309b4
-2026-05-26,6:15 PM,2026,U12 Boys,South Hadley 12U,Agawam 12U,South Hadley 12U,Agawam 12U,,,scheduled,agawam_12u,https://www.cvyl.org/team/225891/games,67f0ecdda19d9e44
-2026-05-26,6:30 PM,2026,U12 Boys,Ellington 12U,RHAM,Ellington 12U,RHAM 12U,,,scheduled,ellington_12u,https://www.cvyl.org/team/225901/games,ac1b767dd08db015
-2026-05-26,6:30 PM,2026,U12 Boys,Wethersfield 12U A,West Springfield 12U,Wethersfield 12U A,West Springfield 12U,,,scheduled,west_springfield_12u,https://www.cvyl.org/team/225921/games,e4dd3e90f364e67f
-2026-05-26,7:30 PM,2026,U12 Boys,Suffield 12U,South Windsor 12U,Suffield 12U,South Windsor 12U,,,scheduled,south_windsor_12u,https://www.cvyl.org/team/225915/games,577e088b85692e74
-2026-05-27,5:30 PM,2026,U12 Boys,Berlin 12U A,Bristol 12U,Berlin 12U A,Bristol 12U,,,scheduled,berlin_12u_a,https://www.cvyl.org/team/225896/games,60e19f4401bc6926
-2026-05-27,5:30 PM,2026,U12 Boys,Minnechaug 12U,Somers 12U White,Minnechaug 12U,Somers 12U White,,,scheduled,minnechaug_12u,https://www.cvyl.org/team/225908/games,92f99e359037b9ab
-2026-05-27,5:30 PM,2026,U12 Boys,Westfield 12U Red,Longmeadow 12U Black,Westfield 12U Red,Longmeadow 12U Black,,,scheduled,longmeadow_12u_black,https://www.cvyl.org/team/225905/games,54d032504b1583cc
-2026-05-27,6:00 PM,2026,U12 Boys,Wolcott 12U,Farmington 12U Black,Wolcott 12U,Farmington 12U Black,,,scheduled,farmington_12u_black,https://www.cvyl.org/team/225902/games,888ca94e565804a6
-2026-05-27,6:15 PM,2026,U12 Boys,Suffield 12U White,West Hartford 12U White,Suffield 12U White,West Hartford 12U White,,,scheduled,suffield_12u_white,https://www.cvyl.org/team/225938/games,7a599c140232c9cd
-2026-05-27,6:30 PM,2026,U12 Boys,Colchester 12U,South Windsor 12U,Colchester 12U,South Windsor 12U,,,scheduled,colchester_12u,https://www.cvyl.org/team/225899/games,1ec6c429c81eb7e0
-2026-05-27,6:30 PM,2026,U12 Boys,Minnechaug,Somers 12U Red,Minnechaug 12U,Somers 12U Red,,,scheduled,somers_12u_red,https://www.cvyl.org/team/225936/games,9005e5f1f7735820
-2026-05-27,6:30 PM,2026,U12 Boys,Minnechaug 12U White,Somers 12U Red,Minnechaug 12U White,Somers 12U Red,,,scheduled,minnechaug_12u_white,https://www.cvyl.org/team/225933/games,bdd762a5a3344bb8
-2026-05-27,6:30 PM,2026,U12 Boys,Vernon 12U,West Hartford 12U Green,Vernon 12U,West Hartford 12U Green,,,scheduled,vernon_12u,https://www.cvyl.org/team/225919/games,3fe7a37c1696d1e8
-2026-05-27,6:30 PM,2026,U12 Boys,Westfield 12U Black,West Springfield 12U,Westfield 12U Black,West Springfield 12U,,,scheduled,west_springfield_12u,https://www.cvyl.org/team/225921/games,48412df1b1ab72d7
-2026-05-28,6:00 PM,2026,U12 Boys,West Hartford 12U Gold,Bristol 12U,West Hartford 12U Gold,Bristol 12U,,,scheduled,bristol_12u,https://www.cvyl.org/team/225897/games,b9f061b2d2b57493
-2026-05-29,6:00 PM,2026,U12 Boys,Agawam 12U,West Springfield 12U,Agawam 12U,West Springfield 12U,,,scheduled,agawam_12u,https://www.cvyl.org/team/225891/games,0ee72e7117017ec3
-2026-05-29,6:00 PM,2026,U12 Boys,Suffield 12U,Simsbury 12U A,Suffield 12U,Simsbury 12U A,,,scheduled,simsbury_12u_a,https://www.cvyl.org/team/225912/games,4082069cd20488cc
-2026-05-29,6:15 PM,2026,U12 Boys,Westfield 12U Black,Berkshires,Westfield 12U Black,Berkshire,,,scheduled,westfield_12u_black,https://www.cvyl.org/team/225922/games,374a00954353bd4c
-2026-05-29,6:30 PM,2026,U12 Boys,Middletown 12U,Meriden 12U,Middletown 12U,Meriden 12U,,,scheduled,meriden_12u,https://www.cvyl.org/team/225906/games,0d826aeaf6c874f4
-2026-05-29,7:00 PM,2026,U12 Boys,Glastonbury 12U Blue,Simsbury 12U Blue,Glastonbury 12U Blue,Simsbury 12U Blue,,,scheduled,glastonbury_12u_blue,https://www.cvyl.org/team/225930/games,b3fdb6bf9cd44059
-2026-05-30,10:00 AM,2026,U12 Boys,Granby 12U,Avon 12U,Granby 12U,Avon 12U,,,scheduled,avon_12u,https://www.cvyl.org/team/225893/games,5ec551d22b2178fc
-2026-05-30,2:00 PM,2026,U12 Boys,Glastonbury 12U White,Wethersfield 12U A,Glastonbury 12U White,Wethersfield 12U A,,,scheduled,glastonbury_12u_white,https://www.cvyl.org/team/225903/games,db5b028be6a71db7
-2026-05-30,4:00 PM,2026,U12 Boys,Glastonbury 12U Blue,Wethersfield 12U B,Glastonbury 12U Blue,Wethersfield 12U B,,,scheduled,glastonbury_12u_blue,https://www.cvyl.org/team/225930/games,64120c42a8abe417
-2026-05-30,6:00 PM,2026,U12 Boys,Southington 12U White,Wolcott 12U,Southington 12U White,Wolcott 12U,,,scheduled,southington_12u_white,https://www.cvyl.org/team/225937/games,080c3d02a7004f7c
-2026-05-31,1:00 PM,2026,U12 Boys,Bristol 12U,West Hartford 12U White,Bristol 12U,West Hartford 12U White,,,scheduled,bristol_12u,https://www.cvyl.org/team/225897/games,31c756a985fe8249
-2026-05-31,3:45 PM,2026,U12 Boys,Avon 12U,Glastonbury 12U White,Avon 12U,Glastonbury 12U White,,,scheduled,avon_12u,https://www.cvyl.org/team/225893/games,8f5c9c1cd663f86b
-2026-05-31,,2026,U12 Boys,Paul Bowers Lacrosse Tournament,Granby 12U,Paul Bowers Lacrosse Tournament,Granby 12U,,,scheduled,granby_12u,https://www.cvyl.org/team/225904/games,3cff39c4a0cf81b3
+2026-05-18,,2026,U12 Boys,Bristol 12U,Berlin 12U A,Bristol 12U,Berlin 12U A,4,3,completed,berlin_12u_a,https://www.cvyl.org/team/225896/games,0e82f91c482e5458
+2026-05-18,,2026,U12 Boys,Ellington 12U,Granby 12U,Ellington 12U,Granby 12U,5,4,completed,ellington_12u,https://www.cvyl.org/team/225901/games,c2a8ea6e8591fcc7
+2026-05-18,,2026,U12 Boys,Longmeadow 12U Black,Westfield 12U Red,Longmeadow 12U Black,Westfield 12U Red,2,14,completed,longmeadow_12u_black,https://www.cvyl.org/team/225905/games,afd65e3d39d5456f
+2026-05-18,,2026,U12 Boys,Minnechaug 12U,Somers 12U White,Minnechaug 12U,Somers 12U White,6,4,completed,minnechaug_12u,https://www.cvyl.org/team/225908/games,77470608a79f921b
+2026-05-18,,2026,U12 Boys,Northampton 12U,East Longmeadow 12U White,Northampton 12U,East Longmeadow 12U White,7,5,completed,northampton_12u,https://www.cvyl.org/team/225910/games,d1f88ba61af11902
+2026-05-18,,2026,U12 Boys,Somers 12U Red,Minnechaug 12U White,Somers 12U Red,Minnechaug 12U White,4,7,completed,minnechaug_12u_white,https://www.cvyl.org/team/225933/games,b14eb54a0b92be7e
+2026-05-18,,2026,U12 Boys,Southington 12U Blue,Glastonbury 12U White,Southington 12U Blue,Glastonbury 12U White,5,14,completed,glastonbury_12u_white,https://www.cvyl.org/team/225903/games,3f2b71d3ae1ad285
+2026-05-18,,2026,U12 Boys,Southington 12U White,Glastonbury 12U Blue,Southington 12U White,Glastonbury 12U Blue,2,1,completed,glastonbury_12u_blue,https://www.cvyl.org/team/225930/games,5f8bcba5e9395cbe
+2026-05-19,,2026,U12 Boys,Belchertown 12U,West Springfield 12U,Belchertown 12U,West Springfield 12U,5,9,completed,belchertown_12u,https://www.cvyl.org/team/225894/games,ce1e75996e816803
+2026-05-19,,2026,U12 Boys,Newington 12U,Meriden 12U,Newington 12U,Meriden 12U,5,4,completed,meriden_12u,https://www.cvyl.org/team/225906/games,da62ef4bbd53ebb4
+2026-05-19,,2026,U12 Boys,South Hadley 12U,Longmeadow 12U Black,South Hadley 12U,Longmeadow 12U Black,2,19,completed,longmeadow_12u_black,https://www.cvyl.org/team/225905/games,0dcb55f339a82c42
+2026-05-19,,2026,U12 Boys,Suffield 12U,Agawam 12U,Suffield 12U,Agawam 12U,13,1,completed,agawam_12u,https://www.cvyl.org/team/225891/games,20eace3e1446ea27
+2026-05-19,,2026,U12 Boys,Suffield 12U White,Wethersfield 12U B,Suffield 12U White,Wethersfield 12U B,9,5,completed,suffield_12u_white,https://www.cvyl.org/team/225938/games,bed838bcc1825984
+2026-05-19,,2026,U12 Boys,Wolcott 12U,Bristol 12U,Wolcott 12U,Bristol 12U,6,4,completed,bristol_12u,https://www.cvyl.org/team/225897/games,9ee5f8dd70c6b42d
+2026-05-20,,2026,U12 Boys,Belchertown 12U,East Longmeadow 12U A,Belchertown 12U,East Longmeadow 12U A,9,5,completed,belchertown_12u,https://www.cvyl.org/team/225894/games,acaf257570463fa6
+2026-05-20,,2026,U12 Boys,Ellington 12U,Simsbury 12U A,Ellington 12U,Simsbury 12U A,9,2,completed,ellington_12u,https://www.cvyl.org/team/225901/games,e8ef011ea16d7756
+2026-05-20,,2026,U12 Boys,Simsbury 12U Blue,Glastonbury 12U Blue,Simsbury 12U Blue,Glastonbury 12U Blue,5,4,completed,glastonbury_12u_blue,https://www.cvyl.org/team/225930/games,a1f42836adcae93c
+2026-05-20,,2026,U12 Boys,South Windsor 12U,West Hartford 12U Green,South Windsor 12U,West Hartford 12U Green,8,5,completed,south_windsor_12u,https://www.cvyl.org/team/225915/games,3de5b91442109722
+2026-05-20,,2026,U12 Boys,Vernon 12U,Tolland 12U,Vernon 12U,Tolland 12U,11,2,completed,tolland_12u,https://www.cvyl.org/team/225918/games,50831502a7ebea63
+2026-05-20,,2026,U12 Boys,Westfield 12U Red,South Hadley 12U,Westfield 12U Red,South Hadley 12U,19,1,completed,south_hadley_12u,https://www.cvyl.org/team/225914/games,eb3c69fde4c43223
+2026-05-21,,2026,U12 Boys,Colchester 12U,Tolland 12U,Colchester 12U,Tolland 12U,11,5,completed,colchester_12u,https://www.cvyl.org/team/225899/games,21d375b689cd204b
+2026-05-21,,2026,U12 Boys,Meriden 12U,Farmington 12U Red,Meriden 12U,Farmington 12U Red,8,3,completed,meriden_12u,https://www.cvyl.org/team/225906/games,6adc9a26ef891e76
+2026-05-21,,2026,U12 Boys,Northampton 12U,West Springfield 12U,Northampton 12U,West Springfield 12U,3,9,completed,northampton_12u,https://www.cvyl.org/team/225910/games,9606d49eff6021d6
+2026-05-21,,2026,U12 Boys,Suffield 12U White,Westfield 12U Black,Suffield 12U White,Westfield 12U Black,6,4,completed,westfield_12u_black,https://www.cvyl.org/team/225922/games,b75a8ac3dc852d68
+2026-05-21,,2026,U12 Boys,West Hartford 12U Gold,Longmeadow 12U Black,West Hartford 12U Gold,Longmeadow 12U Black,12,2,completed,longmeadow_12u_black,https://www.cvyl.org/team/225905/games,b9a485e0382a31aa
+2026-05-22,,2026,U12 Boys,Farmington 12U Red,West Hartford 12U White,Farmington 12U Red,West Hartford 12U White,5,5,completed,farmington_12u_red,https://www.cvyl.org/team/225929/games,a74c2826167e0194
+2026-05-22,,2026,U12 Boys,Simsbury 12U A,Westfield 12U Red,Simsbury 12U A,Westfield 12U Red,1,12,completed,simsbury_12u_a,https://www.cvyl.org/team/225912/games,79c7b87ecf60a960
+2026-05-22,,2026,U12 Boys,Somers 12U Red,East Longmeadow 12U White,Somers 12U Red,East Longmeadow 12U White,8,4,completed,east_longmeadow_12u_white,https://www.cvyl.org/team/225928/games,89d713f2741956e6
+2026-05-22,,2026,U12 Boys,Southington 12U Blue,Wethersfield 12U A,Southington 12U Blue,Wethersfield 12U A,5,8,completed,southington_12u_blue,https://www.cvyl.org/team/225916/games,79ce7dd9652f2a71
+2026-05-22,,2026,U12 Boys,Southington 12U White,Wethersfield 12U B,Southington 12U White,Wethersfield 12U B,0,8,completed,southington_12u_white,https://www.cvyl.org/team/225937/games,d0bcbcda24a62f38
+2026-05-22,,2026,U12 Boys,Suffield 12U,Burlington 12U,Suffield 12U,Burlington 12U,16,5,completed,burlington_12u,https://www.cvyl.org/team/225898/games,2d01965d61596237
+2026-05-23,,2026,U12 Boys,Colchester 12U,Vernon 12U,Colchester 12U,Vernon 12U,2,4,completed,colchester_12u,https://www.cvyl.org/team/225899/games,30f8bee44d916651
+2026-05-23,,2026,U12 Boys,Glastonbury 12U White,West Hartford 12U Gold,Glastonbury 12U White,West Hartford 12U Gold,9,10,completed,glastonbury_12u_white,https://www.cvyl.org/team/225903/games,df917357811ec750
+2026-05-23,,2026,U12 Boys,Meriden 12U,Berlin 12U A,Meriden 12U,Berlin 12U A,2,4,completed,berlin_12u_a,https://www.cvyl.org/team/225896/games,b71012a8f2005021
+2026-05-23,,2026,U12 Boys,Newington 12U,RHAM 12U,Newington 12U,RHAM 12U,1,7,completed,newington_12u,https://www.cvyl.org/team/225909/games,0c8e646897669a99
+2026-05-24,,2026,U12 Boys,East Longmeadow 12U A,Northampton 12U,East Longmeadow 12U A,Northampton 12U,13,1,completed,east_longmeadow_12u_a,https://www.cvyl.org/team/225900/games,bbce44e6830d4adf
+2026-05-26,,2026,U12 Boys,Ellington 12U,RHAM,Ellington 12U,RHAM 12U,4,8,completed,ellington_12u,https://www.cvyl.org/team/225901/games,b38a471d6af49ad3
+2026-05-26,,2026,U12 Boys,Northampton 12U,Belchertown 12U,Northampton 12U,Belchertown 12U,3,5,completed,belchertown_12u,https://www.cvyl.org/team/225894/games,bc8501355ba5f0b6
+2026-05-26,,2026,U12 Boys,South Hadley 12U,Agawam 12U,South Hadley 12U,Agawam 12U,3,12,completed,agawam_12u,https://www.cvyl.org/team/225891/games,c3eec51eb7b883cd
+2026-05-26,,2026,U12 Boys,Suffield 12U,South Windsor 12U,Suffield 12U,South Windsor 12U,14,0,completed,south_windsor_12u,https://www.cvyl.org/team/225915/games,0dd08f94ada5a11c
+2026-05-26,,2026,U12 Boys,Suffield 12U White,Somers 12U Red,Suffield 12U White,Somers 12U Red,4,3,completed,somers_12u_red,https://www.cvyl.org/team/225936/games,4bafc0a9d761b2e9
+2026-05-26,,2026,U12 Boys,Wethersfield 12U A,West Springfield 12U,Wethersfield 12U A,West Springfield 12U,4,7,completed,west_springfield_12u,https://www.cvyl.org/team/225921/games,f434f8376b6f63d4
+2026-05-27,,2026,U12 Boys,Berlin 12U A,Bristol 12U,Berlin 12U A,Bristol 12U,5,4,completed,berlin_12u_a,https://www.cvyl.org/team/225896/games,1534b81bf5d3499d
+2026-05-27,,2026,U12 Boys,Colchester 12U,South Windsor 12U,Colchester 12U,South Windsor 12U,4,12,completed,colchester_12u,https://www.cvyl.org/team/225899/games,d95d2d61b021ea9c
+2026-05-27,,2026,U12 Boys,Minnechaug 12U,Somers 12U White,Minnechaug 12U,Somers 12U White,11,5,completed,minnechaug_12u,https://www.cvyl.org/team/225908/games,4341f1a47fa3d63c
+2026-05-27,,2026,U12 Boys,Minnechaug 12U White,Somers 12U Red,Minnechaug 12U White,Somers 12U Red,6,1,completed,minnechaug_12u_white,https://www.cvyl.org/team/225933/games,f8811cba6e1e5ecc
+2026-05-27,,2026,U12 Boys,Suffield 12U White,West Hartford 12U White,Suffield 12U White,West Hartford 12U White,7,0,completed,suffield_12u_white,https://www.cvyl.org/team/225938/games,a90de6e88f2a9b16
+2026-05-27,,2026,U12 Boys,Vernon 12U,West Hartford 12U Green,Vernon 12U,West Hartford 12U Green,3,4,completed,vernon_12u,https://www.cvyl.org/team/225919/games,8cf4eff057a6e24d
+2026-05-27,,2026,U12 Boys,Westfield 12U Black,West Springfield,Westfield 12U Black,West Springfield 12U,4,3,completed,westfield_12u_black,https://www.cvyl.org/team/225922/games,d5bdf7380683a6f7
+2026-05-27,,2026,U12 Boys,Westfield 12U Red,Longmeadow 12U Black,Westfield 12U Red,Longmeadow 12U Black,14,1,completed,longmeadow_12u_black,https://www.cvyl.org/team/225905/games,da018ceaebff5112
+2026-05-27,,2026,U12 Boys,Wolcott 12U,Farmington 12U Black,Wolcott 12U,Farmington 12U Black,14,5,completed,farmington_12u_black,https://www.cvyl.org/team/225902/games,9f02dcff5b39060c
+2026-05-28,,2026,U12 Boys,Longmeadow 12U Black,Agawam 12U,Longmeadow 12U Black,Agawam 12U,8,7,completed,agawam_12u,https://www.cvyl.org/team/225891/games,d1e69fc46fb07798
+2026-05-28,,2026,U12 Boys,West Hartford 12U Gold,Bristol 12U,West Hartford 12U Gold,Bristol 12U,12,0,completed,bristol_12u,https://www.cvyl.org/team/225897/games,bebe3111f551a656
+2026-05-29,,2026,U12 Boys,Glastonbury 12U Blue,Simsbury 12U Blue,Glastonbury 12U Blue,Simsbury 12U Blue,9,2,completed,glastonbury_12u_blue,https://www.cvyl.org/team/225930/games,fa9658394902cf3e
+2026-05-29,,2026,U12 Boys,Middletown 12U,Meriden 12U,Middletown 12U,Meriden 12U,2,7,completed,meriden_12u,https://www.cvyl.org/team/225906/games,c04cc88ac9ae1194
+2026-05-29,,2026,U12 Boys,Suffield 12U,Simsbury 12U A,Suffield 12U,Simsbury 12U A,14,3,completed,simsbury_12u_a,https://www.cvyl.org/team/225912/games,fa4d4716028e1298
+2026-05-30,,2026,U12 Boys,Granby 12U,Avon 12U,Granby 12U,Avon 12U,3,2,completed,avon_12u,https://www.cvyl.org/team/225893/games,034763b5f73b89fc
+2026-05-30,,2026,U12 Boys,Southington 12U White,Wolcott 12U,Southington 12U White,Wolcott 12U,1,10,completed,wolcott_12u,https://www.cvyl.org/team/225925/games,e75303bf51bc1f0f
+2026-05-31,,2026,U12 Boys,Bristol 12U,West Hartford 12U White,Bristol 12U,West Hartford 12U White,6,3,completed,bristol_12u,https://www.cvyl.org/team/225897/games,069ad8df63b428be

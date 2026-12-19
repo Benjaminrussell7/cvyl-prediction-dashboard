@@ -1,0 +1,484 @@
+production_game_id,game_date,source_url,verified_source_team,observed_opponent,observed_team_score,observed_opponent_score,production_status,stage,disposition,reason,recovered_game_id
+854cb0a420e3e87e,2026-04-04,https://www.cvyl.org/team/225906/games,Meriden 12U,Burlington 12U,2,9,completed,regular_season,accepted,Official final score,d05ea47d15eae67c
+b9eb8fd793ea9472,2026-04-04,https://www.cvyl.org/team/225898/games,Burlington 12U,Meriden 12U,9,2,completed,regular_season,accepted,Official final score,d05ea47d15eae67c
+4151a96de41b9e06,2026-04-06,https://www.cvyl.org/team/225902/games,Farmington 12U Black,Burlington 12U,4,13,completed,regular_season,accepted,Official final score,fd822da19e9acc3e
+1a4c5eeb8d2b43c1,2026-04-06,https://www.cvyl.org/team/225898/games,Burlington 12U,Farmington 12U Black,13,4,completed,regular_season,accepted,Official final score,fd822da19e9acc3e
+ba0b3e32aed538e5,2026-04-09,https://www.cvyl.org/team/225920/games,West Hartford 12U Gold,Ellington 12U,15,2,completed,regular_season,accepted,Official final score,ad6481562c9661d8
+8eff7c54188d90c9,2026-04-09,https://www.cvyl.org/team/225938/games,Suffield 12U White,Westfield 12U Black,4,2,completed,regular_season,accepted,"Scores agree; official venues conflict, retained archived orientation",3e3ed7e49b8e8a61
+f39f8d39b2a31436,2026-04-09,https://www.cvyl.org/team/225922/games,Westfield 12U Black,Suffield 12U White,2,4,completed,regular_season,accepted,"Scores agree; official venues conflict, retained archived orientation",3e3ed7e49b8e8a61
+729e4a2ff513fa40,2026-04-09,https://www.cvyl.org/team/225901/games,Ellington 12U,West Hartford 12U Gold,2,15,completed,regular_season,accepted,Official final score,ad6481562c9661d8
+36c329bf225a8a70,2026-04-10,https://www.cvyl.org/team/225900/games,East Longmeadow 12U A,Westfield 12U Red,0,14,completed,regular_season,accepted,Official final score,8a401abd81bd6384
+c5f90e5b1e1540af,2026-04-10,https://www.cvyl.org/team/225923/games,Westfield 12U Red,East Longmeadow 12U A,14,0,completed,regular_season,accepted,Official final score,8a401abd81bd6384
+773d1a4ca4c750bb,2026-04-11,https://www.cvyl.org/team/225906/games,Meriden 12U,Newington 12U,2,4,completed,regular_season,accepted,Official final score,df4edf5d3e859650
+38aa5ac5697f129e,2026-04-11,https://www.cvyl.org/team/225908/games,Minnechaug 12U,South Hadley 12U,20,3,completed,regular_season,accepted,Official final score,4ddca04c0f49d47c
+540d2d8f0c3cf8cb,2026-04-11,https://www.cvyl.org/team/225933/games,Minnechaug 12U White,Westfield 12U Black,5,5,completed,regular_season,accepted,Official final score,39cd61ca8b599f04
+34c5af1157c3fd13,2026-04-11,https://www.cvyl.org/team/225909/games,Newington 12U,Meriden 12U,4,2,completed,regular_season,accepted,Official final score,df4edf5d3e859650
+5f32622b84b09838,2026-04-11,https://www.cvyl.org/team/225914/games,South Hadley 12U,Minnechaug 12U,3,20,completed,regular_season,accepted,Official final score,4ddca04c0f49d47c
+1602d8344539e8a3,2026-04-11,https://www.cvyl.org/team/225922/games,Westfield 12U Black,Minnechaug 12U White,5,5,completed,regular_season,accepted,Official final score,39cd61ca8b599f04
+52ef78622739b7a7,2026-04-12,https://www.cvyl.org/team/225928/games,East Longmeadow 12U White,Northampton 12U,10,6,completed,regular_season,accepted,Official final score,c1369fec51ccde34
+5ee6b94c1912f763,2026-04-12,https://www.cvyl.org/team/225910/games,Northampton 12U,East Longmeadow 12U White,6,10,completed,regular_season,accepted,Official final score,c1369fec51ccde34
+d0cbb5c84e669106,2026-04-13,https://www.cvyl.org/team/225908/games,Minnechaug 12U,Westfield 12U Red,2,6,completed,regular_season,accepted,Official final score,07d8018206c7ea62
+bda7a40de134d301,2026-04-13,https://www.cvyl.org/team/225923/games,Westfield 12U Red,Minnechaug 12U,6,2,completed,regular_season,accepted,Official final score,07d8018206c7ea62
+58740d76179979fc,2026-04-14,https://www.cvyl.org/team/225914/games,South Hadley 12U,East Longmeadow 12U A,6,11,completed,regular_season,accepted,Official final score,d479799de2f2eb4f
+7c487185eddaa50e,2026-04-14,https://www.cvyl.org/team/225900/games,East Longmeadow 12U A,South Hadley 12U,11,6,completed,regular_season,accepted,Official final score,d479799de2f2eb4f
+42e31f30a58f246f,2026-04-15,https://www.cvyl.org/team/225923/games,Westfield 12U Red,Agawam 12U,10,3,completed,regular_season,accepted,Official final score,7664ba11c25d5d22
+c7729aa8d5238fc4,2026-04-15,https://www.cvyl.org/team/225910/games,Northampton 12U,Westfield 12U Black,5,8,completed,regular_season,accepted,Official final score,1194c38d2f96ffd0
+2ec2b47ed2187cdf,2026-04-15,https://www.cvyl.org/team/225891/games,Agawam 12U,Westfield 12U Red,3,10,completed,regular_season,accepted,Official final score,7664ba11c25d5d22
+172087de9d23ab6e,2026-04-15,https://www.cvyl.org/team/225909/games,Newington 12U,Wolcott 12U,4,9,completed,regular_season,accepted,Official final score,f7e6b3881ea21f53
+7d9f576570a7f3f7,2026-04-15,https://www.cvyl.org/team/225913/games,Somers 12U White,Granby,7,1,completed,regular_season,quarantined,Conflicting score reports; no verified result selected,
+3f91756fb0e9ceef,2026-04-15,https://www.cvyl.org/team/225925/games,Wolcott 12U,Newington 12U,9,4,completed,regular_season,accepted,Official final score,f7e6b3881ea21f53
+6b430695a3a2d201,2026-04-15,https://www.cvyl.org/team/225922/games,Westfield 12U Black,Northampton 12U,8,5,completed,regular_season,accepted,Official final score,1194c38d2f96ffd0
+f821152d4a7d3066,2026-04-15,https://www.cvyl.org/team/225904/games,Granby 12U,Somers Juniors,1,8,completed,regular_season,quarantined,Conflicting score reports; no verified result selected,
+6e1e022892b1b5e6,2026-04-16,https://www.cvyl.org/team/225916/games,Southington 12U Blue,Bristol 12U,14,1,completed,regular_season,accepted,Official final score,492b8ebbbdb273b9
+362d6eb16fd2c3b9,2026-04-16,https://www.cvyl.org/team/225910/games,Northampton 12U,East Longmeadow 12U A,7,10,completed,regular_season,accepted,Official final score,ffa588bc897c3391
+608404c5544321c3,2026-04-16,https://www.cvyl.org/team/225900/games,East Longmeadow 12U A,Northampton 12U,10,7,completed,regular_season,accepted,Official final score,ffa588bc897c3391
+ec637184f11d203b,2026-04-16,https://www.cvyl.org/team/225897/games,Bristol 12U,Southington 12U Blue,1,14,completed,regular_season,accepted,Official final score,492b8ebbbdb273b9
+c6bb155bee0be338,2026-04-17,https://www.cvyl.org/team/225908/games,Minnechaug 12U,Agawam 12U,11,2,completed,regular_season,accepted,Official final score,3edbbdb8add73e9f
+372ce7c402f73233,2026-04-17,https://www.cvyl.org/team/225933/games,Minnechaug 12U White,Belchertown 12U,8,3,completed,regular_season,accepted,Official final score,d4c08072b854220f
+e5a6bc6a79dfa164,2026-04-17,https://www.cvyl.org/team/225891/games,Agawam 12U,Minnechaug 12U,2,11,completed,regular_season,accepted,Official final score,3edbbdb8add73e9f
+b92cf45e6bb281f6,2026-04-17,https://www.cvyl.org/team/225936/games,Somers 12U Red,Westfield 12U Black,3,4,completed,regular_season,accepted,Official final score,c89d9b40be5b0a5d
+ce0e51b4c82f9d2f,2026-04-17,https://www.cvyl.org/team/225894/games,Belchertown 12U,Minnechaug 12U White,3,8,completed,regular_season,accepted,Official final score,d4c08072b854220f
+0e50ca430ed8c0bb,2026-04-17,https://www.cvyl.org/team/225922/games,Westfield 12U Black,Somers 12U Red,4,3,completed,regular_season,accepted,Official final score,c89d9b40be5b0a5d
+f00e7622dcb450c8,2026-04-18,https://www.cvyl.org/team/225906/games,Meriden 12U,Wolcott 12U,3,6,completed,regular_season,accepted,Official final score,c40f5ae40ba864be
+d3f7f8200927d90c,2026-04-18,https://www.cvyl.org/team/225925/games,Wolcott 12U,Meriden 12U,6,3,completed,regular_season,accepted,Official final score,c40f5ae40ba864be
+51cb1b6a16077c16,2026-04-19,https://www.cvyl.org/team/225907/games,Middletown 12U,Bristol 12U,0,1,completed,regular_season,accepted,Official final score,f030d15991323a10
+954ea13285e14129,2026-04-19,https://www.cvyl.org/team/225935/games,Simsbury 12U Blue,Somers 12U Red,4,5,completed,regular_season,accepted,Official final score,966a774eec8e8383
+788c5b36a285a6f0,2026-04-19,https://www.cvyl.org/team/225897/games,Bristol 12U,Middletown 12U,1,0,completed,regular_season,accepted,Official final score,f030d15991323a10
+ebd50b96acfcd536,2026-04-19,https://www.cvyl.org/team/225936/games,Somers 12U Red,Simsbury 12U Blue,5,4,completed,regular_season,accepted,Official final score,966a774eec8e8383
+cb71933c6e72bcec,2026-04-20,https://www.cvyl.org/team/225917/games,Suffield 12U,Somers 12U White,13,0,completed,regular_season,accepted,Official final score,a0f0cf8d6b4e03f0
+5305622defff6c20,2026-04-20,https://www.cvyl.org/team/225915/games,South Windsor 12U,Southington 12U Blue,7,6,completed,regular_season,accepted,Official final score,946e2fa1a5112684
+82a5ff26c55cfe6c,2026-04-20,https://www.cvyl.org/team/225916/games,Southington 12U Blue,South Windsor 12U,6,7,completed,regular_season,accepted,Official final score,946e2fa1a5112684
+1332e78837015747,2026-04-20,https://www.cvyl.org/team/225913/games,Somers 12U White,Suffield 12U,0,13,completed,regular_season,accepted,Official final score,a0f0cf8d6b4e03f0
+47ac37a8843ccf36,2026-04-21,https://www.cvyl.org/team/225938/games,Suffield 12U White,East Longmeadow 12U White,9,3,completed,regular_season,accepted,Official final score,11f1b5cfb0db3078
+25153c51b785cbbb,2026-04-21,https://www.cvyl.org/team/225943/games,Wethersfield 12U B,Simsbury 12U Blue,6,4,completed,regular_season,accepted,Official final score,5204869c10f67268
+69e8bf9de794a958,2026-04-21,https://www.cvyl.org/team/225936/games,Somers 12U Red,West Springfield,3,4,completed,regular_season,accepted,Official final score,63f0fbf7d9b56b7b
+7736c96fcd703c4d,2026-04-21,https://www.cvyl.org/team/225928/games,East Longmeadow 12U White,Suffield 12U White,3,9,completed,regular_season,accepted,Official final score,11f1b5cfb0db3078
+6524b1e0579aa42d,2026-04-21,https://www.cvyl.org/team/225935/games,Simsbury 12U Blue,Wethersfield 12U B,4,6,completed,regular_season,accepted,Official final score,5204869c10f67268
+5c211eb83d0befc8,2026-04-22,https://www.cvyl.org/team/225939/games,West Hartford 12U Green,Farmington 12U Red,7,0,completed,regular_season,accepted,Official final score,02e00e81d2aab8fb
+df1810c987b55a87,2026-04-22,https://www.cvyl.org/team/225904/games,Granby 12U,Newington 12U,7,1,completed,regular_season,accepted,Official final score,53ce0a58eed0cce1
+ad6f3cf22ac05e18,2026-04-22,https://www.cvyl.org/team/225915/games,South Windsor 12U,Suffield 12U,1,12,completed,regular_season,accepted,Official final score,1fb8d605946b98dd
+474c49190e5856bd,2026-04-22,https://www.cvyl.org/team/225911/games,RHAM 12U,Vernon 12U,10,2,completed,regular_season,accepted,Official final score,5814dd3acdfc68dd
+e7bf1f825cc3bfdc,2026-04-22,https://www.cvyl.org/team/225930/games,Glastonbury 12U Blue,West Hartford 12U White,6,2,completed,regular_season,accepted,Official final score,35f7da165561fb63
+d047cf94f598c393,2026-04-22,https://www.cvyl.org/team/225916/games,Southington 12U Blue,Wolcott 12U,9,3,completed,regular_season,accepted,Official final score,c015fc060c5fdc98
+f1a3f1d86f407361,2026-04-22,https://www.cvyl.org/team/225940/games,West Hartford 12U White,Glastonbury 12U Blue,2,6,completed,regular_season,accepted,Official final score,35f7da165561fb63
+6ba833ad530b3d8d,2026-04-22,https://www.cvyl.org/team/225919/games,Vernon 12U,RHAM 12U,2,10,completed,regular_season,accepted,Official final score,5814dd3acdfc68dd
+f855a6a4a17b66cf,2026-04-22,https://www.cvyl.org/team/225917/games,Suffield 12U,South Windsor 12U,12,1,completed,regular_season,accepted,Official final score,1fb8d605946b98dd
+51db3be9e2e6b22f,2026-04-22,https://www.cvyl.org/team/225925/games,Wolcott 12U,Southington 12U Blue,3,9,completed,regular_season,accepted,Official final score,c015fc060c5fdc98
+68fbcf66d7b120ad,2026-04-22,https://www.cvyl.org/team/225929/games,Farmington 12U Red,West Hartford 12U Green,0,7,completed,regular_season,accepted,Official final score,02e00e81d2aab8fb
+d1cb6d2833d694cf,2026-04-23,https://www.cvyl.org/team/225917/games,Suffield 12U,Ellington 12U,14,0,completed,regular_season,accepted,Official final score,725324c21d412671
+f5cad7308dbba4a2,2026-04-23,https://www.cvyl.org/team/225920/games,West Hartford 12U Gold,Farmington 12U Black,16,0,completed,regular_season,accepted,Official final score,3651cbf6a3ac00f4
+16fd11ae9cfb3461,2026-04-23,https://www.cvyl.org/team/225901/games,Ellington 12U,Suffield 12U,0,14,completed,regular_season,accepted,Official final score,725324c21d412671
+0da91d456ea3f936,2026-04-23,https://www.cvyl.org/team/225902/games,Farmington 12U Black,West Hartford 12U Gold,0,16,completed,regular_season,accepted,Official final score,3651cbf6a3ac00f4
+381752ac51671dc0,2026-04-24,https://www.cvyl.org/team/225925/games,Wolcott 12U,Berlin 12U A,4,2,completed,regular_season,accepted,Official final score,bb5e79aa53ad144c
+2397240b2a85900b,2026-04-24,https://www.cvyl.org/team/225907/games,Middletown 12U,Colchester 12U,2,4,completed,regular_season,accepted,Official final score,e5fe74c3450b96be
+1ab4c600a6ec71ac,2026-04-24,https://www.cvyl.org/team/225937/games,Southington 12U White,Bristol 12U,2,7,completed,regular_season,accepted,Official final score,c09881889401d47d
+7475f9d1d0db638b,2026-04-24,https://www.cvyl.org/team/225899/games,Colchester 12U,Middletown 12U,4,2,completed,regular_season,accepted,Official final score,e5fe74c3450b96be
+133573704b969964,2026-04-24,https://www.cvyl.org/team/225912/games,Simsbury 12U A,Wethersfield 12U A,9,11,completed,regular_season,accepted,Official final score,b9f6da52361d9b5e
+393c69edbece1ade,2026-04-24,https://www.cvyl.org/team/225896/games,Berlin 12U A,Wolcott 12U,2,4,completed,regular_season,accepted,Official final score,bb5e79aa53ad144c
+6ceb06b7607eee26,2026-04-24,https://www.cvyl.org/team/225924/games,Wethersfield 12U A,Simsbury 12U A,11,9,completed,regular_season,accepted,Official final score,b9f6da52361d9b5e
+1f7c914ea1d90df6,2026-04-24,https://www.cvyl.org/team/225897/games,Bristol 12U,Southington 12U White,7,2,completed,regular_season,accepted,Official final score,c09881889401d47d
+f954d75740877c34,2026-04-25,https://www.cvyl.org/team/225916/games,Southington 12U Blue,Avon 12U,3,8,completed,regular_season,accepted,Official final score,891dd55ea3c8ae28
+83d9947254e82c62,2026-04-25,https://www.cvyl.org/team/225940/games,West Hartford 12U White,Avon 12U B,1,4,completed,regular_season,accepted,Official final score,2c16475e59ca2df5
+f078c9d87ef0a804,2026-04-25,https://www.cvyl.org/team/225919/games,Vernon 12U,Ellington 12U,5,7,completed,regular_season,accepted,Official final score; used exact-name reports over conflicting shorthand venue,616512d7fe4b14aa
+1e5f270c6d498aef,2026-04-25,https://www.cvyl.org/team/225922/games,Westfield 12U Black,Minnechaug 12U White,2,9,completed,regular_season,accepted,Official final score,3bf2d41b33a33585
+838de0821326515d,2026-04-25,https://www.cvyl.org/team/225920/games,West Hartford 12U Gold,Newington 12U,17,1,completed,regular_season,accepted,Official final score,91bb3d8d88b59b33
+9541dfa02af1b28d,2026-04-25,https://www.cvyl.org/team/225938/games,Suffield 12U White,Simsbury 12U Blue,6,3,completed,regular_season,accepted,Official final score,e41c1bef3e9002e6
+f70dc207bd2e269d,2026-04-25,https://www.cvyl.org/team/225893/games,Avon 12U,Southington 12U Blue,8,3,completed,regular_season,accepted,Official final score,891dd55ea3c8ae28
+825beccb6712c484,2026-04-25,https://www.cvyl.org/team/225904/games,Granby 12U,Suffield Juniors 1 Blue,0,13,completed,regular_season,excluded,Opponent not confirmed as one of the 47 configured U12 teams,
+6648fb04f0447740,2026-04-25,https://www.cvyl.org/team/225901/games,Ellington 12U,Vernon,7,5,completed,regular_season,accepted,Official final score; used exact-name reports over conflicting shorthand venue,616512d7fe4b14aa
+b457480f351df8db,2026-04-25,https://www.cvyl.org/team/225869/games,Avon 12U B,West Hartford 12U White,4,1,completed,regular_season,accepted,Official final score,2c16475e59ca2df5
+de94ff18146e8f6d,2026-04-25,https://www.cvyl.org/team/225935/games,Simsbury 12U Blue,Suffield 12U White,3,6,completed,regular_season,accepted,Official final score,e41c1bef3e9002e6
+c22adc06944f3384,2026-04-25,https://www.cvyl.org/team/225909/games,Newington 12U,West Hartford 12U Gold,1,17,completed,regular_season,accepted,Official final score,91bb3d8d88b59b33
+4bb4ddedc35c9847,2026-04-25,https://www.cvyl.org/team/225933/games,Minnechaug 12U White,Westfield 12U Black,9,2,completed,regular_season,accepted,Official final score,3bf2d41b33a33585
+7848a45f0e7eec10,2026-04-26,https://www.cvyl.org/team/225920/games,West Hartford 12U Gold,Avon 12U,8,5,completed,regular_season,accepted,Official final score,42f096cf25d21849
+5cda15f6cc026608,2026-04-26,https://www.cvyl.org/team/225939/games,West Hartford 12U Green,Avon 12U B,5,4,completed,regular_season,accepted,Official final score,1e090b21cb3dc379
+2fdcce3efd6ffac1,2026-04-26,https://www.cvyl.org/team/225943/games,Wethersfield 12U B,Glastonbury 12U Blue,6,1,completed,regular_season,accepted,Official final score,c815a379a792b9e3
+7645fad7b987c7c4,2026-04-26,https://www.cvyl.org/team/225924/games,Wethersfield 12U A,Glastonbury 12U White,9,8,completed,regular_season,accepted,Official final score,79234c725f75b9a8
+69fc1506845a49ab,2026-04-26,https://www.cvyl.org/team/225913/games,Somers 12U White,Simsbury 12U A,20,5,completed,regular_season,accepted,Official final score,072bfa5e327b2480
+1e8bb174812111c1,2026-04-26,https://www.cvyl.org/team/225929/games,Farmington 12U Red,Simsbury 12U Blue,8,1,completed,regular_season,accepted,Official final score,54c2dffcc1d63ff4
+1c27a605f29bb726,2026-04-26,https://www.cvyl.org/team/225908/games,Minnechaug 12U,Suffield 12U,6,7,completed,regular_season,accepted,Official final score,95fea15e499542c7
+8632a9e427eba57f,2026-04-26,https://www.cvyl.org/team/225933/games,Minnechaug 12U White,Suffield 12U White,4,2,completed,regular_season,accepted,Official final score,b3740402c9666a1a
+a4b915b854404f6c,2026-04-26,https://www.cvyl.org/team/225911/games,RHAM 12U,Tolland 12U,11,1,completed,regular_season,accepted,Official final score,771b4767d7a54ca4
+cd68bd0d0d18ffcf,2026-04-26,https://www.cvyl.org/team/225893/games,Avon 12U,West Hartford 12U Gold,5,8,completed,regular_season,accepted,Official final score,42f096cf25d21849
+5d13bbde8362ab40,2026-04-26,https://www.cvyl.org/team/225869/games,Avon 12U B,West Hartford 12U Green,4,5,completed,regular_season,accepted,Official final score,1e090b21cb3dc379
+d43de549f257cb30,2026-04-26,https://www.cvyl.org/team/225935/games,Simsbury 12U Blue,Farmington 12U Red,1,8,completed,regular_season,accepted,Official final score,54c2dffcc1d63ff4
+e8fa8636180259c4,2026-04-26,https://www.cvyl.org/team/225917/games,Suffield 12U,Minnechaug 12U,7,6,completed,regular_season,accepted,Official final score,95fea15e499542c7
+800374f3f650fabe,2026-04-26,https://www.cvyl.org/team/225938/games,Suffield 12U White,Minnechaug 12U White,2,4,completed,regular_season,accepted,Official final score,b3740402c9666a1a
+fd741bebc2f3f7a3,2026-04-26,https://www.cvyl.org/team/225918/games,Tolland 12U,RHAM 12U,1,11,completed,regular_season,accepted,Official final score,771b4767d7a54ca4
+0c59e53e5d0bf7d9,2026-04-26,https://www.cvyl.org/team/225912/games,Simsbury 12U A,Somers 12U White,5,20,completed,regular_season,accepted,Official final score,072bfa5e327b2480
+28e90486c992c021,2026-04-26,https://www.cvyl.org/team/225903/games,Glastonbury 12U White,Wethersfield 12U A,8,9,completed,regular_season,accepted,Official final score,79234c725f75b9a8
+263cd8599520fc99,2026-04-26,https://www.cvyl.org/team/225930/games,Glastonbury 12U Blue,Wethersfield 12U B,1,6,completed,regular_season,accepted,Official final score,c815a379a792b9e3
+537718b8a0fedf98,2026-04-27,https://www.cvyl.org/team/225922/games,Westfield 12U Black,East Longmeadow 12U White,8,8,completed,regular_season,accepted,Official final score,6492fbf7bb2df32d
+9ff0ef5bd9fc1fea,2026-04-27,https://www.cvyl.org/team/225908/games,Minnechaug 12U,Longmeadow 12U Black,11,2,completed,regular_season,accepted,Official final score,2589d952bb384ca7
+e8c5d5cd477ab377,2026-04-27,https://www.cvyl.org/team/225897/games,Bristol 12U,Newington,1,0,completed,regular_season,accepted,Official final score,8f9432596e3c38a9
+036f35fbaa29ecec,2026-04-27,https://www.cvyl.org/team/225902/games,Farmington 12U Black,Simsbury 12U A,13,9,completed,regular_season,accepted,Official final score,69988470e0ef2a00
+6ec0ea11cd570bba,2026-04-27,https://www.cvyl.org/team/225937/games,Southington 12U White,West Hartford 12U White,7,1,completed,regular_season,accepted,Official final score,e260cfafeb9a0887
+b75e53cb9628aee7,2026-04-27,https://www.cvyl.org/team/225912/games,Simsbury 12U A,Farmington 12U Black,9,13,completed,regular_season,accepted,Official final score,69988470e0ef2a00
+7bd40d5a40b8df2f,2026-04-27,https://www.cvyl.org/team/225905/games,Longmeadow 12U Black,Minnechaug 12U,2,11,completed,regular_season,accepted,Official final score,2589d952bb384ca7
+45c64dbfd143eef6,2026-04-27,https://www.cvyl.org/team/225940/games,West Hartford 12U White,Southington 12U White,1,7,completed,regular_season,accepted,Official final score,e260cfafeb9a0887
+9d435bbcafc4e2f0,2026-04-27,https://www.cvyl.org/team/225928/games,East Longmeadow 12U White,Westfield 12U Black,8,8,completed,regular_season,accepted,Official final score,6492fbf7bb2df32d
+e12ca4e3c486e61d,2026-04-28,https://www.cvyl.org/team/225900/games,East Longmeadow 12U A,Agawam 12U,9,13,completed,regular_season,accepted,Official final score,2b33716b4f521aa2
+63df081d4a30d36c,2026-04-28,https://www.cvyl.org/team/225930/games,Glastonbury 12U Blue,Colchester 12U,1,8,completed,regular_season,accepted,Official final score,4d7dc39c0a1c1123
+c716182c80ec3869,2026-04-28,https://www.cvyl.org/team/225914/games,South Hadley 12U,Belchertown 12U,7,8,completed,regular_season,accepted,Official final score,4b79b06df5378d3b
+b9a59e20e3805648,2026-04-28,https://www.cvyl.org/team/225916/games,Southington 12U Blue,Berlin 12U A,11,4,completed,regular_season,accepted,Official final score,3be49081041bd4ba
+f5ad2812d9c2f135,2026-04-28,https://www.cvyl.org/team/225925/games,Wolcott 12U,Burlington 12U,7,8,completed,regular_season,accepted,Official final score,6dbce7b1c0f48074
+6edb9e78e5dd81ab,2026-04-28,https://www.cvyl.org/team/225891/games,Agawam 12U,East Longmeadow 12U A,13,9,completed,regular_season,accepted,Official final score,2b33716b4f521aa2
+a28565cefdc7459a,2026-04-28,https://www.cvyl.org/team/225899/games,Colchester 12U,Glastonbury 12U Blue,8,1,completed,regular_season,accepted,Official final score,4d7dc39c0a1c1123
+a35a2f3421a52731,2026-04-28,https://www.cvyl.org/team/225921/games,West Springfield 12U,Northampton 12U,7,0,completed,regular_season,accepted,Official final score,e520d55cebe7b092
+7542f36633203a7b,2026-04-28,https://www.cvyl.org/team/225943/games,Wethersfield 12U B,RHAM 12U,4,13,completed,regular_season,accepted,Official final score,dc66565cc0513128
+313e263c57ab53b1,2026-04-28,https://www.cvyl.org/team/225894/games,Belchertown 12U,South Hadley 12U,8,7,completed,regular_season,accepted,Official final score,4b79b06df5378d3b
+549f17ff616b0fa6,2026-04-28,https://www.cvyl.org/team/225896/games,Berlin 12U A,Southington 12U Blue,4,11,completed,regular_season,accepted,Official final score,3be49081041bd4ba
+944ab34742bee2d7,2026-04-28,https://www.cvyl.org/team/225910/games,Northampton 12U,West Springfield 12U,0,7,completed,regular_season,accepted,Official final score,e520d55cebe7b092
+877a7fc7ea2b8156,2026-04-28,https://www.cvyl.org/team/225911/games,RHAM 12U,Wethersfield 12U B,13,4,completed,regular_season,accepted,Official final score,dc66565cc0513128
+4c79e2741c292010,2026-04-28,https://www.cvyl.org/team/225898/games,Burlington 12U,Wolcott 12U,8,7,completed,regular_season,accepted,Official final score,6dbce7b1c0f48074
+1a8f13f1a13730fc,2026-04-29,https://www.cvyl.org/team/225910/games,Northampton 12U,Belchertown 12U,3,4,completed,regular_season,accepted,Official final score,c5a1d57eb4e33346
+e2ad28799946d753,2026-04-29,https://www.cvyl.org/team/225936/games,Somers 12U Red,Longmeadow 12U White,5,3,completed,regular_season,accepted,Official final score,b8cfe4cdda448e90
+495f9a9e6d9246d5,2026-04-29,https://www.cvyl.org/team/225894/games,Belchertown 12U,Northampton 12U,4,3,completed,regular_season,accepted,Official final score,c5a1d57eb4e33346
+3b570a86942a7b0c,2026-04-29,https://www.cvyl.org/team/225904/games,Granby 12U,South Windsor 12U,3,9,completed,regular_season,accepted,Official final score,502a2651ccd24c37
+4b441f7bf96de16e,2026-04-29,https://www.cvyl.org/team/225920/games,West Hartford 12U Gold,Southington 12U Blue,12,0,completed,regular_season,accepted,Official final score,19ced5952cdbcd5a
+03863a1677d1e0e1,2026-04-29,https://www.cvyl.org/team/225909/games,Newington 12U,Vernon 12U,4,8,completed,regular_season,accepted,Official final score,cbc0a9e2e481ce52
+26bc4565b5f0bef3,2026-04-29,https://www.cvyl.org/team/225935/games,Simsbury 12U Blue,West Hartford 12U White,10,6,completed,regular_season,accepted,Official final score,ab81ff7374e75252
+a7b30073015c8698,2026-04-29,https://www.cvyl.org/team/225917/games,Suffield 12U,Westfield 12U Red,5,9,completed,regular_season,accepted,Official final score,87d62cb0eb1cec38
+0c58b4b296027435,2026-04-29,https://www.cvyl.org/team/225915/games,South Windsor 12U,Granby 12U,9,3,completed,regular_season,accepted,Official final score,502a2651ccd24c37
+afcb1c6ee2c8816d,2026-04-29,https://www.cvyl.org/team/225919/games,Vernon 12U,Newington 12U,8,4,completed,regular_season,accepted,Official final score,cbc0a9e2e481ce52
+9572d46969ad2d4d,2026-04-29,https://www.cvyl.org/team/225940/games,West Hartford 12U White,Simsbury 12U Blue,6,10,completed,regular_season,accepted,Official final score,ab81ff7374e75252
+b1c804c2c840c1c9,2026-04-29,https://www.cvyl.org/team/225932/games,Longmeadow 12U White,Somers 12U Red,3,5,completed,regular_season,accepted,Official final score,b8cfe4cdda448e90
+c1ba9f37014eca06,2026-04-29,https://www.cvyl.org/team/225923/games,Westfield 12U Red,Suffield 12U,9,5,completed,regular_season,accepted,Official final score,87d62cb0eb1cec38
+fbc3d5038068e998,2026-04-29,https://www.cvyl.org/team/225916/games,Southington 12U Blue,West Hartford 12U Gold,0,12,completed,regular_season,accepted,Official final score,19ced5952cdbcd5a
+6db6bb2dc4eabfb0,2026-04-30,https://www.cvyl.org/team/225925/games,Wolcott 12U,Bristol 12U,11,7,completed,regular_season,accepted,Official final score,4c35cd9df207f850
+4e1edf58bb867ed2,2026-04-30,https://www.cvyl.org/team/225922/games,Westfield 12U Black,Agawam 12U,6,8,completed,regular_season,accepted,Official final score,247f02c6f787cac0
+f9ae59cb19732c3a,2026-04-30,https://www.cvyl.org/team/225921/games,West Springfield 12U,East Longmeadow 12U A,9,3,completed,regular_season,accepted,Official final score,df05d6c6dca12cd6
+1e6963c808d72b17,2026-04-30,https://www.cvyl.org/team/225939/games,West Hartford 12U Green,Glastonbury 12U Blue,5,1,completed,regular_season,accepted,Official final score,5930e72177aa6fe6
+b60f0080d81b8328,2026-04-30,https://www.cvyl.org/team/225920/games,West Hartford 12U Gold,Glastonbury 12U White,8,7,completed,regular_season,accepted,Official final score,69b9c4bbc5fd0a96
+e31ea8cebb32e0b3,2026-04-30,https://www.cvyl.org/team/225901/games,Ellington 12U,Somers 12U White,1,7,completed,regular_season,accepted,Official final score,f2e6bb9a1fe3f41a
+66cb9dd0b8dc64f8,2026-04-30,https://www.cvyl.org/team/225897/games,Bristol 12U,Wolcott 12U,7,11,completed,regular_season,accepted,Official final score,4c35cd9df207f850
+7b4d489d36c6a96c,2026-04-30,https://www.cvyl.org/team/225913/games,Somers 12U White,Ellington 12U,7,1,completed,regular_season,accepted,Official final score,f2e6bb9a1fe3f41a
+3d58f675f07948ab,2026-04-30,https://www.cvyl.org/team/225903/games,Glastonbury 12U White,West Hartford 12U Gold,7,8,completed,regular_season,accepted,Official final score,69b9c4bbc5fd0a96
+3aefce2908e4e2ad,2026-04-30,https://www.cvyl.org/team/225930/games,Glastonbury 12U Blue,West Hartford 12U Green,1,5,completed,regular_season,accepted,Official final score,5930e72177aa6fe6
+0ab4ac239ffe8cb6,2026-04-30,https://www.cvyl.org/team/225900/games,East Longmeadow 12U A,West Springfield 12U,3,9,completed,regular_season,accepted,Official final score,df05d6c6dca12cd6
+e6748bc848d559aa,2026-04-30,https://www.cvyl.org/team/225891/games,Agawam 12U,Westfield 12U Black,8,6,completed,regular_season,accepted,Official final score,247f02c6f787cac0
+f787270913539af2,2026-05-01,https://www.cvyl.org/team/225897/games,Bristol 12U,Berlin 12U A,2,6,completed,regular_season,accepted,Official final score,485a34f801dee5c7
+473a38c9dd6858c4,2026-05-01,https://www.cvyl.org/team/225896/games,Berlin 12U A,Bristol 12U,6,2,completed,regular_season,accepted,Official final score,485a34f801dee5c7
+61e51dace94ecd03,2026-05-01,https://www.cvyl.org/team/225925/games,Wolcott 12U,Middletown 12U,11,4,completed,regular_season,accepted,Official final score,8b72e2246a5ce728
+4c07defdeb322638,2026-05-01,https://www.cvyl.org/team/225900/games,East Longmeadow 12U A,Minnechaug 12U,4,16,completed,regular_season,accepted,Official final score,97c34c6bbcbb0a44
+e4574e8429ad81ee,2026-05-01,https://www.cvyl.org/team/225913/games,Somers 12U White,South Hadley,14,2,completed,regular_season,accepted,Official final score,9607ceec5c868a57
+bbab3fd2b361dbc0,2026-05-01,https://www.cvyl.org/team/225908/games,Minnechaug 12U,East Longmeadow 12U A,16,4,completed,regular_season,accepted,Official final score,97c34c6bbcbb0a44
+5c94ff995d83e0b4,2026-05-01,https://www.cvyl.org/team/225907/games,Middletown 12U,Wolcott 12U,4,11,completed,regular_season,accepted,Official final score,8b72e2246a5ce728
+378bf0dc13f2bed5,2026-05-02,https://www.cvyl.org/team/225902/games,Farmington 12U Black,Avon 12U,,,scheduled,regular_season,excluded,No official final score reported,
+1c17218162760d3a,2026-05-02,https://www.cvyl.org/team/225893/games,Avon 12U,Farmington 12U Black,,,scheduled,regular_season,excluded,No official final score reported,
+ac32ccd19b3e065f,2026-05-02,https://www.cvyl.org/team/225929/games,Farmington 12U Red,Avon 12U B,5,6,completed,regular_season,accepted,Official final score,dff8b2aa3b2aa89e
+a8a3ff8a52245281,2026-05-02,https://www.cvyl.org/team/225907/games,Middletown 12U,Burlington 12U,4,10,completed,regular_season,accepted,Official final score,355a5457f34c1c2c
+408ed01f213ae1b4,2026-05-02,https://www.cvyl.org/team/225869/games,Avon 12U B,Farmington 12U Red,6,5,completed,regular_season,accepted,Official final score,dff8b2aa3b2aa89e
+ca26eaad00630a2b,2026-05-02,https://www.cvyl.org/team/225912/games,Simsbury 12U A,Granby 12U,9,4,completed,regular_season,accepted,Official final score,b0e9706b9dc83d58
+522b10246f228daa,2026-05-02,https://www.cvyl.org/team/225919/games,Vernon 12U,RHAM 12U,6,8,completed,regular_season,accepted,Official final score,302eb1dcb8003867
+2a85284437d85939,2026-05-02,https://www.cvyl.org/team/225922/games,Westfield 12U Black,Simsbury 12U Blue,13,4,completed,regular_season,accepted,Official final score,2085dacc82877b69
+b5ca68e398a959b3,2026-05-02,https://www.cvyl.org/team/225923/games,Westfield 12U Red,Somers 12U White,10,0,completed,regular_season,accepted,Official final score,fd6ce41f0a0d9173
+0db5125781d02716,2026-05-02,https://www.cvyl.org/team/225915/games,South Windsor 12U,Tolland 12U,16,4,completed,regular_season,accepted,Official final score,d9cc3c6eac670ce6
+34a61e3b2e291619,2026-05-02,https://www.cvyl.org/team/225909/games,Newington 12U,West Hartford 12U White,4,2,completed,regular_season,accepted,Official final score,75792c0d182b5f74
+a59b429662d87487,2026-05-02,https://www.cvyl.org/team/225898/games,Burlington 12U,Middletown 12U,10,4,completed,regular_season,accepted,Official final score,355a5457f34c1c2c
+f538be5cf1d02e5e,2026-05-02,https://www.cvyl.org/team/225940/games,West Hartford 12U White,Newington 12U,2,4,completed,regular_season,accepted,Official final score,75792c0d182b5f74
+fa6105ec17e12e13,2026-05-02,https://www.cvyl.org/team/225904/games,Granby 12U,Simsbury 12U A,4,9,completed,regular_season,accepted,Official final score,b0e9706b9dc83d58
+7d22f6632856090f,2026-05-02,https://www.cvyl.org/team/225918/games,Tolland 12U,South Windsor 12U,4,16,completed,regular_season,accepted,Official final score,d9cc3c6eac670ce6
+a397d489bf6d1938,2026-05-02,https://www.cvyl.org/team/225911/games,RHAM 12U,Vernon 12U,8,6,completed,regular_season,accepted,Official final score,302eb1dcb8003867
+bc1ee9a78cb23a9c,2026-05-02,https://www.cvyl.org/team/225935/games,Simsbury 12U Blue,Westfield 12U Black,4,13,completed,regular_season,accepted,Official final score,2085dacc82877b69
+4d1a498bc8c843f8,2026-05-02,https://www.cvyl.org/team/225913/games,Somers 12U White,Westfield 12U Red,0,10,completed,regular_season,accepted,Official final score,fd6ce41f0a0d9173
+13f45402c06825d8,2026-05-03,https://www.cvyl.org/team/225907/games,Middletown 12U,Berlin 12U A,4,3,completed,regular_season,accepted,Official final score,63a55d34ac9f6cb2
+c3bf62fae1a1b382,2026-05-03,https://www.cvyl.org/team/225911/games,RHAM 12U,Colchester 12U,6,0,completed,regular_season,accepted,Official final score,388b6189878496a4
+7b33a4b2a21620cf,2026-05-03,https://www.cvyl.org/team/225933/games,Minnechaug 12U White,East Longmeadow 12U White,7,1,completed,regular_season,accepted,Official final score,1f5790410d92377e
+95f6dc6ca2b5c23b,2026-05-03,https://www.cvyl.org/team/225912/games,Simsbury 12U A,West Hartford 12U Gold,3,12,completed,regular_season,accepted,Official final score,4da350718624b6ed
+ff826a30fe6d85bb,2026-05-03,https://www.cvyl.org/team/225935/games,Simsbury 12U Blue,West Hartford 12U Green,0,5,completed,regular_season,accepted,Official final score,19fa9b98436540af
+c59865dc4ad8ab43,2026-05-03,https://www.cvyl.org/team/225902/games,Farmington 12U Black,Wethersfield 12U A,3,10,completed,regular_season,accepted,Official final score,fbbd696c97a71b1b
+532aef3a17cd8281,2026-05-03,https://www.cvyl.org/team/225929/games,Farmington 12U Red,Wethersfield 12U B,7,5,completed,regular_season,accepted,Official final score,887c2c4fe584fc29
+704c990ac653a906,2026-05-03,https://www.cvyl.org/team/225924/games,Wethersfield 12U A,Farmington 12U Black,10,3,completed,regular_season,accepted,Official final score,fbbd696c97a71b1b
+4cd3fd0cf1933a24,2026-05-03,https://www.cvyl.org/team/225943/games,Wethersfield 12U B,Farmington 12U Red,5,7,completed,regular_season,accepted,Official final score,887c2c4fe584fc29
+8e7b7c96a4a1e56c,2026-05-03,https://www.cvyl.org/team/225896/games,Berlin 12U A,Middletown 12U,3,4,completed,regular_season,accepted,Official final score,63a55d34ac9f6cb2
+ee7567630c7fa41b,2026-05-03,https://www.cvyl.org/team/225928/games,East Longmeadow 12U White,Minnechaug 12U White,1,7,completed,regular_season,accepted,Official final score,1f5790410d92377e
+c5f2cc1c575b5219,2026-05-03,https://www.cvyl.org/team/225899/games,Colchester 12U,RHAM 12U,0,6,completed,regular_season,accepted,Official final score,388b6189878496a4
+7301662ff7d090c5,2026-05-03,https://www.cvyl.org/team/225920/games,West Hartford 12U Gold,Simsbury 12U A,12,3,completed,regular_season,accepted,Official final score,4da350718624b6ed
+5b30194d28f0fe25,2026-05-03,https://www.cvyl.org/team/225939/games,West Hartford 12U Green,Simsbury 12U Blue,5,0,completed,regular_season,accepted,Official final score,19fa9b98436540af
+22487031fe9c86f4,2026-05-04,https://www.cvyl.org/team/225925/games,Wolcott 12U,Bristol 12U,7,2,completed,regular_season,accepted,Official final score,0ad70d3d180f9737
+e02c878dc391beb3,2026-05-04,https://www.cvyl.org/team/225921/games,West Springfield 12U,Belchertown 12U,9,1,completed,regular_season,accepted,Official final score,e52bb8d442e74ffa
+7ffc5868304b1d01,2026-05-04,https://www.cvyl.org/team/225923/games,Westfield 12U Red,Minnechaug 12U,3,6,completed,regular_season,accepted,Official final score,8a8779819c7d74d1
+024167e79d39c86f,2026-05-04,https://www.cvyl.org/team/225897/games,Bristol 12U,Wolcott 12U,2,7,completed,regular_season,accepted,Official final score,0ad70d3d180f9737
+24c487ffc2fde805,2026-05-04,https://www.cvyl.org/team/225894/games,Belchertown 12U,West Springfield 12U,1,9,completed,regular_season,accepted,Official final score,e52bb8d442e74ffa
+d1212dc9e9f379ee,2026-05-04,https://www.cvyl.org/team/225908/games,Minnechaug 12U,Westfield 12U Red,6,3,completed,regular_season,accepted,Official final score,8a8779819c7d74d1
+3a94be61074b049d,2026-05-05,https://www.cvyl.org/team/225914/games,South Hadley 12U,Agawam 12U,6,17,completed,regular_season,accepted,Official final score,e4d831c631270100
+fd8f21224f81c3a3,2026-05-05,https://www.cvyl.org/team/225910/games,Northampton 12U,Belchertown 12U,6,7,completed,regular_season,accepted,Official final score,b2db52ab321da508
+0006f5e35533cb33,2026-05-05,https://www.cvyl.org/team/225939/games,West Hartford 12U Green,Colchester 12U,8,5,completed,regular_season,accepted,Official final score,aa871ccbefa577c5
+c7bec69d163c429d,2026-05-05,https://www.cvyl.org/team/225900/games,East Longmeadow 12U A,Longmeadow 12U Black,6,4,completed,regular_season,accepted,Official final score,c8f7e9bb590e3579
+ff1f393366be21fc,2026-05-05,https://www.cvyl.org/team/225891/games,Agawam 12U,South Hadley 12U,17,6,completed,regular_season,accepted,Official final score,e4d831c631270100
+612b7ecc98373247,2026-05-05,https://www.cvyl.org/team/225940/games,West Hartford 12U White,Wethersfield 12U B,4,7,completed,regular_season,accepted,Official final score,e0e6c1d3295270be
+16fc32670f614fa3,2026-05-05,https://www.cvyl.org/team/225905/games,Longmeadow 12U Black,East Longmeadow 12U A,4,6,completed,regular_season,accepted,Official final score,c8f7e9bb590e3579
+0ec2e4882b6aca80,2026-05-05,https://www.cvyl.org/team/225894/games,Belchertown 12U,Northampton 12U,7,6,completed,regular_season,accepted,Official final score,b2db52ab321da508
+b0b9973adcd50042,2026-05-05,https://www.cvyl.org/team/225899/games,Colchester 12U,West Hartford 12U Green,5,8,completed,regular_season,accepted,Official final score,aa871ccbefa577c5
+a9109c93fcacc4ec,2026-05-05,https://www.cvyl.org/team/225943/games,Wethersfield 12U B,West Hartford 12U White,7,4,completed,regular_season,accepted,Official final score,e0e6c1d3295270be
+72260acb0a4aa1ba,2026-05-06,https://www.cvyl.org/team/225915/games,South Windsor 12U,Somers 12U White,4,14,completed,regular_season,accepted,Official final score,1048a8626adef5ff
+2ff0bd3651b12a54,2026-05-06,https://www.cvyl.org/team/225935/games,Simsbury 12U Blue,Southington 12U White,5,6,completed,regular_season,accepted,Official final score,cf07d773e14b264a
+0fc19d68253fada5,2026-05-06,https://www.cvyl.org/team/225904/games,Granby 12U,West Springfield 12U,3,5,completed,regular_season,accepted,Official final score,490b6386fc0bec82
+506d74b51044b0cc,2026-05-06,https://www.cvyl.org/team/225921/games,West Springfield 12U,Granby 12U,5,3,completed,regular_season,accepted,Official final score,490b6386fc0bec82
+9255505b8803bbaf,2026-05-06,https://www.cvyl.org/team/225937/games,Southington 12U White,Simsbury 12U Blue,6,5,completed,regular_season,accepted,Official final score,cf07d773e14b264a
+99a707ed33062246,2026-05-06,https://www.cvyl.org/team/225913/games,Somers 12U White,South Windsor 12U,14,4,completed,regular_season,accepted,Official final score,1048a8626adef5ff
+2ba5d3b847476383,2026-05-07,https://www.cvyl.org/team/225905/games,Longmeadow 12U Black,Agawam 12U,11,1,completed,regular_season,accepted,Official final score,122a20e601ca951b
+f6415e0f58800f20,2026-05-07,https://www.cvyl.org/team/225898/games,Burlington 12U,Bristol 12U,5,3,completed,regular_season,accepted,Official final score,0233589df3007f39
+c90477349aa84b09,2026-05-07,https://www.cvyl.org/team/225897/games,Bristol 12U,Burlington 12U,3,5,completed,regular_season,accepted,Official final score,0233589df3007f39
+54c0529b31b9e11e,2026-05-07,https://www.cvyl.org/team/225891/games,Agawam 12U,Longmeadow 12U Black,1,11,completed,regular_season,accepted,Official final score,122a20e601ca951b
+584f350eba514bf4,2026-05-07,https://www.cvyl.org/team/225938/games,Suffield 12U White,Somers 12U Red,6,5,completed,regular_season,accepted,Official final score; used exact-name reports over conflicting shorthand venue,fc4520e84414c277
+a044936d65a6be12,2026-05-07,https://www.cvyl.org/team/225936/games,Somers 12U Red,Suffield B,5,6,completed,regular_season,accepted,Official final score; used exact-name reports over conflicting shorthand venue,fc4520e84414c277
+368c7805491acada,2026-05-07,https://www.cvyl.org/team/225936/games,Somers 12U Red,Suffield 12U White,5,6,completed,regular_season,accepted,Official final score; used exact-name reports over conflicting shorthand venue,fc4520e84414c277
+cf24d4aa8d654a84,2026-05-08,https://www.cvyl.org/team/225933/games,Minnechaug 12U White,Belchertown 12U,4,8,completed,regular_season,accepted,Official final score,66b11ff9f3979316
+3d6296eaabf0bf1e,2026-05-08,https://www.cvyl.org/team/225916/games,Southington 12U Blue,Farmington 12U Black,10,9,completed,regular_season,accepted,Official final score,e18fd02ae77e13cb
+fa4512404839b5fa,2026-05-08,https://www.cvyl.org/team/225937/games,Southington 12U White,Farmington 12U Red,1,7,completed,regular_season,accepted,Official final score,42596b71e414a689
+26f78a132997d6b9,2026-05-08,https://www.cvyl.org/team/225914/games,South Hadley 12U,Minnechaug 12U,0,20,completed,regular_season,accepted,Official final score,fa3465388573d634
+e771d8ec60414667,2026-05-08,https://www.cvyl.org/team/225894/games,Belchertown 12U,Minnechaug 12U White,8,4,completed,regular_season,accepted,Official final score,66b11ff9f3979316
+190a036a45382e8b,2026-05-08,https://www.cvyl.org/team/225908/games,Minnechaug 12U,South Hadley 12U,20,0,completed,regular_season,accepted,Official final score,fa3465388573d634
+8193753586fdfe3a,2026-05-08,https://www.cvyl.org/team/225902/games,Farmington 12U Black,Southington 12U Blue,9,10,completed,regular_season,accepted,Official final score,e18fd02ae77e13cb
+7498865d1c2b8c01,2026-05-08,https://www.cvyl.org/team/225929/games,Farmington 12U Red,Southington 12U White,7,1,completed,regular_season,accepted,Official final score,42596b71e414a689
+83f8601070542e3c,2026-05-09,https://www.cvyl.org/team/225918/games,Tolland 12U,Granby 12U,,,scheduled,regular_season,accepted,Official final score,4a382d3304b60238
+f9703274a2cdacc1,2026-05-09,https://www.cvyl.org/team/225906/games,Meriden 12U,Bristol 12U,8,3,completed,regular_season,accepted,Official final score,6ea0f27283433899
+f1a9d5ae8743c841,2026-05-09,https://www.cvyl.org/team/225894/games,Belchertown 12U,Berkshire,5,9,completed,practice,excluded,Explicit non-league event or unresolved tournament,
+afb73ff5c9b1e4f7,2026-05-09,https://www.cvyl.org/team/225925/games,Wolcott 12U,Burlington 12U,12,2,completed,regular_season,accepted,Official final score,f1bce42044c64e75
+bbe4a6a7d3448516,2026-05-09,https://www.cvyl.org/team/225897/games,Bristol 12U,Meriden 12U,3,8,completed,regular_season,accepted,Official final score,6ea0f27283433899
+ca1b44ed1bd46b66,2026-05-09,https://www.cvyl.org/team/225907/games,Middletown 12U,Newington 12U,3,5,completed,regular_season,accepted,Official final score,f4251bbac3d2907f
+58e0d2e43fba5e6b,2026-05-09,https://www.cvyl.org/team/225911/games,RHAM 12U,South Windsor 12U,9,8,completed,regular_season,accepted,Official final score,6b250c9e87ed2153
+2174754254e69aec,2026-05-09,https://www.cvyl.org/team/225904/games,Granby 12U,Tolland 12U,12,2,completed,regular_season,accepted,Official final score,4a382d3304b60238
+2ec1dd19df6d1b8a,2026-05-09,https://www.cvyl.org/team/225918/games,Tolland 12U,Granby 12U,2,12,completed,regular_season,accepted,Official final score,4a382d3304b60238
+6ddfe1bcaec8ab69,2026-05-09,https://www.cvyl.org/team/225909/games,Newington 12U,Middletown 12U,5,3,completed,regular_season,accepted,Official final score,f4251bbac3d2907f
+d381646c882baee7,2026-05-09,https://www.cvyl.org/team/225915/games,South Windsor 12U,RHAM 12U,8,9,completed,regular_season,accepted,Official final score,6b250c9e87ed2153
+d41f1c36786c3aa0,2026-05-09,https://www.cvyl.org/team/225898/games,Burlington 12U,Wolcott 12U,2,12,completed,regular_season,accepted,Official final score,f1bce42044c64e75
+f6ac12c96b2821fe,2026-05-10,https://www.cvyl.org/team/225912/games,Simsbury 12U A,Avon 12U,0,11,completed,regular_season,accepted,Official final score,f5de61c3d069709c
+7695be9620ef0b2a,2026-05-10,https://www.cvyl.org/team/225935/games,Simsbury 12U Blue,Avon 12U B,3,5,completed,regular_season,accepted,Official final score,c2feb0da40937837
+72a7ca2077876720,2026-05-10,https://www.cvyl.org/team/225893/games,Avon 12U,Simsbury 12U A,11,0,completed,regular_season,accepted,Official final score,f5de61c3d069709c
+1ac82c82b905102b,2026-05-10,https://www.cvyl.org/team/225869/games,Avon 12U B,Simsbury 12U Blue,5,3,completed,regular_season,accepted,Official final score,c2feb0da40937837
+9a6bb2fb99565533,2026-05-10,https://www.cvyl.org/team/225907/games,Middletown 12U,Vernon 12U,1,5,completed,regular_season,accepted,Official final score,082d3835323f91b7
+09c9d8039be43bee,2026-05-10,https://www.cvyl.org/team/225919/games,Vernon 12U,Middletown 12U,5,1,completed,regular_season,accepted,Official final score,082d3835323f91b7
+1fc4fdc61a680741,2026-05-11,https://www.cvyl.org/team/225906/games,Meriden 12U,Berlin 12U A,6,1,completed,regular_season,accepted,Official final score,22bbf2afe92d9de3
+4fb6dfb602ab7df2,2026-05-11,https://www.cvyl.org/team/225908/games,Minnechaug 12U,East Longmeadow 12U A,14,0,completed,regular_season,accepted,Official final score,d381cbfe385c039f
+30be576a2509b5ab,2026-05-11,https://www.cvyl.org/team/225933/games,Minnechaug 12U White,East Longmeadow 12U White,6,4,completed,regular_season,accepted,Official final score,ceb132d6d7f70515
+2afc045d4a3535ee,2026-05-11,https://www.cvyl.org/team/225902/games,Farmington 12U Black,Glastonbury 12U White,4,10,completed,regular_season,accepted,Official final score,73cdfa4baa8d4dc4
+813831cda086bd09,2026-05-11,https://www.cvyl.org/team/225896/games,Berlin 12U A,Meriden 12U,1,6,completed,regular_season,accepted,Official final score,22bbf2afe92d9de3
+a3d6da0b6d0fb16f,2026-05-11,https://www.cvyl.org/team/225919/games,Vernon 12U,South Windsor 12U,9,12,completed,regular_season,accepted,Official final score,b4d80cff366a8d44
+9cc69fa591b2b586,2026-05-11,https://www.cvyl.org/team/225918/games,Tolland 12U,West Hartford 12U Green,0,8,completed,regular_season,accepted,Official final score,fbae43a7461850be
+f52198e211c351b3,2026-05-11,https://www.cvyl.org/team/225903/games,Glastonbury 12U White,Farmington 12U Black,10,4,completed,regular_season,accepted,Official final score,73cdfa4baa8d4dc4
+e6a5005a2c94ef2e,2026-05-11,https://www.cvyl.org/team/225900/games,East Longmeadow 12U A,Minnechaug 12U,0,14,completed,regular_season,accepted,Official final score,d381cbfe385c039f
+c6684e23d616cd14,2026-05-11,https://www.cvyl.org/team/225928/games,East Longmeadow 12U White,Minnechaug 12U White,4,6,completed,regular_season,accepted,Official final score,ceb132d6d7f70515
+adda96ae3cc488b3,2026-05-11,https://www.cvyl.org/team/225939/games,West Hartford 12U Green,Tolland 12U,8,0,completed,regular_season,accepted,Official final score,fbae43a7461850be
+272f40087b49802e,2026-05-11,https://www.cvyl.org/team/225915/games,South Windsor 12U,Vernon 12U,12,9,completed,regular_season,accepted,Official final score,b4d80cff366a8d44
+6486aba2fab779de,2026-05-12,https://www.cvyl.org/team/225913/games,Somers 12U White,Agawam,13,3,completed,regular_season,accepted,Official final score,1a985386ba4c6b69
+6e6fd83d1c1a41fd,2026-05-12,https://www.cvyl.org/team/225905/games,Longmeadow 12U Black,East Longmeadow 12U A,8,6,completed,regular_season,accepted,Official final score,0c678cf30cf34a65
+46e54526f678753d,2026-05-12,https://www.cvyl.org/team/225921/games,West Springfield 12U,South Hadley 12U,9,3,completed,regular_season,accepted,Official final score,5c05511095b052a4
+27e4c320a5eb1205,2026-05-12,https://www.cvyl.org/team/225925/games,Wolcott 12U,Southington 12U Blue,5,9,completed,regular_season,accepted,Official final score,ddd8b5c19b323bd1
+f37c26f231639f9e,2026-05-12,https://www.cvyl.org/team/225903/games,Glastonbury 12U White,Suffield 12U,5,10,completed,regular_season,accepted,Official final score,0893268810469108
+11b0a4c9e1c860db,2026-05-12,https://www.cvyl.org/team/225917/games,Suffield 12U,Glastonbury 12U White,10,5,completed,regular_season,accepted,Official final score,0893268810469108
+d7f6271d21f0597b,2026-05-12,https://www.cvyl.org/team/225900/games,East Longmeadow 12U A,Longmeadow 12U Black,6,8,completed,regular_season,accepted,Official final score,0c678cf30cf34a65
+15bc6f00a632d6ff,2026-05-12,https://www.cvyl.org/team/225914/games,South Hadley 12U,West Springfield 12U,3,9,completed,regular_season,accepted,Official final score,5c05511095b052a4
+456945c3036b34a1,2026-05-12,https://www.cvyl.org/team/225916/games,Southington 12U Blue,Wolcott 12U,9,5,completed,regular_season,accepted,Official final score,ddd8b5c19b323bd1
+c0d1eb365d31ab00,2026-05-13,https://www.cvyl.org/team/225937/games,Southington 12U White,Avon 12U B,1,5,completed,regular_season,accepted,Official final score,e6e9fb6947cdecd7
+eca87c4b97b1a049,2026-05-13,https://www.cvyl.org/team/225909/games,Newington 12U,Berlin 12U A,2,15,completed,regular_season,accepted,Official final score,a0e7cb7ff9349848
+af4de83e651d4ba7,2026-05-13,https://www.cvyl.org/team/225918/games,Tolland 12U,Ellington 12U,3,10,completed,regular_season,accepted,Official final score,c84fe08a07746ed7
+564504bb38250958,2026-05-13,https://www.cvyl.org/team/225929/games,Farmington 12U Red,Glastonbury 12U Blue,6,5,completed,regular_season,accepted,Official final score,532fd5e2eab9093d
+b1093535cf6c52fc,2026-05-13,https://www.cvyl.org/team/225911/games,RHAM 12U,Granby 12U,14,2,completed,regular_season,accepted,Official final score,24480a4327977f5a
+28dd40ab747345c1,2026-05-13,https://www.cvyl.org/team/225869/games,Avon 12U B,Southington 12U White,5,1,completed,regular_season,accepted,Official final score,e6e9fb6947cdecd7
+170d4d37b4a6c863,2026-05-13,https://www.cvyl.org/team/225940/games,West Hartford 12U White,Suffield 12U White,2,5,completed,regular_season,accepted,Official final score,1b808e6ea65c033c
+4d2d19f1e9b9b0da,2026-05-13,https://www.cvyl.org/team/225924/games,Wethersfield 12U A,West Hartford 12U Gold,6,10,completed,regular_season,accepted,Official final score,880f09678b462075
+f8118e8de0de8875,2026-05-13,https://www.cvyl.org/team/225930/games,Glastonbury 12U Blue,Farmington 12U Red,5,6,completed,regular_season,accepted,Official final score,532fd5e2eab9093d
+9fc7aa44e48ee150,2026-05-13,https://www.cvyl.org/team/225896/games,Berlin 12U A,Newington 12U,15,2,completed,regular_season,accepted,Official final score,a0e7cb7ff9349848
+43faaa10a0102563,2026-05-13,https://www.cvyl.org/team/225904/games,Granby 12U,RHAM 12U,2,14,completed,regular_season,accepted,Official final score,24480a4327977f5a
+acc624d31c754564,2026-05-13,https://www.cvyl.org/team/225901/games,Ellington 12U,Tolland 12U,10,3,completed,regular_season,accepted,Official final score,c84fe08a07746ed7
+6bf4419f77d1bab7,2026-05-13,https://www.cvyl.org/team/225938/games,Suffield 12U White,West Hartford 12U White,5,2,completed,regular_season,accepted,Official final score,1b808e6ea65c033c
+30b3f5ec858b897b,2026-05-13,https://www.cvyl.org/team/225920/games,West Hartford 12U Gold,Wethersfield 12U A,10,6,completed,regular_season,accepted,Official final score,880f09678b462075
+c0cf6dd18e62202d,2026-05-14,https://www.cvyl.org/team/225900/games,East Longmeadow 12U A,Agawam 12U,9,10,completed,regular_season,accepted,Official final score,5c09ce9961199508
+bb0268684da5dda8,2026-05-14,https://www.cvyl.org/team/225906/games,Meriden 12U,Bristol 12U,5,5,completed,regular_season,accepted,Official final score,7deb99b80a88b533
+39a83346ccc35338,2026-05-14,https://www.cvyl.org/team/225916/games,Southington 12U Blue,Burlington 12U,17,13,completed,regular_season,accepted,Official final score,291e3b210d0deda2
+652d32017d5860dd,2026-05-14,https://www.cvyl.org/team/225923/games,Westfield 12U Red,Suffield 12U,7,5,completed,regular_season,accepted,Official final score,ae63c32982e3b27b
+2d21b09f554b9a05,2026-05-14,https://www.cvyl.org/team/225891/games,Agawam 12U,East Longmeadow 12U A,10,9,completed,regular_season,accepted,Official final score,5c09ce9961199508
+555a2ad0ea726b57,2026-05-14,https://www.cvyl.org/team/225897/games,Bristol 12U,Meriden 12U,5,5,completed,regular_season,accepted,Official final score,7deb99b80a88b533
+732ca2f59a41f308,2026-05-14,https://www.cvyl.org/team/225898/games,Burlington 12U,Southington 12U Blue,13,17,completed,regular_season,accepted,Official final score,291e3b210d0deda2
+d8ac0d8a25390786,2026-05-14,https://www.cvyl.org/team/225917/games,Suffield 12U,Westfield 12U Red,5,7,completed,regular_season,accepted,Official final score,ae63c32982e3b27b
+cb821be96077bd7b,2026-05-15,https://www.cvyl.org/team/225907/games,Middletown 12U,Berlin 12U A,2,7,completed,regular_season,accepted,Official final score,04c932faba87d7ee
+f86b09131dcd2f3d,2026-05-15,https://www.cvyl.org/team/225938/games,Suffield 12U White,Glastonbury 12U Blue,5,3,completed,regular_season,accepted,Official final score,b72d8c3e18e91ae4
+2036e8c331becc9b,2026-05-15,https://www.cvyl.org/team/225925/games,Wolcott 12U,Meriden 12U,9,3,completed,regular_season,accepted,Official final score,228fc14a07acfd56
+e43827eb4fcf7308,2026-05-15,https://www.cvyl.org/team/225896/games,Berlin 12U A,Middletown 12U,7,2,completed,regular_season,accepted,Official final score,04c932faba87d7ee
+58af4fe106b643b5,2026-05-15,https://www.cvyl.org/team/225903/games,Glastonbury 12U White,Simsbury 12U A,12,7,completed,regular_season,accepted,Official final score,eb32d0d8165ca954
+b3d626043974dce8,2026-05-15,https://www.cvyl.org/team/225900/games,East Longmeadow 12U A,South Hadley 12U,6,4,completed,regular_season,accepted,Official final score,f5d4154715a39e04
+156f921832eed7fa,2026-05-15,https://www.cvyl.org/team/225914/games,South Hadley 12U,East Longmeadow 12U A,4,6,completed,regular_season,accepted,Official final score,f5d4154715a39e04
+bd3089be5913c2c5,2026-05-15,https://www.cvyl.org/team/225912/games,Simsbury 12U A,Glastonbury 12U White,7,12,completed,regular_season,accepted,Official final score,eb32d0d8165ca954
+541430845fe66ecd,2026-05-15,https://www.cvyl.org/team/225930/games,Glastonbury 12U Blue,Suffield 12U White,3,5,completed,regular_season,accepted,Official final score,b72d8c3e18e91ae4
+55e0a00bfc3d49e9,2026-05-15,https://www.cvyl.org/team/225906/games,Meriden 12U,Wolcott 12U,3,9,completed,regular_season,accepted,Official final score,228fc14a07acfd56
+a647368abc0f4f34,2026-05-16,https://www.cvyl.org/team/225906/games,Meriden 12U,Burlington 12U,,,scheduled,regular_season,excluded,No official final score reported,
+9d020575315ab490,2026-05-16,https://www.cvyl.org/team/225898/games,Burlington 12U,Meriden 12U,,,scheduled,regular_season,excluded,No official final score reported,
+c630dd9491eb9eb2,2026-05-16,https://www.cvyl.org/team/225930/games,Glastonbury 12U Blue,Avon 12U B,2,7,completed,regular_season,accepted,Official final score,2fec8c3af25382c3
+90de04f2363d0dc5,2026-05-16,https://www.cvyl.org/team/225910/games,Northampton 12U,Belchertown 12U,2,4,completed,regular_season,accepted,Official final score,2d4f76a8539a4161
+0dbca735e5a040d9,2026-05-16,https://www.cvyl.org/team/225921/games,West Springfield 12U,Agawam 12U,7,6,completed,regular_season,accepted,Official final score,fd3387753677c31f
+684ff20e38f8f30c,2026-05-16,https://www.cvyl.org/team/225869/games,Avon 12U B,Glastonbury 12U Blue,7,2,completed,regular_season,accepted,Official final score,2fec8c3af25382c3
+bcc002b2c0fa78f8,2026-05-16,https://www.cvyl.org/team/225894/games,Belchertown 12U,Northampton 12U,4,2,completed,regular_season,accepted,Official final score,2d4f76a8539a4161
+d902865dd4693980,2026-05-16,https://www.cvyl.org/team/225905/games,Longmeadow 12U Black,South Hadley 12U,8,3,completed,regular_season,accepted,Official final score,e07b10f66ce4c105
+442c6df897eddcde,2026-05-16,https://www.cvyl.org/team/225914/games,South Hadley 12U,Longmeadow 12U Black,3,8,completed,regular_season,accepted,Official final score,e07b10f66ce4c105
+0990c9383cd60aac,2026-05-16,https://www.cvyl.org/team/225891/games,Agawam 12U,West Springfield 12U,6,7,completed,regular_season,accepted,Official final score,fd3387753677c31f
+4f40ecb4f487990e,2026-05-17,https://www.cvyl.org/team/225924/games,Wethersfield 12U A,Avon 12U,7,8,completed,regular_season,accepted,Official final score,ac68cd92b5ae355c
+da2ce2903fecc407,2026-05-17,https://www.cvyl.org/team/225912/games,Simsbury 12U A,Glastonbury 12U White,6,13,completed,regular_season,accepted,Official final score,f402056dd658d86b
+418aaf527706c2c4,2026-05-17,https://www.cvyl.org/team/225917/games,Suffield 12U,Minnechaug 12U,14,3,completed,regular_season,accepted,Official final score,8de26f0a17979e98
+90ab783959d0eec6,2026-05-17,https://www.cvyl.org/team/225938/games,Suffield 12U White,Minnechaug 12U White,3,3,completed,regular_season,accepted,Official final score,d70b5d653ddfffe2
+5afd5d86ff589c64,2026-05-17,https://www.cvyl.org/team/225911/games,RHAM 12U,West Hartford 12U Green,7,4,completed,regular_season,accepted,Official final score,ecf5fd6c69d08979
+405cee854971a915,2026-05-17,https://www.cvyl.org/team/225939/games,West Hartford 12U Green,RHAM 12U,4,7,completed,regular_season,accepted,Official final score,ecf5fd6c69d08979
+3536728436486368,2026-05-17,https://www.cvyl.org/team/225903/games,Glastonbury 12U White,Simsbury 12U A,13,6,completed,regular_season,accepted,Official final score,f402056dd658d86b
+72cab2b3e7e56414,2026-05-17,https://www.cvyl.org/team/225908/games,Minnechaug 12U,Suffield 12U,3,14,completed,regular_season,accepted,Official final score,8de26f0a17979e98
+001a52be30aa5dc6,2026-05-17,https://www.cvyl.org/team/225933/games,Minnechaug 12U White,Suffield 12U White,3,3,completed,regular_season,accepted,Official final score,d70b5d653ddfffe2
+4d4b797ce2999e41,2026-05-17,https://www.cvyl.org/team/225893/games,Avon 12U,Wethersfield 12U A,8,7,completed,regular_season,accepted,Official final score,ac68cd92b5ae355c
+d8eec5a9f44ca20e,2026-05-17,https://www.cvyl.org/team/225893/games,Avon 12U,Wethersfield 12U B,4,5,completed,regular_season,accepted,Official final score,df09488d0e9ec6f3
+7e366a957f024055,2026-05-18,https://www.cvyl.org/team/225896/games,Berlin 12U A,Bristol 12U,3,4,completed,regular_season,accepted,Official final score,0e82f91c482e5458
+e2328386eb298294,2026-05-18,https://www.cvyl.org/team/225897/games,Bristol 12U,Berlin 12U A,4,3,completed,regular_season,accepted,Official final score,0e82f91c482e5458
+1f5d3a8d66588c5f,2026-05-18,https://www.cvyl.org/team/225910/games,Northampton 12U,East Longmeadow 12U White,7,5,completed,regular_season,accepted,Official final score,d1f88ba61af11902
+9f6deea4da5a8027,2026-05-18,https://www.cvyl.org/team/225937/games,Southington 12U White,Glastonbury 12U Blue,2,1,completed,regular_season,accepted,Official final score,5f8bcba5e9395cbe
+88e4a7dc3a1c5ef7,2026-05-18,https://www.cvyl.org/team/225916/games,Southington 12U Blue,Glastonbury 12U White,5,14,completed,regular_season,accepted,Official final score,3f2b71d3ae1ad285
+6cb6cb4990704d07,2026-05-18,https://www.cvyl.org/team/225901/games,Ellington 12U,Granby 12U,5,4,completed,regular_season,accepted,Official final score,c2a8ea6e8591fcc7
+d7edb5906c00e538,2026-05-18,https://www.cvyl.org/team/225936/games,Somers 12U Red,Minnechaug 12U White,4,7,completed,regular_season,accepted,Official final score,b14eb54a0b92be7e
+76e9a2c4395f39bb,2026-05-18,https://www.cvyl.org/team/225908/games,Minnechaug 12U,Somers 12U White,6,4,completed,regular_season,accepted,Official final score,77470608a79f921b
+f4e51fe765850269,2026-05-18,https://www.cvyl.org/team/225905/games,Longmeadow 12U Black,Westfield 12U Red,2,14,completed,regular_season,accepted,Official final score,afd65e3d39d5456f
+34f922ec400e049d,2026-05-18,https://www.cvyl.org/team/225904/games,Granby 12U,Ellington 12U,4,5,completed,regular_season,accepted,Official final score,c2a8ea6e8591fcc7
+c92859b95d226abc,2026-05-18,https://www.cvyl.org/team/225923/games,Westfield 12U Red,Longmeadow 12U Black,14,2,completed,regular_season,accepted,Official final score,afd65e3d39d5456f
+9631d0463eecfbfe,2026-05-18,https://www.cvyl.org/team/225913/games,Somers 12U White,Minnechaug 12U,4,6,completed,regular_season,accepted,Official final score,77470608a79f921b
+648c01d42fdacfa9,2026-05-18,https://www.cvyl.org/team/225928/games,East Longmeadow 12U White,Northampton 12U,5,7,completed,regular_season,accepted,Official final score,d1f88ba61af11902
+bf52e59ec7a6f807,2026-05-18,https://www.cvyl.org/team/225933/games,Minnechaug 12U White,Somers 12U Red,7,4,completed,regular_season,accepted,Official final score,b14eb54a0b92be7e
+63b627d3a50cd88e,2026-05-18,https://www.cvyl.org/team/225903/games,Glastonbury 12U White,Southington 12U Blue,14,5,completed,regular_season,accepted,Official final score,3f2b71d3ae1ad285
+66e03ef783cacf30,2026-05-18,https://www.cvyl.org/team/225930/games,Glastonbury 12U Blue,Southington 12U White,1,2,completed,regular_season,accepted,Official final score,5f8bcba5e9395cbe
+535802fcb79cbb3d,2026-05-19,https://www.cvyl.org/team/225921/games,West Springfield 12U,Belchertown 12U,9,5,completed,regular_season,accepted,Official final score,ce1e75996e816803
+6535d767d5e38b6c,2026-05-19,https://www.cvyl.org/team/225917/games,Suffield 12U,Agawam 12U,13,1,completed,regular_season,accepted,Official final score,20eace3e1446ea27
+747f723142db35aa,2026-05-19,https://www.cvyl.org/team/225925/games,Wolcott 12U,Bristol 12U,6,4,completed,regular_season,accepted,Official final score,9ee5f8dd70c6b42d
+493935e9a36af0ee,2026-05-19,https://www.cvyl.org/team/225914/games,South Hadley 12U,Longmeadow 12U Black,2,19,completed,regular_season,accepted,Official final score,0dcb55f339a82c42
+43aa6b6e3d158303,2026-05-19,https://www.cvyl.org/team/225909/games,Newington 12U,Meriden 12U,5,4,completed,regular_season,accepted,Official final score,da62ef4bbd53ebb4
+448f930c1178012c,2026-05-19,https://www.cvyl.org/team/225894/games,Belchertown 12U,West Springfield 12U,5,9,completed,regular_season,accepted,Official final score,ce1e75996e816803
+07150c51642aba2f,2026-05-19,https://www.cvyl.org/team/225938/games,Suffield 12U White,Wethersfield 12U B,9,5,completed,regular_season,accepted,Official final score,bed838bcc1825984
+e18c24625e259de9,2026-05-19,https://www.cvyl.org/team/225906/games,Meriden 12U,Newington 12U,4,5,completed,regular_season,accepted,Official final score,da62ef4bbd53ebb4
+9c04663cb9ec08f9,2026-05-19,https://www.cvyl.org/team/225905/games,Longmeadow 12U Black,South Hadley 12U,19,2,completed,regular_season,accepted,Official final score,0dcb55f339a82c42
+bd3495e4c5948ca1,2026-05-19,https://www.cvyl.org/team/225891/games,Agawam 12U,Suffield 12U,1,13,completed,regular_season,accepted,Official final score,20eace3e1446ea27
+1429e6ffd85d217e,2026-05-19,https://www.cvyl.org/team/225943/games,Wethersfield 12U B,Suffield 12U White,5,9,completed,regular_season,accepted,Official final score,bed838bcc1825984
+5287fc69e87ef760,2026-05-19,https://www.cvyl.org/team/225897/games,Bristol 12U,Wolcott 12U,4,6,completed,regular_season,accepted,Official final score,9ee5f8dd70c6b42d
+2780749fb2b8854e,2026-05-20,https://www.cvyl.org/team/225900/games,East Longmeadow 12U A,Belchertown 12U,5,9,completed,regular_season,accepted,Official final score,acaf257570463fa6
+40b9cf59fbf0bcae,2026-05-20,https://www.cvyl.org/team/225894/games,Belchertown 12U,East Longmeadow 12U A,9,5,completed,regular_season,accepted,Official final score,acaf257570463fa6
+5068c85caa75afc4,2026-05-20,https://www.cvyl.org/team/225935/games,Simsbury 12U Blue,Glastonbury 12U Blue,5,4,completed,regular_season,accepted,Official final score,a1f42836adcae93c
+73bc1b85b4b41eb8,2026-05-20,https://www.cvyl.org/team/225901/games,Ellington 12U,Simsbury 12U A,9,2,completed,regular_season,accepted,Official final score,e8ef011ea16d7756
+90ab51b146a47d36,2026-05-20,https://www.cvyl.org/team/225923/games,Westfield 12U Red,South Hadley 12U,19,1,completed,regular_season,accepted,Official final score,eb3c69fde4c43223
+c41b0ebf69adc987,2026-05-20,https://www.cvyl.org/team/225919/games,Vernon 12U,Tolland 12U,11,2,completed,regular_season,accepted,Official final score,50831502a7ebea63
+98cea9d158a7a704,2026-05-20,https://www.cvyl.org/team/225915/games,South Windsor 12U,West Hartford 12U Green,8,5,completed,regular_season,accepted,Official final score,3de5b91442109722
+b9e026f1b5a932cc,2026-05-20,https://www.cvyl.org/team/225912/games,Simsbury 12U A,Ellington 12U,2,9,completed,regular_season,accepted,Official final score,e8ef011ea16d7756
+3837951e9167db8e,2026-05-20,https://www.cvyl.org/team/225930/games,Glastonbury 12U Blue,Simsbury 12U Blue,4,5,completed,regular_season,accepted,Official final score,a1f42836adcae93c
+e2394b98a4d0aa3e,2026-05-20,https://www.cvyl.org/team/225939/games,West Hartford 12U Green,South Windsor 12U,5,8,completed,regular_season,accepted,Official final score,3de5b91442109722
+68ae45447cba6b4a,2026-05-20,https://www.cvyl.org/team/225918/games,Tolland 12U,Vernon 12U,2,11,completed,regular_season,accepted,Official final score,50831502a7ebea63
+900b81fa7ff1b7ff,2026-05-20,https://www.cvyl.org/team/225914/games,South Hadley 12U,Westfield 12U Red,1,19,completed,regular_season,accepted,Official final score,eb3c69fde4c43223
+40818739d53340c3,2026-05-21,https://www.cvyl.org/team/225918/games,Tolland 12U,Colchester 12U,5,11,completed,regular_season,accepted,Official final score,21d375b689cd204b
+9551a3fb524c81c9,2026-05-21,https://www.cvyl.org/team/225906/games,Meriden 12U,Farmington 12U Red,8,3,completed,regular_season,accepted,Official final score,6adc9a26ef891e76
+e42a618379fe1c9f,2026-05-21,https://www.cvyl.org/team/225920/games,West Hartford 12U Gold,Longmeadow 12U Black,12,2,completed,regular_season,accepted,Official final score,b9a485e0382a31aa
+557a99a2ca197843,2026-05-21,https://www.cvyl.org/team/225899/games,Colchester 12U,Tolland 12U,11,5,completed,regular_season,accepted,Official final score,21d375b689cd204b
+67f4c056f078b580,2026-05-21,https://www.cvyl.org/team/225910/games,Northampton 12U,West Springfield 12U,3,9,completed,regular_season,accepted,Official final score,9606d49eff6021d6
+ad225480a03921f5,2026-05-21,https://www.cvyl.org/team/225938/games,Suffield 12U White,Westfield 12U Black,6,4,completed,regular_season,accepted,Official final score,b75a8ac3dc852d68
+3ce905e25a97d8dc,2026-05-21,https://www.cvyl.org/team/225929/games,Farmington 12U Red,Meriden 12U,3,8,completed,regular_season,accepted,Official final score,6adc9a26ef891e76
+f7c021c15b3502ca,2026-05-21,https://www.cvyl.org/team/225921/games,West Springfield 12U,Northampton 12U,9,3,completed,regular_season,accepted,Official final score,9606d49eff6021d6
+269f01831e34b147,2026-05-21,https://www.cvyl.org/team/225922/games,Westfield 12U Black,Suffield 12U White,4,6,completed,regular_season,accepted,Official final score,b75a8ac3dc852d68
+bd28a7d7e67ac445,2026-05-21,https://www.cvyl.org/team/225905/games,Longmeadow 12U Black,West Hartford 12U Gold,2,12,completed,regular_season,accepted,Official final score,b9a485e0382a31aa
+44f26fb7072b9e0f,2026-05-22,https://www.cvyl.org/team/225917/games,Suffield 12U,Burlington 12U,16,5,completed,regular_season,accepted,Official final score,2d01965d61596237
+336662f91a9fb3dd,2026-05-22,https://www.cvyl.org/team/225936/games,Somers 12U Red,East Longmeadow 12U White,8,4,completed,regular_season,accepted,Official final score,89d713f2741956e6
+e521fed12a829ec0,2026-05-22,https://www.cvyl.org/team/225929/games,Farmington 12U Red,West Hartford 12U White,5,5,completed,regular_season,accepted,Official final score,a74c2826167e0194
+51a3400a218b5e85,2026-05-22,https://www.cvyl.org/team/225912/games,Simsbury 12U A,Westfield 12U Red,1,12,completed,regular_season,accepted,Official final score,79c7b87ecf60a960
+58d0fb9c0e88dac3,2026-05-22,https://www.cvyl.org/team/225916/games,Southington 12U Blue,Wethersfield 12U A,5,8,completed,regular_season,accepted,Official final score,79ce7dd9652f2a71
+04a41f5d6b4d1901,2026-05-22,https://www.cvyl.org/team/225937/games,Southington 12U White,Wethersfield 12U B,0,8,completed,regular_season,accepted,Official final score,d0bcbcda24a62f38
+da656ced39399655,2026-05-22,https://www.cvyl.org/team/225940/games,West Hartford 12U White,Farmington 12U Red,5,5,completed,regular_season,accepted,Official final score,a74c2826167e0194
+1d3e30beaf706660,2026-05-22,https://www.cvyl.org/team/225923/games,Westfield 12U Red,Simsbury 12U A,12,1,completed,regular_season,accepted,Official final score,79c7b87ecf60a960
+9498f2663cea703d,2026-05-22,https://www.cvyl.org/team/225928/games,East Longmeadow 12U White,Somers 12U Red,4,8,completed,regular_season,accepted,Official final score,89d713f2741956e6
+b7fb1ab9def5fab9,2026-05-22,https://www.cvyl.org/team/225924/games,Wethersfield 12U A,Southington 12U Blue,8,5,completed,regular_season,accepted,Official final score,79ce7dd9652f2a71
+dbb70c9a51405c23,2026-05-22,https://www.cvyl.org/team/225943/games,Wethersfield 12U B,Southington 12U White,8,0,completed,regular_season,accepted,Official final score,d0bcbcda24a62f38
+4f63b168767322d8,2026-05-22,https://www.cvyl.org/team/225898/games,Burlington 12U,Suffield 12U,5,16,completed,regular_season,accepted,Official final score,2d01965d61596237
+db9d582c66d1f68d,2026-05-23,https://www.cvyl.org/team/225919/games,Vernon 12U,Colchester 12U,4,2,completed,regular_season,accepted,Official final score,30f8bee44d916651
+6bd8c07489a752a6,2026-05-23,https://www.cvyl.org/team/225906/games,Meriden 12U,Berlin 12U A,2,4,completed,regular_season,accepted,Official final score,b71012a8f2005021
+2dff4eb01f895107,2026-05-23,https://www.cvyl.org/team/225909/games,Newington 12U,RHAM 12U,1,7,completed,regular_season,accepted,Official final score,0c8e646897669a99
+512b619ece16b9a5,2026-05-23,https://www.cvyl.org/team/225899/games,Colchester 12U,Vernon 12U,2,4,completed,regular_season,accepted,Official final score,30f8bee44d916651
+76ae69838f64b9a2,2026-05-23,https://www.cvyl.org/team/225903/games,Glastonbury 12U White,West Hartford 12U Gold,9,10,completed,regular_season,accepted,Official final score,df917357811ec750
+b04013c039f13af6,2026-05-23,https://www.cvyl.org/team/225920/games,West Hartford 12U Gold,Glastonbury 12U White,10,9,completed,regular_season,accepted,Official final score,df917357811ec750
+72170503e7269833,2026-05-23,https://www.cvyl.org/team/225896/games,Berlin 12U A,Meriden 12U,4,2,completed,regular_season,accepted,Official final score,b71012a8f2005021
+811ad39cf4bd2435,2026-05-23,https://www.cvyl.org/team/225911/games,RHAM 12U,Newington 12U,7,1,completed,regular_season,accepted,Official final score,0c8e646897669a99
+145e4749ff562a2c,2026-05-24,https://www.cvyl.org/team/225869/games,Avon 12U B,Somers Red,,,scheduled,regular_season,excluded,No official final score reported,
+ba58baddbd8f3978,2026-05-24,https://www.cvyl.org/team/225900/games,East Longmeadow 12U A,Northampton 12U,13,1,completed,regular_season,accepted,Official final score,bbce44e6830d4adf
+70a0bb071aad553c,2026-05-24,https://www.cvyl.org/team/225910/games,Northampton 12U,East Longmeadow 12U A,1,13,completed,regular_season,accepted,Official final score,bbce44e6830d4adf
+a45fdd035023ec5c,2026-05-26,https://www.cvyl.org/team/225914/games,South Hadley 12U,Agawam 12U,3,12,completed,regular_season,accepted,Official final score,c3eec51eb7b883cd
+d92c4829e34fb5b6,2026-05-26,https://www.cvyl.org/team/225910/games,Northampton 12U,Belchertown 12U,3,5,completed,regular_season,accepted,Official final score,bc8501355ba5f0b6
+c19c7337dd724f23,2026-05-26,https://www.cvyl.org/team/225901/games,Ellington 12U,RHAM,4,8,completed,regular_season,accepted,Official final score,b38a471d6af49ad3
+88510bbb18ef2122,2026-05-26,https://www.cvyl.org/team/225938/games,Suffield 12U White,Somers 12U Red,4,3,completed,regular_season,accepted,Official final score,4bafc0a9d761b2e9
+a388cc8087b3060d,2026-05-26,https://www.cvyl.org/team/225917/games,Suffield 12U,South Windsor 12U,14,0,completed,regular_season,accepted,Official final score,0dd08f94ada5a11c
+158c3d3b470b7109,2026-05-26,https://www.cvyl.org/team/225924/games,Wethersfield 12U A,West Springfield 12U,4,7,completed,regular_season,accepted,Official final score,f434f8376b6f63d4
+eb6f2dee0eba9df0,2026-05-26,https://www.cvyl.org/team/225894/games,Belchertown 12U,Northampton 12U,5,3,completed,regular_season,accepted,Official final score,bc8501355ba5f0b6
+f023abf0071962d7,2026-05-26,https://www.cvyl.org/team/225891/games,Agawam 12U,South Hadley 12U,12,3,completed,regular_season,accepted,Official final score,c3eec51eb7b883cd
+4787f30d719d6850,2026-05-26,https://www.cvyl.org/team/225915/games,South Windsor 12U,Suffield 12U,0,14,completed,regular_season,accepted,Official final score,0dd08f94ada5a11c
+5da3b7ef7009381d,2026-05-26,https://www.cvyl.org/team/225936/games,Somers 12U Red,Suffield 12U White,3,4,completed,regular_season,accepted,Official final score,4bafc0a9d761b2e9
+96946028be6fb5fd,2026-05-26,https://www.cvyl.org/team/225921/games,West Springfield 12U,Wethersfield 12U A,7,4,completed,regular_season,accepted,Official final score,f434f8376b6f63d4
+758684e9e400fd56,2026-05-27,https://www.cvyl.org/team/225913/games,Somers 12U White,Minnechaug,,,scheduled,regular_season,accepted,Official final score,4341f1a47fa3d63c
+ca91a8a70cc155a3,2026-05-27,https://www.cvyl.org/team/225922/games,Westfield 12U Black,West Springfield 12U,,,scheduled,regular_season,accepted,Official final score,d5bdf7380683a6f7
+c51b53337d0aefb8,2026-05-27,https://www.cvyl.org/team/225936/games,Somers 12U Red,Minnechaug,,,scheduled,regular_season,accepted,Official final score,f8811cba6e1e5ecc
+67483c4a9a026198,2026-05-27,https://www.cvyl.org/team/225921/games,West Springfield 12U,Westfield 12U Black,,,scheduled,regular_season,accepted,Official final score,d5bdf7380683a6f7
+8dd4018085328c94,2026-05-27,https://www.cvyl.org/team/225897/games,Bristol 12U,Berlin 12U A,4,5,completed,regular_season,accepted,Official final score,1534b81bf5d3499d
+2ce4b71f78ea2af0,2026-05-27,https://www.cvyl.org/team/225915/games,South Windsor 12U,Colchester 12U,12,4,completed,regular_season,accepted,Official final score,d95d2d61b021ea9c
+f42e3c50c3686c61,2026-05-27,https://www.cvyl.org/team/225896/games,Berlin 12U A,Bristol 12U,5,4,completed,regular_season,accepted,Official final score,1534b81bf5d3499d
+742622ef21dfbac1,2026-05-27,https://www.cvyl.org/team/225925/games,Wolcott 12U,Farmington 12U Black,14,5,completed,regular_season,accepted,Official final score,9f02dcff5b39060c
+dfdfd9959373e6f4,2026-05-27,https://www.cvyl.org/team/225923/games,Westfield 12U Red,Longmeadow 12U Black,14,1,completed,regular_season,accepted,Official final score,da018ceaebff5112
+cc89292542bf13cf,2026-05-27,https://www.cvyl.org/team/225933/games,Minnechaug 12U White,Somers 12U Red,6,1,completed,regular_season,accepted,Official final score,f8811cba6e1e5ecc
+6430c25698fe98a8,2026-05-27,https://www.cvyl.org/team/225908/games,Minnechaug 12U,Somers 12U White,11,5,completed,regular_season,accepted,Official final score,4341f1a47fa3d63c
+ab594124b8ea069a,2026-05-27,https://www.cvyl.org/team/225899/games,Colchester 12U,South Windsor 12U,4,12,completed,regular_season,accepted,Official final score,d95d2d61b021ea9c
+ec1a58ae0cb9b5f2,2026-05-27,https://www.cvyl.org/team/225919/games,Vernon 12U,West Hartford 12U Green,3,4,completed,regular_season,accepted,Official final score,8cf4eff057a6e24d
+99c79d7ed7b6f3b6,2026-05-27,https://www.cvyl.org/team/225938/games,Suffield 12U White,West Hartford 12U White,7,0,completed,regular_season,accepted,Official final score,a90de6e88f2a9b16
+4ecd19b17de47def,2026-05-27,https://www.cvyl.org/team/225922/games,Westfield 12U Black,West Springfield,4,3,completed,regular_season,accepted,Official final score,d5bdf7380683a6f7
+2b15c28ed761a22b,2026-05-27,https://www.cvyl.org/team/225913/games,Somers 12U White,Minnechaug 12U,5,11,completed,regular_season,accepted,Official final score,4341f1a47fa3d63c
+03fc8f0dc937ca07,2026-05-27,https://www.cvyl.org/team/225936/games,Somers 12U Red,Minnechaug 12U White,1,6,completed,regular_season,accepted,Official final score,f8811cba6e1e5ecc
+681b1242eeb8db9b,2026-05-27,https://www.cvyl.org/team/225940/games,West Hartford 12U White,Suffield 12U White,0,7,completed,regular_season,accepted,Official final score,a90de6e88f2a9b16
+d47250cfca6e7ba8,2026-05-27,https://www.cvyl.org/team/225939/games,West Hartford 12U Green,Vernon 12U,4,3,completed,regular_season,accepted,Official final score,8cf4eff057a6e24d
+596b2455b04f45a0,2026-05-27,https://www.cvyl.org/team/225905/games,Longmeadow 12U Black,Westfield 12U Red,1,14,completed,regular_season,accepted,Official final score,da018ceaebff5112
+d728348c8fc7eb03,2026-05-27,https://www.cvyl.org/team/225902/games,Farmington 12U Black,Wolcott 12U,5,14,completed,regular_season,accepted,Official final score,9f02dcff5b39060c
+dc51067f761670d6,2026-05-28,https://www.cvyl.org/team/225905/games,Longmeadow 12U Black,Agawam 12U,8,7,completed,regular_season,accepted,Official final score,d1e69fc46fb07798
+6e90620433302c4e,2026-05-28,https://www.cvyl.org/team/225920/games,West Hartford 12U Gold,Bristol 12U,12,0,completed,regular_season,accepted,Official final score,bebe3111f551a656
+836eb17cd1e3d779,2026-05-28,https://www.cvyl.org/team/225891/games,Agawam 12U,Longmeadow 12U Black,7,8,completed,regular_season,accepted,Official final score,d1e69fc46fb07798
+f18ea8676a87072a,2026-05-28,https://www.cvyl.org/team/225897/games,Bristol 12U,West Hartford 12U Gold,0,12,completed,regular_season,accepted,Official final score,bebe3111f551a656
+9b75633bf7af54b3,2026-05-29,https://www.cvyl.org/team/225921/games,West Springfield 12U,Agawam 12U,,,scheduled,regular_season,excluded,No official final score reported,
+d755b291e40b8781,2026-05-29,https://www.cvyl.org/team/225891/games,Agawam 12U,West Springfield 12U,,,scheduled,regular_season,excluded,No official final score reported,
+1aff0ea25a79407e,2026-05-29,https://www.cvyl.org/team/225922/games,Westfield 12U Black,Berkshires,,,scheduled,regular_season,excluded,No official final score reported,
+91466487f4f43c71,2026-05-29,https://www.cvyl.org/team/225907/games,Middletown 12U,Meriden 12U,2,7,completed,regular_season,accepted,Official final score,c04cc88ac9ae1194
+c8f609f8e854878c,2026-05-29,https://www.cvyl.org/team/225917/games,Suffield 12U,Simsbury 12U A,14,3,completed,regular_season,accepted,Official final score,fa4d4716028e1298
+b95f9560d9276ade,2026-05-29,https://www.cvyl.org/team/225930/games,Glastonbury 12U Blue,Simsbury 12U Blue,9,2,completed,regular_season,accepted,Official final score,fa9658394902cf3e
+7edd002b3bb04f0c,2026-05-29,https://www.cvyl.org/team/225935/games,Simsbury 12U Blue,Glastonbury 12U Blue,2,9,completed,regular_season,accepted,Official final score,fa9658394902cf3e
+ac7bcdf5c5e2bd7a,2026-05-29,https://www.cvyl.org/team/225906/games,Meriden 12U,Middletown 12U,7,2,completed,regular_season,accepted,Official final score,c04cc88ac9ae1194
+452960cf89b5091a,2026-05-29,https://www.cvyl.org/team/225912/games,Simsbury 12U A,Suffield 12U,3,14,completed,regular_season,accepted,Official final score,fa4d4716028e1298
+b1eb2bc0c207b555,2026-05-30,https://www.cvyl.org/team/225903/games,Glastonbury 12U White,Wethersfield 12U A,,,scheduled,regular_season,excluded,No official final score reported,
+824ef9dd33d9d927,2026-05-30,https://www.cvyl.org/team/225924/games,Wethersfield 12U A,Glastonbury 12U White,,,scheduled,regular_season,excluded,No official final score reported,
+b6e628e97c13a32a,2026-05-30,https://www.cvyl.org/team/225930/games,Glastonbury 12U Blue,Wethersfield 12U B,,,scheduled,regular_season,excluded,No official final score reported,
+1846402763e83d4a,2026-05-30,https://www.cvyl.org/team/225943/games,Wethersfield 12U B,Glastonbury 12U Blue,,,scheduled,regular_season,excluded,No official final score reported,
+ae15fd5d3f235489,2026-05-30,https://www.cvyl.org/team/225904/games,Granby 12U,Avon 12U,3,2,completed,regular_season,accepted,Official final score,034763b5f73b89fc
+45aa932251d9a5d6,2026-05-30,https://www.cvyl.org/team/225937/games,Southington 12U White,Wolcott 12U,1,10,completed,regular_season,accepted,Official final score,e75303bf51bc1f0f
+b2b48602fbe00bea,2026-05-30,https://www.cvyl.org/team/225893/games,Avon 12U,Granby 12U,2,3,completed,regular_season,accepted,Official final score,034763b5f73b89fc
+a7f97b20e0bb94a6,2026-05-30,https://www.cvyl.org/team/225925/games,Wolcott 12U,Southington 12U White,10,1,completed,regular_season,accepted,Official final score,e75303bf51bc1f0f
+e00f207dd314c56e,2026-05-31,https://www.cvyl.org/team/225903/games,Glastonbury 12U White,Avon 12U,,,scheduled,regular_season,excluded,No official final score reported,
+e015847193a86122,2026-05-31,https://www.cvyl.org/team/225893/games,Avon 12U,Glastonbury 12U White,,,scheduled,regular_season,excluded,No official final score reported,
+2648e4e3ac95f616,2026-05-31,https://www.cvyl.org/team/225940/games,West Hartford 12U White,Bristol 12U,3,6,completed,regular_season,accepted,Official final score,069ad8df63b428be
+9bfd2783bf881df8,2026-05-31,https://www.cvyl.org/team/225897/games,Bristol 12U,West Hartford 12U White,6,3,completed,regular_season,accepted,Official final score,069ad8df63b428be
+27930f94bb692f9e,2026-05-31,https://www.cvyl.org/team/225904/games,Granby 12U,Paul Bowers Lacrosse Tournament,,,scheduled,tournament,excluded,No official final score reported,
+6278ef844168a52e,2026-06-01,https://www.cvyl.org/team/225928/games,East Longmeadow 12U White,Glastonbury 12U Blue,10,1,completed,postseason_window,accepted,Official final score,0f0b6e9a607444d3
+0b4e68bf5683cf1a,2026-06-01,https://www.cvyl.org/team/225894/games,Belchertown 12U,Simsbury,6,3,completed,tournament,excluded,Explicit non-league event or unresolved tournament,
+fd1f2cde389d1955,2026-06-01,https://www.cvyl.org/team/225930/games,Glastonbury 12U Blue,East Longmeadow 12U White,1,10,completed,postseason_window,accepted,Official final score,0f0b6e9a607444d3
+da55b86bc21ec738,2026-06-02,https://www.cvyl.org/team/225904/games,Granby 12U,Bristol 12U,1,4,completed,postseason_window,accepted,Official final score,68e1e03a593ff341
+0b565f798e5ae5ec,2026-06-02,https://www.cvyl.org/team/225897/games,Bristol 12U,Granby 12U,4,1,completed,postseason_window,accepted,Official final score,68e1e03a593ff341
+053e6b33b4d2ec2c,2026-06-02,https://www.cvyl.org/team/225937/games,Southington 12U White,West Hartford 12U White,7,1,completed,postseason_window,accepted,Official final score,1b688f90f914a9ff
+58fdc6b13b748052,2026-06-02,https://www.cvyl.org/team/225940/games,West Hartford 12U White,Southington 12U White,1,7,completed,postseason_window,accepted,Official final score,1b688f90f914a9ff
+fe07997ac93e3741,2026-06-03,https://www.cvyl.org/team/225943/games,Wethersfield 12U B,Avon 12U B,3,2,completed,postseason_window,accepted,Official final score,fca0bb2477b5fdc7
+e90cec658ee3ca5f,2026-06-03,https://www.cvyl.org/team/225906/games,Meriden 12U,Middletown 12U,9,1,completed,postseason_window,accepted,Official final score,ea827a438351e856
+e7162a052c6da1b9,2026-06-03,https://www.cvyl.org/team/225914/games,South Hadley 12U,Northampton 12U,8,0,completed,postseason_window,accepted,Official final score,5b8211c62e397f17
+440cedd09d6fc824,2026-06-03,https://www.cvyl.org/team/225922/games,Westfield 12U Black,Simsbury 14U Blue,9,5,completed,postseason_window,excluded,Opponent not confirmed as one of the 47 configured U12 teams,
+54ce4c1969e7f7ff,2026-06-03,https://www.cvyl.org/team/225915/games,South Windsor 12U,Southington 12U Blue,3,16,completed,postseason_window,accepted,Official final score,515400ed84f2a257
+be5f46e80b98aafd,2026-06-03,https://www.cvyl.org/team/225901/games,Ellington 12U,Vernon 12U,5,3,completed,postseason_window,accepted,Official final score,98bb074ece728f37
+82ef6448640b3b46,2026-06-03,https://www.cvyl.org/team/225911/games,RHAM 12U,West Hartford Green,6,3,completed,confirmed_playoff,accepted,Official final score,74655f07bbe79d74
+50ecc1239acbfaea,2026-06-03,https://www.cvyl.org/team/225869/games,Avon 12U B,Wethersfield 12U B,2,3,completed,postseason_window,accepted,Official final score,fca0bb2477b5fdc7
+5692e221e01aa7e8,2026-06-03,https://www.cvyl.org/team/225919/games,Vernon 12U,Ellington 12U,3,5,completed,postseason_window,accepted,Official final score,98bb074ece728f37
+42cc10f7ace2c1e5,2026-06-03,https://www.cvyl.org/team/225907/games,Middletown 12U,Meriden 12U,1,9,completed,postseason_window,accepted,Official final score,ea827a438351e856
+f2ce1e11101cba24,2026-06-03,https://www.cvyl.org/team/225910/games,Northampton 12U,South Hadley 12U,0,8,completed,postseason_window,accepted,Official final score,5b8211c62e397f17
+d58cebcc36a968c4,2026-06-03,https://www.cvyl.org/team/225916/games,Southington 12U Blue,South Windsor 12U,16,3,completed,postseason_window,accepted,Official final score,515400ed84f2a257
+f249adf23da252ee,2026-06-04,https://www.cvyl.org/team/225925/games,Wolcott 12U,Berlin 12U A,9,4,completed,postseason_window,accepted,Official final score,62ac14b5a35221e3
+1d9aa11657f53c92,2026-06-04,https://www.cvyl.org/team/225899/games,Colchester 12U,Tolland,10,3,completed,confirmed_playoff,accepted,Official final score,60f05c17e882c12b
+f2a77740f5ad45c8,2026-06-04,https://www.cvyl.org/team/225896/games,Berlin 12U A,Wolcott 12U,4,9,completed,postseason_window,accepted,Official final score,62ac14b5a35221e3
+5e81041ad0a7a00b,2026-06-06,https://www.cvyl.org/team/225901/games,Ellington 12U,Wolcott 12U,6,3,completed,postseason_window,accepted,Official final score,74aeaa910ca6901a
+9ebd0076052e0a41,2026-06-06,https://www.cvyl.org/team/225925/games,Wolcott 12U,Ellington 12U,3,6,completed,postseason_window,accepted,Official final score,74aeaa910ca6901a
+dfb1fb833dea4daa,2026-06-07,https://www.cvyl.org/team/225901/games,Ellington 12U,Burlington 12U,,,scheduled,postseason_window,excluded,No official final score reported,
+3e5997867e90c6ac,2026-06-07,https://www.cvyl.org/team/225898/games,Burlington 12U,Ellington 12U,,,scheduled,postseason_window,excluded,No official final score reported,

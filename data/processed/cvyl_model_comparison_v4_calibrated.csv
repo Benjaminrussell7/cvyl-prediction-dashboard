@@ -1,157 +1,222 @@
 game_date,home_team,away_team,actual_winner,power_v3_recency_predicted_winner,power_v3_recency_win_probability,power_v3_calibrated_predicted_winner,power_v3_calibrated_win_probability,power_v3_recency_correct,power_v3_calibrated_correct
 2026-04-04,Meriden 12U,Burlington 12U,Burlington 12U,Meriden 12U,0.5,Meriden 12U,0.5,False,False
+2026-04-06,Farmington 12U Black,Burlington 12U,Burlington 12U,Burlington 12U,0.5544704649604273,Burlington 12U,0.5724041114770213,True,True
 2026-04-09,Suffield 12U White,Westfield 12U Black,Suffield 12U White,Suffield 12U White,0.5,Suffield 12U White,0.5,True,True
 2026-04-09,West Hartford 12U Gold,Ellington 12U,West Hartford 12U Gold,West Hartford 12U Gold,0.5,West Hartford 12U Gold,0.5,True,True
 2026-04-10,East Longmeadow 12U A,Westfield 12U Red,Westfield 12U Red,East Longmeadow 12U A,0.5,East Longmeadow 12U A,0.5,False,False
 2026-04-11,Minnechaug 12U White,Westfield 12U Black,Tie,Minnechaug 12U White,0.5156199157230156,Minnechaug 12U White,0.520821285372743,False,False
 2026-04-11,Minnechaug 12U,South Hadley 12U,Minnechaug 12U,Minnechaug 12U,0.5,Minnechaug 12U,0.5,True,True
-2026-04-11,Meriden 12U,Newington 12U,Newington 12U,Newington 12U,0.5544704649604273,Newington 12U,0.5724041114770214,True,True
+2026-04-11,Meriden 12U,Newington 12U,Newington 12U,Newington 12U,0.551827675208356,Newington 12U,0.5689113013546725,True,True
 2026-04-12,East Longmeadow 12U White,Northampton 12U,East Longmeadow 12U White,East Longmeadow 12U White,0.5,East Longmeadow 12U White,0.5,True,True
 2026-04-13,Minnechaug 12U,Westfield 12U Red,Westfield 12U Red,Westfield 12U Red,0.5078118642792044,Westfield 12U Red,0.5104151598873646,True,True
-2026-04-14,South Hadley 12U,East Longmeadow 12U A,East Longmeadow 12U A,East Longmeadow 12U A,0.5067690497193775,East Longmeadow 12U A,0.509024970774002,True,True
-2026-04-15,Granby 12U,Somers 12U White,Somers 12U White,Granby 12U,0.5,Granby 12U,0.5,False,False
-2026-04-15,Somers Juniors,Granby 12U,Somers Juniors,Somers Juniors,0.5467381519846138,Somers Juniors,0.5621765008857981,True,True
-2026-04-15,Agawam 12U,Westfield 12U Red,Westfield 12U Red,Westfield 12U Red,0.6096574560265562,Westfield 12U Red,0.6443962479683962,True,True
-2026-04-15,Newington 12U,Wolcott 12U,Wolcott 12U,Newington 12U,0.5095764374156179,Newington 12U,0.512767368917374,False,False
+2026-04-14,South Hadley 12U,East Longmeadow 12U A,East Longmeadow 12U A,East Longmeadow 12U A,0.5067419787230966,East Longmeadow 12U A,0.5089888812369089,True,True
+2026-04-15,Northampton 12U,Westfield 12U Black,Westfield 12U Black,Westfield 12U Black,0.5184440083697583,Westfield 12U Black,0.52458333688234,True,True
+2026-04-15,Agawam 12U,Westfield 12U Red,Westfield 12U Red,Westfield 12U Red,0.6096643821909944,Westfield 12U Red,0.6444051403490922,True,True
+2026-04-15,Newington 12U,Wolcott 12U,Wolcott 12U,Newington 12U,0.5096536096075929,Newington 12U,0.5128702355803819,False,False
 2026-04-16,Southington 12U Blue,Bristol 12U,Southington 12U Blue,Southington 12U Blue,0.5,Southington 12U Blue,0.5,True,True
-2026-04-16,Northampton 12U,East Longmeadow 12U A,East Longmeadow 12U A,East Longmeadow 12U A,0.5032681270646562,East Longmeadow 12U A,0.5043574544883824,True,True
-2026-04-17,Agawam 12U,Minnechaug 12U,Minnechaug 12U,Minnechaug 12U,0.5789778639878678,Minnechaug 12U,0.604624528697204,True,True
-2026-04-17,Somers 12U Red,Westfield 12U Black,Westfield 12U Black,Somers 12U Red,0.5129861312544388,Somers 12U Red,0.5173118137844613,False,False
-2026-04-17,Minnechaug 12U White,Belchertown 12U,Minnechaug 12U White,Belchertown 12U,0.500530408202909,Belchertown 12U,0.5007072107308812,False,False
-2026-04-18,Meriden 12U,Wolcott 12U,Wolcott 12U,Wolcott 12U,0.6129586015354527,Wolcott 12U,0.6486296214129577,True,True
-2026-04-19,Simsbury 12U Blue,Somers 12U Red,Somers 12U Red,Simsbury 12U Blue,0.5109756419147513,Simsbury 12U Blue,0.5146323611213716,False,False
+2026-04-16,Northampton 12U,East Longmeadow 12U A,East Longmeadow 12U A,East Longmeadow 12U A,0.5243546426720612,East Longmeadow 12U A,0.5324528875478503,True,True
+2026-04-17,Agawam 12U,Minnechaug 12U,Minnechaug 12U,Minnechaug 12U,0.5790017875387257,Minnechaug 12U,0.604655810400438,True,True
+2026-04-17,Somers 12U Red,Westfield 12U Black,Westfield 12U Black,Westfield 12U Black,0.5077160055508319,Westfield 12U Black,0.5102873722177566,True,True
+2026-04-17,Minnechaug 12U White,Belchertown 12U,Minnechaug 12U White,Minnechaug 12U White,0.5016174548159161,Minnechaug 12U White,0.5021566005702367,True,True
+2026-04-18,Meriden 12U,Wolcott 12U,Wolcott 12U,Wolcott 12U,0.6107456966387028,Wolcott 12U,0.6457928931502567,True,True
+2026-04-19,Simsbury 12U Blue,Somers 12U Red,Somers 12U Red,Simsbury 12U Blue,0.5088259968823279,Simsbury 12U Blue,0.5117670452180005,False,False
 2026-04-19,Middletown 12U,Bristol 12U,Bristol 12U,Middletown 12U,0.5493182844307847,Middletown 12U,0.5655920253890571,False,False
 2026-04-20,South Windsor 12U,Southington 12U Blue,South Windsor 12U,Southington 12U Blue,0.568096189569272,Southington 12U Blue,0.5903591950034939,False,False
-2026-04-20,Suffield 12U,Somers 12U White,Suffield 12U,Somers 12U White,0.5454384388584712,Somers 12U White,0.5604549849119667,False,False
-2026-04-21,Suffield 12U White,East Longmeadow 12U White,Suffield 12U White,East Longmeadow 12U White,0.5123904566881584,East Longmeadow 12U White,0.5165179788595897,False,False
+2026-04-20,Suffield 12U,Somers 12U White,Suffield 12U,Suffield 12U,0.5,Suffield 12U,0.5,True,True
+2026-04-21,Suffield 12U White,East Longmeadow 12U White,Suffield 12U White,East Longmeadow 12U White,0.5106395399305106,East Longmeadow 12U White,0.5141843879896786,False,False
 2026-04-21,Wethersfield 12U B,Simsbury 12U Blue,Wethersfield 12U B,Wethersfield 12U B,0.5103634926959736,Wethersfield 12U B,0.5138164512893172,True,True
-2026-04-21,Somers 12U Red,West Springfield 12U,West Springfield 12U,West Springfield 12U,0.5036253791823382,West Springfield 12U,0.504833773024143,True,True
-2026-04-21,Somers 12U White,West Springfield 12U,Somers 12U White,West Springfield 12U,0.5184274372035125,West Springfield 12U,0.5245612653510858,False,False
+2026-04-21,Somers 12U Red,West Springfield 12U,West Springfield 12U,West Springfield 12U,0.5018132054566792,West Springfield 12U,0.5024175990327977,True,True
+2026-04-21,Somers 12U White,West Springfield 12U,Somers 12U White,West Springfield 12U,0.5587432133445497,West Springfield 12U,0.578044423004719,False,False
 2026-04-22,West Hartford 12U Green,Farmington 12U Red,West Hartford 12U Green,West Hartford 12U Green,0.5,West Hartford 12U Green,0.5,True,True
-2026-04-22,South Windsor 12U,Suffield 12U,Suffield 12U,Suffield 12U,0.5527904142075906,Suffield 12U,0.5701840476767397,True,True
-2026-04-22,Granby 12U,Newington 12U,Granby 12U,Newington 12U,0.57591924483203,Newington 12U,0.6006221495120727,False,False
+2026-04-22,South Windsor 12U,Suffield 12U,Suffield 12U,Suffield 12U,0.5439590222577948,Suffield 12U,0.5584946737465788,True,True
+2026-04-22,Glastonbury 12U Blue,West Hartford 12U White,Glastonbury 12U Blue,Glastonbury 12U Blue,0.5,Glastonbury 12U Blue,0.5,True,True
+2026-04-22,Granby 12U,Newington 12U,Granby 12U,Granby 12U,0.5278547113726473,Granby 12U,0.5371097421259916,True,True
 2026-04-22,RHAM 12U,Vernon 12U,RHAM 12U,RHAM 12U,0.5,RHAM 12U,0.5,True,True
-2026-04-22,Southington 12U Blue,Wolcott 12U,Southington 12U Blue,Wolcott 12U,0.5197583003826307,Wolcott 12U,0.5263337368464654,False,False
-2026-04-23,West Hartford 12U Gold,Farmington 12U Black,West Hartford 12U Gold,West Hartford 12U Gold,0.5493182844307847,West Hartford 12U Gold,0.5655920253890571,True,True
-2026-04-23,Suffield 12U,Ellington 12U,Suffield 12U,Suffield 12U,0.6654491768040989,Suffield 12U,0.7144096197221885,True,True
+2026-04-22,Southington 12U Blue,Wolcott 12U,Southington 12U Blue,Wolcott 12U,0.5197396842732883,Wolcott 12U,0.5263089454771313,False,False
+2026-04-23,West Hartford 12U Gold,Farmington 12U Black,West Hartford 12U Gold,West Hartford 12U Gold,0.610130804604542,West Hartford 12U Gold,0.6450038730334939,True,True
+2026-04-23,Suffield 12U,Ellington 12U,Suffield 12U,Suffield 12U,0.6587008927828575,Suffield 12U,0.706133849457781,True,True
 2026-04-24,Simsbury 12U A,Wethersfield 12U A,Wethersfield 12U A,Simsbury 12U A,0.5,Simsbury 12U A,0.5,False,False
-2026-04-24,Berlin 12U A,Wolcott 12U,Wolcott 12U,Wolcott 12U,0.507462088797423,Wolcott 12U,0.509948877212089,True,True
-2026-04-24,Southington 12U White,Bristol 12U,Bristol 12U,Southington 12U White,0.5496217531148492,Southington 12U White,0.5659935751262738,False,False
-2026-04-24,Colchester 12U,Middletown 12U,Colchester 12U,Colchester 12U,0.5152087718969428,Colchester 12U,0.5202734987841187,True,True
-2026-04-25,Avon 12U B,West Hartford 12U White,Avon 12U B,Avon 12U B,0.5,Avon 12U B,0.5,True,True
-2026-04-25,Westfield 12U Black,Minnechaug 12U White,Minnechaug 12U White,Minnechaug 12U White,0.5291420855256732,Minnechaug 12U White,0.5388219057612529,True,True
-2026-04-25,Ellington 12U,Vernon 12U,Ellington 12U,Vernon 12U,0.5198292298010319,Vernon 12U,0.5264281941620135,False,False
-2026-04-25,Avon 12U,Southington 12U Blue,Avon 12U,Southington 12U Blue,0.5881355742680768,Southington 12U Blue,0.6165706837662946,False,False
-2026-04-25,Granby 12U,Suffield Juniors 1 Blue,Suffield Juniors 1 Blue,Suffield Juniors 1 Blue,0.5426006033261399,Suffield Juniors 1 Blue,0.5566939897899259,True,True
-2026-04-25,West Hartford 12U Gold,Newington 12U,West Hartford 12U Gold,West Hartford 12U Gold,0.6718390800156713,West Hartford 12U Gold,0.7221904342389401,True,True
-2026-04-25,Suffield 12U White,Simsbury 12U Blue,Suffield 12U White,Suffield 12U White,0.588890083174527,Suffield 12U White,0.6175523147775016,True,True
-2026-04-26,Somers 12U White,Simsbury 12U A,Somers 12U White,Somers 12U White,0.527015593985854,Somers 12U White,0.5359935376311874,True,True
-2026-04-26,Avon 12U B,West Hartford 12U Green,West Hartford 12U Green,West Hartford 12U Green,0.5312093733737562,West Hartford 12U Green,0.5415704832167998,True,True
-2026-04-26,Avon 12U,West Hartford 12U Gold,West Hartford 12U Gold,West Hartford 12U Gold,0.5670696736394081,West Hartford 12U Gold,0.5890098911676649,True,True
-2026-04-26,Farmington 12U Red,Simsbury 12U Blue,Farmington 12U Red,Simsbury 12U Blue,0.5259443690284293,Simsbury 12U Blue,0.5345683523008564,False,False
-2026-04-26,RHAM 12U,Tolland 12U,RHAM 12U,RHAM 12U,0.5700693287971472,RHAM 12U,0.5929511196474145,True,True
-2026-04-26,Wethersfield 12U A,Glastonbury 12U White,Wethersfield 12U A,Glastonbury 12U White,0.5018091964088784,Glastonbury 12U White,0.5024122536902843,False,False
-2026-04-26,Minnechaug 12U,Suffield 12U,Suffield 12U,Suffield 12U,0.5868720866875698,Suffield 12U,0.6149259414500794,True,True
-2026-04-26,Minnechaug 12U White,Suffield 12U White,Minnechaug 12U White,Minnechaug 12U White,0.5076474361835747,Minnechaug 12U White,0.5101959631783559,True,True
-2026-04-26,Wethersfield 12U B,Glastonbury 12U Blue,Wethersfield 12U B,Wethersfield 12U B,0.5120248572908483,Wethersfield 12U B,0.5160307389967377,True,True
-2026-04-27,Minnechaug 12U,Longmeadow 12U Black,Minnechaug 12U,Minnechaug 12U,0.5723498930370046,Minnechaug 12U,0.5959440757086428,True,True
-2026-04-27,Westfield 12U Black,East Longmeadow 12U White,Tie,East Longmeadow 12U White,0.5207509617916275,East Longmeadow 12U White,0.5276555962777281,False,False
-2026-04-27,Farmington 12U Black,Simsbury 12U A,Farmington 12U Black,Farmington 12U Black,0.5285191946035992,Farmington 12U Black,0.5379935310010658,True,True
-2026-04-27,Bristol 12U,Newington 12U,Bristol 12U,Bristol 12U,0.5972964056416911,Bristol 12U,0.6284602488291077,True,True
-2026-04-27,Southington 12U White,West Hartford 12U White,Southington 12U White,West Hartford 12U White,0.5263099741453614,West Hartford 12U White,0.535054791031474,False,False
-2026-04-28,Agawam 12U,East Longmeadow 12U A,Agawam 12U,East Longmeadow 12U A,0.5916929221405172,East Longmeadow 12U A,0.6211952018834134,False,False
-2026-04-28,Southington 12U Blue,Berlin 12U A,Southington 12U Blue,Southington 12U Blue,0.5613765724656232,Southington 12U Blue,0.5815162633704397,True,True
-2026-04-28,South Hadley 12U,Belchertown 12U,Belchertown 12U,Belchertown 12U,0.5653733982009295,Belchertown 12U,0.5867789496330535,True,True
-2026-04-28,Colchester 12U,Glastonbury 12U Blue,Colchester 12U,Colchester 12U,0.5593010486960401,Colchester 12U,0.5787801630370945,True,True
-2026-04-28,Wolcott 12U,Burlington 12U,Burlington 12U,Burlington 12U,0.5549147145694486,Burlington 12U,0.5729909440249714,True,True
-2026-04-28,Wethersfield 12U B,RHAM 12U,RHAM 12U,RHAM 12U,0.565748615481446,RHAM 12U,0.5872725703903254,True,True
-2026-04-28,West Springfield 12U,Northampton 12U,West Springfield 12U,West Springfield 12U,0.5657249973754742,West Springfield 12U,0.5872415016064164,True,True
-2026-04-29,West Hartford 12U Gold,Southington 12U Blue,West Hartford 12U Gold,West Hartford 12U Gold,0.576436623855955,West Hartford 12U Gold,0.6012995866642759,True,True
-2026-04-29,Granby 12U,South Windsor 12U,South Windsor 12U,South Windsor 12U,0.531374589544736,South Windsor 12U,0.5417901008510339,True,True
-2026-04-29,Suffield 12U,Westfield 12U Red,Westfield 12U Red,Suffield 12U,0.5173192748780971,Suffield 12U,0.5230851841925053,False,False
-2026-04-29,Simsbury 12U Blue,West Hartford 12U White,Simsbury 12U Blue,West Hartford 12U White,0.513145334822561,West Hartford 12U White,0.5175239724823676,False,False
-2026-04-29,Somers 12U Red,Longmeadow 12U White,Somers 12U Red,Longmeadow 12U White,0.509854510322562,Longmeadow 12U White,0.5131380239152863,False,False
-2026-04-29,Belchertown 12U,Northampton 12U,Belchertown 12U,Belchertown 12U,0.5728639015934126,Belchertown 12U,0.596618223432495,True,True
-2026-04-29,Newington 12U,Vernon 12U,Vernon 12U,Vernon 12U,0.5238944613296923,Vernon 12U,0.5318404229485363,True,True
-2026-04-30,Westfield 12U Black,Agawam 12U,Agawam 12U,Westfield 12U Black,0.5176534724155804,Westfield 12U Black,0.5235303570984632,False,False
-2026-04-30,Bristol 12U,Wolcott 12U,Wolcott 12U,Wolcott 12U,0.5131761802784727,Wolcott 12U,0.5175650775978367,True,True
-2026-04-30,West Hartford 12U Green,Glastonbury 12U Blue,West Hartford 12U Green,West Hartford 12U Green,0.6647885798161081,West Hartford 12U Green,0.7136021166654611,True,True
-2026-04-30,West Hartford 12U Gold,Glastonbury 12U White,West Hartford 12U Gold,West Hartford 12U Gold,0.6885844658054735,West Hartford 12U Gold,0.742310669039094,True,True
-2026-04-30,West Springfield 12U,East Longmeadow 12U A,West Springfield 12U,West Springfield 12U,0.590523272430885,West Springfield 12U,0.6196757002415906,True,True
-2026-04-30,Ellington 12U,Somers 12U White,Somers 12U White,Somers 12U White,0.627779686581714,Somers 12U White,0.6675084990294544,True,True
-2026-05-01,Berlin 12U A,Bristol 12U,Berlin 12U A,Bristol 12U,0.5414765942104593,Bristol 12U,0.5552035405845028,False,False
-2026-05-01,Wolcott 12U,Middletown 12U,Wolcott 12U,Wolcott 12U,0.5495738271844628,Wolcott 12U,0.5659301620451388,True,True
-2026-05-01,Somers 12U White,South Hadley 12U,Somers 12U White,Somers 12U White,0.669274340434384,Somers 12U White,0.7190740282918313,True,True
-2026-05-01,East Longmeadow 12U A,Minnechaug 12U,Minnechaug 12U,Minnechaug 12U,0.6768526488569948,Minnechaug 12U,0.7282562745188599,True,True
-2026-05-02,Westfield 12U Black,Simsbury 12U Blue,Westfield 12U Black,Westfield 12U Black,0.508059861720579,Westfield 12U Black,0.5107457583529965,True,True
-2026-05-02,Vernon 12U,RHAM 12U,RHAM 12U,RHAM 12U,0.6997029638640619,RHAM 12U,0.7554409951523166,True,True
-2026-05-02,Middletown 12U,Burlington 12U,Burlington 12U,Burlington 12U,0.6334039339066224,Burlington 12U,0.6746143983755,True,True
-2026-05-02,Newington 12U,West Hartford 12U White,Newington 12U,West Hartford 12U White,0.5234536255522764,West Hartford 12U White,0.531253666403523,False,False
-2026-05-02,Simsbury 12U A,Granby 12U,Simsbury 12U A,Granby 12U,0.5072947940423166,Granby 12U,0.5097258553190477,False,False
-2026-05-02,South Windsor 12U,Tolland 12U,South Windsor 12U,South Windsor 12U,0.5662052783855597,South Windsor 12U,0.5878732347362704,True,True
-2026-05-02,Avon 12U B,Farmington 12U Red,Avon 12U B,Avon 12U B,0.5122348695755569,Avon 12U B,0.5163106272099146,True,True
-2026-05-02,Westfield 12U Red,Somers 12U White,Westfield 12U Red,Westfield 12U Red,0.5610187574705852,Westfield 12U Red,0.5810447202485254,True,True
-2026-05-03,Simsbury 12U Blue,West Hartford 12U Green,West Hartford 12U Green,West Hartford 12U Green,0.6768122424830969,West Hartford 12U Green,0.7282075275215405,True,True
-2026-05-03,Minnechaug 12U White,East Longmeadow 12U White,Minnechaug 12U White,Minnechaug 12U White,0.6192509922757461,Minnechaug 12U White,0.6566709442091287,True,True
-2026-05-03,RHAM 12U,Colchester 12U,RHAM 12U,RHAM 12U,0.5888230902089605,RHAM 12U,0.6174651723431647,True,True
-2026-05-03,Simsbury 12U A,West Hartford 12U Gold,West Hartford 12U Gold,West Hartford 12U Gold,0.72861476439559,West Hartford 12U Gold,0.7886501069954565,True,True
-2026-05-03,Middletown 12U,Berlin 12U A,Middletown 12U,Berlin 12U A,0.5710372530350019,Berlin 12U A,0.594221771691517,False,False
-2026-05-03,Farmington 12U Red,Wethersfield 12U B,Farmington 12U Red,Farmington 12U Red,0.5121496173689832,Farmington 12U Red,0.5161970101642654,True,True
-2026-05-03,Farmington 12U Black,Wethersfield 12U A,Wethersfield 12U A,Wethersfield 12U A,0.5356045619461544,Wethersfield 12U A,0.5474103749640853,True,True
-2026-05-04,Bristol 12U,Wolcott 12U,Wolcott 12U,Wolcott 12U,0.6203085768015535,Wolcott 12U,0.6580187630827415,True,True
-2026-05-04,Westfield 12U Red,Minnechaug 12U,Minnechaug 12U,Westfield 12U Red,0.5634760812948036,Westfield 12U Red,0.5842817628138073,False,False
-2026-05-04,West Springfield 12U,Belchertown 12U,West Springfield 12U,West Springfield 12U,0.6131969231002005,West Springfield 12U,0.6489348591571379,True,True
-2026-05-05,West Hartford 12U Green,Colchester 12U,West Hartford 12U Green,West Hartford 12U Green,0.586125877096703,West Hartford 12U Green,0.6139540291175822,True,True
-2026-05-05,Northampton 12U,Belchertown 12U,Belchertown 12U,Belchertown 12U,0.5281521025635727,Belchertown 12U,0.5375052968702325,True,True
-2026-05-05,East Longmeadow 12U A,Longmeadow 12U Black,East Longmeadow 12U A,Longmeadow 12U Black,0.53916046456072,Longmeadow 12U Black,0.5521309712809034,False,False
-2026-05-05,West Hartford 12U White,Wethersfield 12U B,West Hartford 12U White,Wethersfield 12U B,0.5866801794725263,Wethersfield 12U B,0.6146760266829172,False,False
-2026-05-05,Agawam 12U,South Hadley 12U,Agawam 12U,Agawam 12U,0.6053367128060005,Agawam 12U,0.6388406677623467,True,True
-2026-05-06,South Windsor 12U,Somers 12U White,Somers 12U White,Somers 12U White,0.5171679858048143,Somers 12U White,0.5228836519915109,True,True
-2026-05-06,Granby 12U,West Springfield 12U,West Springfield 12U,West Springfield 12U,0.7350716966162989,West Springfield 12U,0.7958699343998703,True,True
-2026-05-06,Simsbury 12U Blue,Southington 12U White,Southington 12U White,Southington 12U White,0.6122946687973713,Southington 12U White,0.6477789936708562,True,True
-2026-05-07,Bristol 12U,Burlington 12U,Burlington 12U,Burlington 12U,0.668882858641402,Burlington 12U,0.7185975556173557,True,True
-2026-05-07,Agawam 12U,Longmeadow 12U Black,Longmeadow 12U Black,Agawam 12U,0.5872446362906661,Agawam 12U,0.6154110261487985,False,False
-2026-05-07,Somers 12U Red,Suffield B,Suffield B,Somers 12U Red,0.5063109202425249,Somers 12U Red,0.5084142127844911,False,False
-2026-05-07,Suffield 12U White,Somers 12U Red,Suffield 12U White,Suffield 12U White,0.5586196517520617,Suffield 12U White,0.5778814347244544,True,True
-2026-05-08,Southington 12U White,Farmington 12U Red,Farmington 12U Red,Farmington 12U Red,0.5066827844377373,Farmington 12U Red,0.5089099665861658,True,True
-2026-05-08,Belchertown 12U,Minnechaug 12U White,Belchertown 12U,Minnechaug 12U White,0.6887203634271442,Minnechaug 12U White,0.7424722901965077,False,False
-2026-05-08,Southington 12U Blue,Farmington 12U Black,Southington 12U Blue,Southington 12U Blue,0.6173883109810434,Southington 12U Blue,0.6542944537473757,True,True
-2026-05-08,South Hadley 12U,Minnechaug 12U,Minnechaug 12U,Minnechaug 12U,0.7989705262193287,Minnechaug 12U,0.85,True,True
-2026-05-09,Granby 12U,Tolland 12U,Granby 12U,Granby 12U,0.5057963142638473,Granby 12U,0.5077281497519843,True,True
-2026-05-09,RHAM 12U,South Windsor 12U,RHAM 12U,RHAM 12U,0.6736978861458482,RHAM 12U,0.7244434400995013,True,True
-2026-05-09,Bristol 12U,Meriden 12U,Meriden 12U,Bristol 12U,0.510812221052637,Bristol 12U,0.5144145470839134,False,False
-2026-05-09,Belchertown 12U,Berkshire,Berkshire,Berkshire,0.5419363846506888,Berkshire,0.5558132811494831,True,True
-2026-05-09,Wolcott 12U,Burlington 12U,Wolcott 12U,Burlington 12U,0.51608454525843,Burlington 12U,0.5214403071449226,False,False
-2026-05-09,Middletown 12U,Newington 12U,Newington 12U,Middletown 12U,0.5043419620281261,Middletown 12U,0.5057891695195451,False,False
-2026-05-10,Middletown 12U,Vernon 12U,Vernon 12U,Vernon 12U,0.552894561020919,Vernon 12U,0.5703217062424601,True,True
-2026-05-10,Avon 12U B,Simsbury 12U Blue,Avon 12U B,Avon 12U B,0.6352325869941716,Avon 12U B,0.6769175037635123,True,True
-2026-05-10,Avon 12U,Simsbury 12U A,Avon 12U,Avon 12U,0.6281071184110817,Avon 12U,0.6679231010767747,True,True
-2026-05-11,Berlin 12U A,Meriden 12U,Meriden 12U,Meriden 12U,0.5040080775847078,Meriden 12U,0.5053440144158898,True,True
-2026-05-11,Vernon 12U,South Windsor 12U,South Windsor 12U,South Windsor 12U,0.5152643184464155,South Windsor 12U,0.5203475073677696,True,True
-2026-05-11,Minnechaug 12U White,East Longmeadow 12U White,Minnechaug 12U White,Minnechaug 12U White,0.6364389190897224,Minnechaug 12U White,0.678434825573416,True,True
-2026-05-11,Minnechaug 12U,East Longmeadow 12U A,Minnechaug 12U,Minnechaug 12U,0.7364393048121152,Minnechaug 12U,0.7973894463034849,True,True
-2026-05-11,Tolland 12U,West Hartford 12U Green,West Hartford 12U Green,West Hartford 12U Green,0.7623507559726238,West Hartford 12U Green,0.8255120126821289,True,True
-2026-05-12,Glastonbury 12U White,Suffield 12U,Suffield 12U,Suffield 12U,0.6228531068486611,Suffield 12U,0.6612570934379598,True,True
-2026-05-12,Somers 12U White,Agawam 12U,Somers 12U White,Somers 12U White,0.6385197230718238,Somers 12U White,0.6810482775545686,True,True
-2026-05-12,West Springfield 12U,South Hadley 12U,West Springfield 12U,West Springfield 12U,0.7771773567811655,West Springfield 12U,0.8410047882007825,True,True
-2026-05-12,Wolcott 12U,Southington 12U Blue,Southington 12U Blue,Wolcott 12U,0.5652832332923597,Wolcott 12U,0.5866603209829997,False,False
-2026-05-13,West Hartford 12U White,Suffield 12U White,Suffield 12U White,Suffield 12U White,0.629721677166946,Suffield 12U White,0.6699658610635713,True,True
-2026-05-13,RHAM 12U,Granby 12U,RHAM 12U,RHAM 12U,0.7256959940684764,RHAM 12U,0.7853620633284146,True,True
-2026-05-13,Farmington 12U Red,Glastonbury 12U Blue,Farmington 12U Red,Farmington 12U Red,0.6619207664697366,Farmington 12U Red,0.7100899120247395,True,True
-2026-05-13,Wethersfield 12U A,West Hartford 12U Gold,West Hartford 12U Gold,West Hartford 12U Gold,0.6431310852775788,West Hartford 12U Gold,0.6868227050291329,True,True
-2026-05-13,Newington 12U,Berlin 12U A,Berlin 12U A,Berlin 12U A,0.5118853036983012,Berlin 12U A,0.5158447502692893,True,True
-2026-05-14,East Longmeadow 12U A,Agawam 12U,Agawam 12U,Agawam 12U,0.5223226361439238,Agawam 12U,0.5297481377979414,True,True
-2026-05-14,Meriden 12U,Bristol 12U,Tie,Meriden 12U,0.5951012793502957,Meriden 12U,0.6256171174860038,False,False
-2026-05-14,Westfield 12U Red,Suffield 12U,Westfield 12U Red,Westfield 12U Red,0.5295455937436279,Westfield 12U Red,0.5393584763594598,True,True
-2026-05-15,Berlin 12U A,Middletown 12U,Berlin 12U A,Berlin 12U A,0.5941740214411637,Berlin 12U A,0.6244149992600694,True,True
-2026-05-15,Wolcott 12U,Meriden 12U,Wolcott 12U,Wolcott 12U,0.5919266885836456,Wolcott 12U,0.6214987669462595,True,True
-2026-05-15,Suffield 12U White,Glastonbury 12U Blue,Suffield 12U White,Suffield 12U White,0.6654842301369518,Suffield 12U White,0.7144524522485789,True,True
-2026-05-15,Glastonbury 12U White,Simsbury 12U A,Glastonbury 12U White,Glastonbury 12U White,0.5988710210861765,Glastonbury 12U White,0.6304973351858459,True,True
-2026-05-15,East Longmeadow 12U A,South Hadley 12U,East Longmeadow 12U A,East Longmeadow 12U A,0.5981431398021442,East Longmeadow 12U A,0.6295559195778034,True,True
-2026-05-16,Belchertown 12U,Northampton 12U,Belchertown 12U,Belchertown 12U,0.5519924864735974,Belchertown 12U,0.5691292111294848,True,True
-2026-05-17,Suffield 12U,Minnechaug 12U,Suffield 12U,Minnechaug 12U,0.5625966091782555,Minnechaug 12U,0.5831235875959446,False,False
-2026-05-17,Wethersfield 12U A,Avon 12U,Avon 12U,Avon 12U,0.5529932960455262,Avon 12U,0.5704522072687304,True,True
-2026-05-17,Suffield 12U White,Minnechaug 12U White,Tie,Minnechaug 12U White,0.5195463017785753,Minnechaug 12U White,0.5260514115835448,False,False
-2026-05-17,Wethersfield 12U B,Avon 12U,Wethersfield 12U B,Avon 12U,0.6319385511969001,Avon 12U,0.6727662083761115,False,False
-2026-05-17,RHAM 12U,West Hartford 12U Green,RHAM 12U,RHAM 12U,0.5497920179568503,RHAM 12U,0.5662188530227015,True,True
-2026-05-17,Simsbury 12U A,Glastonbury 12U White,Glastonbury 12U White,Glastonbury 12U White,0.6471826271761931,Glastonbury 12U White,0.6918758918796575,True,True
+2026-04-24,Berlin 12U A,Wolcott 12U,Wolcott 12U,Wolcott 12U,0.5073240782493043,Wolcott 12U,0.5097648944384515,True,True
+2026-04-24,Southington 12U White,Bristol 12U,Bristol 12U,Southington 12U White,0.5496566967362643,Southington 12U White,0.5660398101022301,False,False
+2026-04-24,Colchester 12U,Middletown 12U,Colchester 12U,Colchester 12U,0.5151914459821731,Colchester 12U,0.5202504141667766,True,True
+2026-04-25,Avon 12U B,West Hartford 12U White,Avon 12U B,Avon 12U B,0.5312093733737563,Avon 12U B,0.5415704832167999,True,True
+2026-04-25,Westfield 12U Black,Minnechaug 12U White,Minnechaug 12U White,Minnechaug 12U White,0.5161679927416954,Minnechaug 12U White,0.5215514804538421,True,True
+2026-04-25,Vernon 12U,Ellington 12U,Ellington 12U,Vernon 12U,0.5198168974910479,Vernon 12U,0.526411771178234,False,False
+2026-04-25,Avon 12U,Southington 12U Blue,Avon 12U,Southington 12U Blue,0.5882747174006482,Southington 12U Blue,0.6167517427892106,False,False
+2026-04-25,West Hartford 12U Gold,Newington 12U,West Hartford 12U Gold,West Hartford 12U Gold,0.6573766281480093,West Hartford 12U Gold,0.7045029659003502,True,True
+2026-04-25,Suffield 12U White,Simsbury 12U Blue,Suffield 12U White,Suffield 12U White,0.5908072591368104,Suffield 12U White,0.620044723544783,True,True
+2026-04-26,Somers 12U White,Simsbury 12U A,Somers 12U White,Simsbury 12U A,0.5099921330860034,Simsbury 12U A,0.513321464720571,False,False
+2026-04-26,Avon 12U B,West Hartford 12U Green,West Hartford 12U Green,West Hartford 12U Green,0.5324674080077324,West Hartford 12U Green,0.5432425760873557,True,True
+2026-04-26,Avon 12U,West Hartford 12U Gold,West Hartford 12U Gold,West Hartford 12U Gold,0.5733221186482182,West Hartford 12U Gold,0.597219064258721,True,True
+2026-04-26,Farmington 12U Red,Simsbury 12U Blue,Farmington 12U Red,Simsbury 12U Blue,0.525936836044602,Simsbury 12U Blue,0.5345583293391524,False,False
+2026-04-26,RHAM 12U,Tolland 12U,RHAM 12U,RHAM 12U,0.5700681098714029,RHAM 12U,0.5929495191482329,True,True
+2026-04-26,Wethersfield 12U A,Glastonbury 12U White,Wethersfield 12U A,Glastonbury 12U White,0.5017618429042199,Glastonbury 12U White,0.5023491163103407,False,False
+2026-04-26,Minnechaug 12U,Suffield 12U,Suffield 12U,Suffield 12U,0.586968156643606,Suffield 12U,0.6150510404933043,True,True
+2026-04-26,Minnechaug 12U White,Suffield 12U White,Minnechaug 12U White,Minnechaug 12U White,0.5099107244467236,Minnechaug 12U White,0.5132129533081926,True,True
+2026-04-26,Wethersfield 12U B,Glastonbury 12U Blue,Wethersfield 12U B,Glastonbury 12U Blue,0.5205481267837485,Glastonbury 12U Blue,0.5273855082618678,False,False
+2026-04-27,Minnechaug 12U,Longmeadow 12U Black,Minnechaug 12U,Minnechaug 12U,0.5722917147020314,Minnechaug 12U,0.5958677620009075,True,True
+2026-04-27,Westfield 12U Black,East Longmeadow 12U White,Tie,East Longmeadow 12U White,0.5038824060879692,East Longmeadow 12U White,0.5051764605348925,False,False
+2026-04-27,Farmington 12U Black,Simsbury 12U A,Farmington 12U Black,Simsbury 12U A,0.5146992245400902,Simsbury 12U A,0.5195945749407629,False,False
+2026-04-27,Bristol 12U,Newington 12U,Bristol 12U,Bristol 12U,0.5780240211659894,Bristol 12U,0.6033770113940278,True,True
+2026-04-27,Southington 12U White,West Hartford 12U White,Southington 12U White,Southington 12U White,0.5066610708778412,Southington 12U White,0.5088810191823215,True,True
+2026-04-28,Agawam 12U,East Longmeadow 12U A,Agawam 12U,East Longmeadow 12U A,0.5918825947772823,East Longmeadow 12U A,0.6214415106386437,False,False
+2026-04-28,Southington 12U Blue,Berlin 12U A,Southington 12U Blue,Southington 12U Blue,0.5613551989594939,Southington 12U Blue,0.5814880983136516,True,True
+2026-04-28,South Hadley 12U,Belchertown 12U,Belchertown 12U,Belchertown 12U,0.5653818862323814,Belchertown 12U,0.5867901169861911,True,True
+2026-04-28,Colchester 12U,Glastonbury 12U Blue,Colchester 12U,Colchester 12U,0.5309391728828047,Colchester 12U,0.541211297416585,True,True
+2026-04-28,Wolcott 12U,Burlington 12U,Burlington 12U,Burlington 12U,0.601831867833907,Burlington 12U,0.6343223395492803,True,True
+2026-04-28,Wethersfield 12U B,RHAM 12U,RHAM 12U,RHAM 12U,0.5586025055579409,RHAM 12U,0.5778588168477907,True,True
+2026-04-28,West Springfield 12U,Northampton 12U,West Springfield 12U,West Springfield 12U,0.5798581467125683,West Springfield 12U,0.605775313810735,True,True
+2026-04-29,West Hartford 12U Gold,Southington 12U Blue,West Hartford 12U Gold,West Hartford 12U Gold,0.574817121116903,West Hartford 12U Gold,0.5991785130805646,True,True
+2026-04-29,Granby 12U,South Windsor 12U,South Windsor 12U,Granby 12U,0.5876900413860154,Granby 12U,0.6159908431751596,False,False
+2026-04-29,Suffield 12U,Westfield 12U Red,Westfield 12U Red,Suffield 12U,0.5173188138243635,Suffield 12U,0.5230845700277251,False,False
+2026-04-29,Simsbury 12U Blue,West Hartford 12U White,Simsbury 12U Blue,Simsbury 12U Blue,0.5139330751000867,Simsbury 12U Blue,0.5185736937692623,True,True
+2026-04-29,Somers 12U Red,Longmeadow 12U White,Somers 12U Red,Longmeadow 12U White,0.5084436184389454,Longmeadow 12U White,0.5112573255703978,False,False
+2026-04-29,Belchertown 12U,Northampton 12U,Belchertown 12U,Belchertown 12U,0.5830250156748404,Belchertown 12U,0.6099110852043838,True,True
+2026-04-29,Newington 12U,Vernon 12U,Vernon 12U,Vernon 12U,0.5162913181651934,Vernon 12U,0.5217157796284917,True,True
+2026-04-30,Westfield 12U Black,Agawam 12U,Agawam 12U,Westfield 12U Black,0.5320767327391621,Westfield 12U Black,0.5427233622616966,False,False
+2026-04-30,Bristol 12U,Wolcott 12U,Wolcott 12U,Wolcott 12U,0.5158002924734593,Wolcott 12U,0.521061603069833,True,True
+2026-04-30,West Hartford 12U Green,Glastonbury 12U Blue,West Hartford 12U Green,West Hartford 12U Green,0.6371531114545624,West Hartford 12U Green,0.6793323797933614,True,True
+2026-04-30,West Hartford 12U Gold,Glastonbury 12U White,West Hartford 12U Gold,West Hartford 12U Gold,0.6872495570283061,West Hartford 12U Gold,0.740721618700089,True,True
+2026-04-30,West Springfield 12U,East Longmeadow 12U A,West Springfield 12U,West Springfield 12U,0.5888181618020325,West Springfield 12U,0.6174587614905456,True,True
+2026-04-30,Ellington 12U,Somers 12U White,Somers 12U White,Somers 12U White,0.6012002796262161,Somers 12U White,0.6335070201748606,True,True
+2026-05-01,Berlin 12U A,Bristol 12U,Berlin 12U A,Bristol 12U,0.541530137401046,Bristol 12U,0.555274549409031,False,False
+2026-05-01,Wolcott 12U,Middletown 12U,Wolcott 12U,Wolcott 12U,0.5519682144042762,Wolcott 12U,0.5690971198732977,True,True
+2026-05-01,Somers 12U White,South Hadley 12U,Somers 12U White,Somers 12U White,0.6494671732940003,Somers 12U White,0.6947166944824561,True,True
+2026-05-01,East Longmeadow 12U A,Minnechaug 12U,Minnechaug 12U,Minnechaug 12U,0.6765855532183342,Minnechaug 12U,0.7279340028438392,True,True
+2026-05-02,Westfield 12U Black,Simsbury 12U Blue,Westfield 12U Black,Westfield 12U Black,0.5216841567128933,Westfield 12U Black,0.5288981137936511,True,True
+2026-05-02,Vernon 12U,RHAM 12U,RHAM 12U,RHAM 12U,0.6998286234686217,RHAM 12U,0.7555883000793148,True,True
+2026-05-02,Middletown 12U,Burlington 12U,Burlington 12U,Burlington 12U,0.6696774203979645,Burlington 12U,0.7195644008469575,True,True
+2026-05-02,Newington 12U,West Hartford 12U White,Newington 12U,Newington 12U,0.504780705429989,Newington 12U,0.5063741228274972,True,True
+2026-05-02,Simsbury 12U A,Granby 12U,Simsbury 12U A,Granby 12U,0.5925130822220261,Granby 12U,0.6222600662034428,False,False
+2026-05-02,South Windsor 12U,Tolland 12U,South Windsor 12U,South Windsor 12U,0.5728784770401908,South Windsor 12U,0.5966373375486504,True,True
+2026-05-02,Avon 12U B,Farmington 12U Red,Avon 12U B,Avon 12U B,0.5121571349751743,Avon 12U B,0.5162070290336505,True,True
+2026-05-02,Westfield 12U Red,Somers 12U White,Westfield 12U Red,Westfield 12U Red,0.577897891162596,Westfield 12U Red,0.6032120039279001,True,True
+2026-05-03,Simsbury 12U Blue,West Hartford 12U Green,West Hartford 12U Green,West Hartford 12U Green,0.6803654516189048,West Hartford 12U Green,0.7324853548776757,True,True
+2026-05-03,Minnechaug 12U White,East Longmeadow 12U White,Minnechaug 12U White,Minnechaug 12U White,0.6193081507460444,Minnechaug 12U White,0.6567438165570877,True,True
+2026-05-03,RHAM 12U,Colchester 12U,RHAM 12U,RHAM 12U,0.584100204780087,RHAM 12U,0.6113136857109566,True,True
+2026-05-03,Simsbury 12U A,West Hartford 12U Gold,West Hartford 12U Gold,West Hartford 12U Gold,0.7247609051205925,West Hartford 12U Gold,0.784305497739534,True,True
+2026-05-03,Middletown 12U,Berlin 12U A,Middletown 12U,Berlin 12U A,0.5691739681546806,Berlin 12U A,0.591775244574376,False,False
+2026-05-03,Farmington 12U Red,Wethersfield 12U B,Farmington 12U Red,Farmington 12U Red,0.5078830038892537,Farmington 12U Red,0.5105099945286997,True,True
+2026-05-03,Farmington 12U Black,Wethersfield 12U A,Wethersfield 12U A,Wethersfield 12U A,0.5800075705124776,Wethersfield 12U A,0.6059706037565191,True,True
+2026-05-04,Bristol 12U,Wolcott 12U,Wolcott 12U,Wolcott 12U,0.621378631966438,Wolcott 12U,0.6593813618974389,True,True
+2026-05-04,Westfield 12U Red,Minnechaug 12U,Minnechaug 12U,Westfield 12U Red,0.5635462478591666,Westfield 12U Red,0.5843741476654135,False,False
+2026-05-04,West Springfield 12U,Belchertown 12U,West Springfield 12U,West Springfield 12U,0.6124289754525555,West Springfield 12U,0.6479510993899932,True,True
+2026-05-05,West Hartford 12U Green,Colchester 12U,West Hartford 12U Green,West Hartford 12U Green,0.5858474613890851,West Hartford 12U Green,0.6135913012293567,True,True
+2026-05-05,Northampton 12U,Belchertown 12U,Belchertown 12U,Belchertown 12U,0.53577852822799,Belchertown 12U,0.5476414115850736,True,True
+2026-05-05,East Longmeadow 12U A,Longmeadow 12U Black,East Longmeadow 12U A,Longmeadow 12U Black,0.539095889919813,Longmeadow 12U Black,0.5520452814016383,False,False
+2026-05-05,West Hartford 12U White,Wethersfield 12U B,Wethersfield 12U B,Wethersfield 12U B,0.6077216177521825,Wethersfield 12U B,0.6419091873355021,True,True
+2026-05-05,Agawam 12U,South Hadley 12U,Agawam 12U,Agawam 12U,0.6069059241995797,Agawam 12U,0.6408602386181905,True,True
+2026-05-06,South Windsor 12U,Somers 12U White,Somers 12U White,South Windsor 12U,0.5077235410402845,South Windsor 12U,0.5102974176742723,False,False
+2026-05-06,Granby 12U,West Springfield 12U,West Springfield 12U,West Springfield 12U,0.6803997820639818,West Springfield 12U,0.7325265987871313,True,True
+2026-05-06,Simsbury 12U Blue,Southington 12U White,Southington 12U White,Southington 12U White,0.6085467297964804,Southington 12U White,0.642969652876988,True,True
+2026-05-07,Bristol 12U,Burlington 12U,Burlington 12U,Burlington 12U,0.6959231945011507,Burlington 12U,0.7509986076974333,True,True
+2026-05-07,Agawam 12U,Longmeadow 12U Black,Longmeadow 12U Black,Agawam 12U,0.5877945547184116,Agawam 12U,0.6161268753256877,False,False
+2026-05-07,Suffield 12U White,Somers 12U Red,Suffield 12U White,Suffield 12U White,0.5522964436280493,Suffield 12U White,0.5695310658566911,True,True
+2026-05-08,Southington 12U White,Farmington 12U Red,Farmington 12U Red,Farmington 12U Red,0.5126680077743073,Farmington 12U Red,0.5168878662514785,True,True
+2026-05-08,Belchertown 12U,Minnechaug 12U White,Belchertown 12U,Minnechaug 12U White,0.6895518434416088,Minnechaug 12U White,0.7434605567321728,False,False
+2026-05-08,Southington 12U Blue,Farmington 12U Black,Southington 12U Blue,Southington 12U Blue,0.6509739183145744,Southington 12U Blue,0.696586884141062,True,True
+2026-05-08,South Hadley 12U,Minnechaug 12U,Minnechaug 12U,Minnechaug 12U,0.799261054805639,Minnechaug 12U,0.85,True,True
+2026-05-09,Granby 12U,Tolland 12U,Granby 12U,Granby 12U,0.5648634722753401,Granby 12U,0.5861079900506029,True,True
+2026-05-09,RHAM 12U,South Windsor 12U,RHAM 12U,RHAM 12U,0.6717890198706384,RHAM 12U,0.7221296921236661,True,True
+2026-05-09,Bristol 12U,Meriden 12U,Meriden 12U,Bristol 12U,0.5103595654579598,Bristol 12U,0.513811216720824,False,False
+2026-05-09,Wolcott 12U,Burlington 12U,Wolcott 12U,Burlington 12U,0.543933380677448,Burlington 12U,0.5584606900996812,False,False
+2026-05-09,Middletown 12U,Newington 12U,Newington 12U,Middletown 12U,0.5044775330485574,Middletown 12U,0.5059699199436666,False,False
+2026-05-10,Middletown 12U,Vernon 12U,Vernon 12U,Vernon 12U,0.5511717498162965,Vernon 12U,0.5680439365278293,True,True
+2026-05-10,Avon 12U B,Simsbury 12U Blue,Avon 12U B,Avon 12U B,0.6321989622573007,Avon 12U B,0.6730948158288481,True,True
+2026-05-10,Avon 12U,Simsbury 12U A,Avon 12U,Avon 12U,0.6246025725033177,Avon 12U,0.6634798352118508,True,True
+2026-05-11,Berlin 12U A,Meriden 12U,Meriden 12U,Meriden 12U,0.5058878474785731,Meriden 12U,0.5078501810794489,True,True
+2026-05-11,Farmington 12U Black,Glastonbury 12U White,Glastonbury 12U White,Glastonbury 12U White,0.6142680309659518,Glastonbury 12U White,0.6503060656886992,True,True
+2026-05-11,Vernon 12U,South Windsor 12U,South Windsor 12U,South Windsor 12U,0.5195157662839747,South Windsor 12U,0.5260107458951946,True,True
+2026-05-11,Minnechaug 12U White,East Longmeadow 12U White,Minnechaug 12U White,Minnechaug 12U White,0.6380043814256452,Minnechaug 12U White,0.6804014663524005,True,True
+2026-05-11,Minnechaug 12U,East Longmeadow 12U A,Minnechaug 12U,Minnechaug 12U,0.7363848161633516,Minnechaug 12U,0.7973289708361914,True,True
+2026-05-11,Tolland 12U,West Hartford 12U Green,West Hartford 12U Green,West Hartford 12U Green,0.7639127605048394,West Hartford 12U Green,0.8271653988211055,True,True
+2026-05-12,Glastonbury 12U White,Suffield 12U,Suffield 12U,Suffield 12U,0.5872818136474198,Suffield 12U,0.6154594281283416,True,True
+2026-05-12,Longmeadow 12U Black,East Longmeadow 12U A,Longmeadow 12U Black,Longmeadow 12U Black,0.5983170634204145,Longmeadow 12U Black,0.6297809049593608,True,True
+2026-05-12,Somers 12U White,Agawam 12U,Somers 12U White,Somers 12U White,0.6198008958144294,Somers 12U White,0.6573718944282929,True,True
+2026-05-12,West Springfield 12U,South Hadley 12U,West Springfield 12U,West Springfield 12U,0.7809275107095621,West Springfield 12U,0.8448508080937903,True,True
+2026-05-12,Wolcott 12U,Southington 12U Blue,Southington 12U Blue,Wolcott 12U,0.5675919380617929,Wolcott 12U,0.5896964549637209,False,False
+2026-05-13,West Hartford 12U White,Suffield 12U White,Suffield 12U White,Suffield 12U White,0.6845412212052504,Suffield 12U White,0.7374895688583165,True,True
+2026-05-13,RHAM 12U,Granby 12U,RHAM 12U,RHAM 12U,0.6755755929798705,RHAM 12U,0.7267145027115944,True,True
+2026-05-13,Farmington 12U Red,Glastonbury 12U Blue,Farmington 12U Red,Farmington 12U Red,0.6329393062560249,Farmington 12U Red,0.6740286441135744,True,True
+2026-05-13,Wethersfield 12U A,West Hartford 12U Gold,West Hartford 12U Gold,West Hartford 12U Gold,0.6427189622532212,West Hartford 12U Gold,0.6863076248255968,True,True
+2026-05-13,Newington 12U,Berlin 12U A,Berlin 12U A,Berlin 12U A,0.5112795940669067,Berlin 12U A,0.5150374745402679,True,True
+2026-05-13,Tolland 12U,Ellington 12U,Ellington 12U,Ellington 12U,0.5957224394362106,Ellington 12U,0.6264220294323348,True,True
+2026-05-13,Avon 12U B,Southington 12U White,Avon 12U B,Avon 12U B,0.5758925279406156,Avon 12U B,0.6005871628434106,True,True
+2026-05-14,Southington 12U Blue,Burlington 12U,Southington 12U Blue,Southington 12U Blue,0.5008201971064365,Southington 12U Blue,0.5010935953789805,True,True
+2026-05-14,East Longmeadow 12U A,Agawam 12U,Agawam 12U,Agawam 12U,0.5233448237206164,Agawam 12U,0.5311088443067353,True,True
+2026-05-14,Meriden 12U,Bristol 12U,Tie,Meriden 12U,0.5948462169336964,Meriden 12U,0.625286515260318,False,False
+2026-05-14,Westfield 12U Red,Suffield 12U,Westfield 12U Red,Westfield 12U Red,0.5216472536327604,Westfield 12U Red,0.5288489815177819,True,True
+2026-05-15,Berlin 12U A,Middletown 12U,Berlin 12U A,Berlin 12U A,0.5942626045862449,Berlin 12U A,0.6245298692148005,True,True
+2026-05-15,Wolcott 12U,Meriden 12U,Wolcott 12U,Wolcott 12U,0.5928260150154913,Wolcott 12U,0.6226662319554171,True,True
+2026-05-15,Suffield 12U White,Glastonbury 12U Blue,Suffield 12U White,Suffield 12U White,0.6383265370738023,Suffield 12U White,0.6808058423482986,True,True
+2026-05-15,Glastonbury 12U White,Simsbury 12U A,Glastonbury 12U White,Glastonbury 12U White,0.6324334865126013,Glastonbury 12U White,0.6733906951495596,True,True
+2026-05-15,East Longmeadow 12U A,South Hadley 12U,East Longmeadow 12U A,East Longmeadow 12U A,0.5976005440796545,East Longmeadow 12U A,0.6288538687493714,True,True
+2026-05-16,Belchertown 12U,Northampton 12U,Belchertown 12U,Belchertown 12U,0.5702428355999783,Belchertown 12U,0.59317893239544,True,True
+2026-05-16,Avon 12U B,Glastonbury 12U Blue,Avon 12U B,Avon 12U B,0.6303157725890742,Avon 12U B,0.6707168303208112,True,True
+2026-05-16,Longmeadow 12U Black,South Hadley 12U,Longmeadow 12U Black,Longmeadow 12U Black,0.6914610250750584,Longmeadow 12U Black,0.7457258112259779,True,True
+2026-05-16,West Springfield 12U,Agawam 12U,West Springfield 12U,West Springfield 12U,0.6917629250483314,West Springfield 12U,0.7460835135730729,True,True
+2026-05-17,Suffield 12U,Minnechaug 12U,Suffield 12U,Minnechaug 12U,0.5580509621411069,Minnechaug 12U,0.5771311896116356,False,False
+2026-05-17,Wethersfield 12U A,Avon 12U,Avon 12U,Avon 12U,0.5527145650046349,Avon 12U,0.5700837891829662,True,True
+2026-05-17,Suffield 12U White,Minnechaug 12U White,Tie,Minnechaug 12U White,0.5218901585086232,Minnechaug 12U White,0.5291723773674983,False,False
+2026-05-17,Wethersfield 12U B,Avon 12U,Wethersfield 12U B,Avon 12U,0.5886061441580297,Avon 12U,0.6171829530206397,False,False
+2026-05-17,RHAM 12U,West Hartford 12U Green,RHAM 12U,RHAM 12U,0.5516704478312222,RHAM 12U,0.568703407984196,True,True
+2026-05-17,Simsbury 12U A,Glastonbury 12U White,Glastonbury 12U White,Glastonbury 12U White,0.6703833228548564,Glastonbury 12U White,0.7204226462871268,True,True
+2026-05-18,Bristol 12U,Berlin 12U A,Bristol 12U,Berlin 12U A,0.5921912880751208,Berlin 12U A,0.6218423215951246,False,False
+2026-05-18,Southington 12U Blue,Glastonbury 12U White,Glastonbury 12U White,Southington 12U Blue,0.5215180370827323,Southington 12U Blue,0.5286769423779382,False,False
+2026-05-18,Southington 12U White,Glastonbury 12U Blue,Southington 12U White,Southington 12U White,0.5386012819201397,Southington 12U White,0.5513888971224575,True,True
+2026-05-18,Minnechaug 12U,Somers 12U White,Minnechaug 12U,Minnechaug 12U,0.5356271067686201,Minnechaug 12U,0.5474403162104965,True,True
+2026-05-18,Longmeadow 12U Black,Westfield 12U Red,Westfield 12U Red,Westfield 12U Red,0.6520491849890079,Westfield 12U Red,0.6979198348597149,True,True
+2026-05-18,Somers 12U Red,Minnechaug 12U White,Minnechaug 12U White,Minnechaug 12U White,0.5782948203982932,Minnechaug 12U White,0.6037312454553077,True,True
+2026-05-18,Ellington 12U,Granby 12U,Ellington 12U,Granby 12U,0.5036047488606041,Granby 12U,0.5048062670468771,False,False
+2026-05-18,Northampton 12U,East Longmeadow 12U White,Northampton 12U,East Longmeadow 12U White,0.5511304789633213,East Longmeadow 12U White,0.5679893557883605,False,False
+2026-05-19,South Hadley 12U,Longmeadow 12U Black,Longmeadow 12U Black,Longmeadow 12U Black,0.6827165160307574,Longmeadow 12U Black,0.7353059605366061,True,True
+2026-05-19,Suffield 12U,Agawam 12U,Suffield 12U,Suffield 12U,0.7235136154470868,Suffield 12U,0.7828937937071665,True,True
+2026-05-19,Wolcott 12U,Bristol 12U,Wolcott 12U,Wolcott 12U,0.6765299113876606,Wolcott 12U,0.7278668540302439,True,True
+2026-05-19,Suffield 12U White,Wethersfield 12U B,Suffield 12U White,Suffield 12U White,0.5529929032030386,Suffield 12U White,0.5704516880455524,True,True
+2026-05-19,Belchertown 12U,West Springfield 12U,West Springfield 12U,West Springfield 12U,0.6424543834958137,West Springfield 12U,0.6859768455682376,True,True
+2026-05-19,Newington 12U,Meriden 12U,Newington 12U,Meriden 12U,0.5810870846932563,Meriden 12U,0.6073810406375042,False,False
+2026-05-20,South Windsor 12U,West Hartford 12U Green,South Windsor 12U,West Hartford 12U Green,0.6049517682534435,West Hartford 12U Green,0.6383449204940908,False,False
+2026-05-20,Vernon 12U,Tolland 12U,Vernon 12U,Vernon 12U,0.6924598001201607,Vernon 12U,0.7469086695791944,True,True
+2026-05-20,Simsbury 12U Blue,Glastonbury 12U Blue,Simsbury 12U Blue,Glastonbury 12U Blue,0.5112298669070399,Glastonbury 12U Blue,0.5149711977867557,False,False
+2026-05-20,Belchertown 12U,East Longmeadow 12U A,Belchertown 12U,Belchertown 12U,0.5590591732273528,Belchertown 12U,0.5784611673365972,True,True
+2026-05-20,Ellington 12U,Simsbury 12U A,Ellington 12U,Ellington 12U,0.6138049618167771,Ellington 12U,0.6497133861251071,True,True
+2026-05-20,Westfield 12U Red,South Hadley 12U,Westfield 12U Red,Westfield 12U Red,0.8499866767169229,Westfield 12U Red,0.85,True,True
+2026-05-21,Colchester 12U,Tolland 12U,Colchester 12U,Colchester 12U,0.7374105855089581,Colchester 12U,0.7984665312996565,True,True
+2026-05-21,Meriden 12U,Farmington 12U Red,Meriden 12U,Farmington 12U Red,0.5868102375028565,Farmington 12U Red,0.614845400054597,False,False
+2026-05-21,Northampton 12U,West Springfield 12U,West Springfield 12U,West Springfield 12U,0.7061769306786685,West Springfield 12U,0.7629974966529295,True,True
+2026-05-21,Suffield 12U White,Westfield 12U Black,Suffield 12U White,Suffield 12U White,0.5746389032625552,Suffield 12U White,0.5989450007171647,True,True
+2026-05-21,West Hartford 12U Gold,Longmeadow 12U Black,West Hartford 12U Gold,West Hartford 12U Gold,0.697508488228663,West Hartford 12U Gold,0.7528645234849233,True,True
+2026-05-22,Suffield 12U,Burlington 12U,Suffield 12U,Suffield 12U,0.6518987148306012,Suffield 12U,0.697733389811011,True,True
+2026-05-22,Simsbury 12U A,Westfield 12U Red,Westfield 12U Red,Westfield 12U Red,0.8317442171357625,Westfield 12U Red,0.85,True,True
+2026-05-22,Southington 12U Blue,Wethersfield 12U A,Wethersfield 12U A,Southington 12U Blue,0.5087611564575508,Southington 12U Blue,0.511680612115663,False,False
+2026-05-22,Somers 12U Red,East Longmeadow 12U White,Somers 12U Red,Somers 12U Red,0.5555741024213823,Somers 12U Red,0.5738617986802642,True,True
+2026-05-22,Farmington 12U Red,West Hartford 12U White,Tie,Farmington 12U Red,0.6440793895620083,Farmington 12U Red,0.6880071709066616,False,False
+2026-05-22,Southington 12U White,Wethersfield 12U B,Wethersfield 12U B,Wethersfield 12U B,0.5373584930085271,Wethersfield 12U B,0.5497392743142308,True,True
+2026-05-23,Newington 12U,RHAM 12U,RHAM 12U,RHAM 12U,0.7696222751872023,RHAM 12U,0.8331668158712812,True,True
+2026-05-23,Colchester 12U,Vernon 12U,Vernon 12U,Colchester 12U,0.5222914275356471,Colchester 12U,0.5297065907152719,False,False
+2026-05-23,Meriden 12U,Berlin 12U A,Berlin 12U A,Berlin 12U A,0.5093584604734577,Berlin 12U A,0.5124768140385383,True,True
+2026-05-23,Glastonbury 12U White,West Hartford 12U Gold,West Hartford 12U Gold,West Hartford 12U Gold,0.6326496234435908,West Hartford 12U Gold,0.6736633245486365,True,True
+2026-05-24,East Longmeadow 12U A,Northampton 12U,East Longmeadow 12U A,Northampton 12U,0.5036369831606434,Northampton 12U,0.5048492443605391,False,False
+2026-05-26,Suffield 12U,South Windsor 12U,Suffield 12U,Suffield 12U,0.6777316574799911,Suffield 12U,0.7293161576699546,True,True
+2026-05-26,Suffield 12U White,Somers 12U Red,Suffield 12U White,Suffield 12U White,0.5727644680624354,Suffield 12U White,0.5964878237523916,True,True
+2026-05-26,Ellington 12U,RHAM 12U,RHAM 12U,RHAM 12U,0.7041991713436285,RHAM 12U,0.7606961354833653,True,True
+2026-05-26,Northampton 12U,Belchertown 12U,Belchertown 12U,Belchertown 12U,0.6096220732727327,Belchertown 12U,0.6443508200038762,True,True
+2026-05-26,South Hadley 12U,Agawam 12U,Agawam 12U,Agawam 12U,0.6462502540577818,Agawam 12U,0.6907147165557679,True,True
+2026-05-26,Wethersfield 12U A,West Springfield 12U,West Springfield 12U,West Springfield 12U,0.5959185857051553,West Springfield 12U,0.6266761370538869,True,True
+2026-05-27,Berlin 12U A,Bristol 12U,Berlin 12U A,Berlin 12U A,0.5829274479169203,Berlin 12U A,0.6097837674192493,True,True
+2026-05-27,Minnechaug 12U,Somers 12U White,Minnechaug 12U,Minnechaug 12U,0.555604499852766,Minnechaug 12U,0.5739019398256991,True,True
+2026-05-27,Vernon 12U,West Hartford 12U Green,West Hartford 12U Green,West Hartford 12U Green,0.5778090185242434,West Hartford 12U Green,0.6030957316651676,True,True
+2026-05-27,Wolcott 12U,Farmington 12U Black,Wolcott 12U,Wolcott 12U,0.7246432693426927,Wolcott 12U,0.784172471555528,True,True
+2026-05-27,Suffield 12U White,West Hartford 12U White,Suffield 12U White,Suffield 12U White,0.6927800018231818,Suffield 12U White,0.7472875667233411,True,True
+2026-05-27,Westfield 12U Black,West Springfield 12U,Westfield 12U Black,West Springfield 12U,0.6472710067226006,West Springfield 12U,0.691985906220807,False,False
+2026-05-27,Colchester 12U,South Windsor 12U,South Windsor 12U,Colchester 12U,0.5133717140374525,Colchester 12U,0.5178256463780784,False,False
+2026-05-27,Westfield 12U Red,Longmeadow 12U Black,Westfield 12U Red,Westfield 12U Red,0.7313496060921167,Westfield 12U Red,0.7917172230935464,True,True
+2026-05-27,Minnechaug 12U White,Somers 12U Red,Minnechaug 12U White,Minnechaug 12U White,0.5845667587980228,Minnechaug 12U White,0.6119220647270858,True,True
+2026-05-28,West Hartford 12U Gold,Bristol 12U,West Hartford 12U Gold,West Hartford 12U Gold,0.767015545340566,West Hartford 12U Gold,0.8304350641033874,True,True
+2026-05-28,Longmeadow 12U Black,Agawam 12U,Longmeadow 12U Black,Longmeadow 12U Black,0.5142978355112137,Longmeadow 12U Black,0.5190597395365112,True,True
+2026-05-29,Middletown 12U,Meriden 12U,Meriden 12U,Meriden 12U,0.6044917610164152,Meriden 12U,0.6377523379290087,True,True
+2026-05-29,Suffield 12U,Simsbury 12U A,Suffield 12U,Suffield 12U,0.8544193060379567,Suffield 12U,0.85,True,True
+2026-05-29,Glastonbury 12U Blue,Simsbury 12U Blue,Glastonbury 12U Blue,Glastonbury 12U Blue,0.5001205972867189,Glastonbury 12U Blue,0.5001607963798665,True,True
+2026-05-30,Granby 12U,Avon 12U,Granby 12U,Avon 12U,0.6236395600322024,Avon 12U,0.6622566829854956,False,False
+2026-05-30,Southington 12U White,Wolcott 12U,Wolcott 12U,Wolcott 12U,0.7000075538369672,Wolcott 12U,0.7557980089834513,True,True
+2026-05-31,Bristol 12U,West Hartford 12U White,Bristol 12U,Bristol 12U,0.5530116199334464,Bristol 12U,0.5704764260284693,True,True

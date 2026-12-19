@@ -102,3 +102,35 @@ The independently recovered U14 Boys archive is under [u14/](u14/README.md).
 It contains 207 verified 2026 regular-season games across 46 teams plus 13
 June-window results. Do not combine U12 and U14 records when modeling or
 selecting previous-season inputs.
+
+## Production snapshot reconciliation (October 6, 2026)
+
+The final production commit `ff25906143be9f49c606ba6f9b444ea042dbe770` contains
+483 U12 rows (461 with scores and 22 without). **Every row misidentifies the
+team whose page was scraped as "Connecticut Valley Youth Lacrosse".** This
+legacy title-parsing error means reciprocal reports are counted separately
+and the published game/rating tables cannot be trusted.
+
+- `recovery_2026/production_2026_10_06_unvalidated.csv`: byte-for-byte
+  copy of the former production canonical CSV; quarantined, never modeled.
+- `recovery_2026/production_2026_10_06_reconciliation.csv`: all 483 old
+  row IDs independently trace to the captured official source URL/date,
+  real team name, opponent, home/away marker and reported scores. Each has
+  an explicit recovery disposition and verified replacement ID when accepted.
+  433 completed regular-season observations represent 220 distinct verified
+  regular-season games; one additional verified game was recovered from the
+  source pages. All 12 verified June results are represented in the trace.
+  Six old completed observations were excluded or quarantined (conflicting
+  identity/scores, non-league event, unresolved tournament or out-of-age
+  opponent). Scoreless observations are retained as evidence.
+- The new U12 dashboard is rebuilt offline from the 221-game verified
+  regular-season archive, matching the regular-season scope used by U14.
+  The 12 June-window games are preserved separately, not silently relabeled
+  as regular-season games or added to the serving ratings. No unreported
+  scores are invented.
+
+Reproduce the per-row crosswalk without network access:
+
+```bash
+python modeling_lab/reconcile_production_snapshot.py
+```

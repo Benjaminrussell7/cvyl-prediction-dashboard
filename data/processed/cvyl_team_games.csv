@@ -1,6 +1,8 @@
 game_id,team,opponent,points_for,points_against,win,game_date,season,division,status
 d05ea47d15eae67c,Burlington 12U,Meriden 12U,9,2,True,2026-04-04,2026,U12 Boys,completed
 d05ea47d15eae67c,Meriden 12U,Burlington 12U,2,9,False,2026-04-04,2026,U12 Boys,completed
+fd822da19e9acc3e,Burlington 12U,Farmington 12U Black,13,4,True,2026-04-06,2026,U12 Boys,completed
+fd822da19e9acc3e,Farmington 12U Black,Burlington 12U,4,13,False,2026-04-06,2026,U12 Boys,completed
 3e3ed7e49b8e8a61,Suffield 12U White,Westfield 12U Black,4,2,True,2026-04-09,2026,U12 Boys,completed
 3e3ed7e49b8e8a61,Westfield 12U Black,Suffield 12U White,2,4,False,2026-04-09,2026,U12 Boys,completed
 ad6481562c9661d8,Ellington 12U,West Hartford 12U Gold,2,15,False,2026-04-09,2026,U12 Boys,completed
@@ -19,10 +21,8 @@ c1369fec51ccde34,Northampton 12U,East Longmeadow 12U White,6,10,False,2026-04-12
 07d8018206c7ea62,Westfield 12U Red,Minnechaug 12U,6,2,True,2026-04-13,2026,U12 Boys,completed
 d479799de2f2eb4f,East Longmeadow 12U A,South Hadley 12U,11,6,True,2026-04-14,2026,U12 Boys,completed
 d479799de2f2eb4f,South Hadley 12U,East Longmeadow 12U A,6,11,False,2026-04-14,2026,U12 Boys,completed
-1b18cad2358eeed9,Granby 12U,Somers 12U White,1,7,False,2026-04-15,2026,U12 Boys,completed
-1b18cad2358eeed9,Somers 12U White,Granby 12U,7,1,True,2026-04-15,2026,U12 Boys,completed
-4a6cbe0bf830460d,Granby 12U,Somers Juniors,1,8,False,2026-04-15,2026,U12 Boys,completed
-4a6cbe0bf830460d,Somers Juniors,Granby 12U,8,1,True,2026-04-15,2026,U12 Boys,completed
+1194c38d2f96ffd0,Northampton 12U,Westfield 12U Black,5,8,False,2026-04-15,2026,U12 Boys,completed
+1194c38d2f96ffd0,Westfield 12U Black,Northampton 12U,8,5,True,2026-04-15,2026,U12 Boys,completed
 7664ba11c25d5d22,Agawam 12U,Westfield 12U Red,3,10,False,2026-04-15,2026,U12 Boys,completed
 7664ba11c25d5d22,Westfield 12U Red,Agawam 12U,10,3,True,2026-04-15,2026,U12 Boys,completed
 f7e6b3881ea21f53,Newington 12U,Wolcott 12U,4,9,False,2026-04-15,2026,U12 Boys,completed
@@ -59,6 +59,8 @@ c86ccfa2614ef767,West Springfield 12U,Somers 12U White,3,5,False,2026-04-21,2026
 02e00e81d2aab8fb,West Hartford 12U Green,Farmington 12U Red,7,0,True,2026-04-22,2026,U12 Boys,completed
 1fb8d605946b98dd,South Windsor 12U,Suffield 12U,1,12,False,2026-04-22,2026,U12 Boys,completed
 1fb8d605946b98dd,Suffield 12U,South Windsor 12U,12,1,True,2026-04-22,2026,U12 Boys,completed
+35f7da165561fb63,Glastonbury 12U Blue,West Hartford 12U White,6,2,True,2026-04-22,2026,U12 Boys,completed
+35f7da165561fb63,West Hartford 12U White,Glastonbury 12U Blue,2,6,False,2026-04-22,2026,U12 Boys,completed
 53ce0a58eed0cce1,Granby 12U,Newington 12U,7,1,True,2026-04-22,2026,U12 Boys,completed
 53ce0a58eed0cce1,Newington 12U,Granby 12U,1,7,False,2026-04-22,2026,U12 Boys,completed
 5814dd3acdfc68dd,RHAM 12U,Vernon 12U,10,2,True,2026-04-22,2026,U12 Boys,completed
@@ -85,8 +87,6 @@ e5fe74c3450b96be,Middletown 12U,Colchester 12U,2,4,False,2026-04-24,2026,U12 Boy
 616512d7fe4b14aa,Vernon 12U,Ellington 12U,5,7,False,2026-04-25,2026,U12 Boys,completed
 891dd55ea3c8ae28,Avon 12U,Southington 12U Blue,8,3,True,2026-04-25,2026,U12 Boys,completed
 891dd55ea3c8ae28,Southington 12U Blue,Avon 12U,3,8,False,2026-04-25,2026,U12 Boys,completed
-8b43b577819bdcab,Granby 12U,Suffield Juniors 1 Blue,0,13,False,2026-04-25,2026,U12 Boys,completed
-8b43b577819bdcab,Suffield Juniors 1 Blue,Granby 12U,13,0,True,2026-04-25,2026,U12 Boys,completed
 91bb3d8d88b59b33,Newington 12U,West Hartford 12U Gold,1,17,False,2026-04-25,2026,U12 Boys,completed
 91bb3d8d88b59b33,West Hartford 12U Gold,Newington 12U,17,1,True,2026-04-25,2026,U12 Boys,completed
 e41c1bef3e9002e6,Simsbury 12U Blue,Suffield 12U White,3,6,False,2026-04-25,2026,U12 Boys,completed
@@ -209,8 +209,8 @@ b2db52ab321da508,Belchertown 12U,Northampton 12U,7,6,True,2026-05-05,2026,U12 Bo
 b2db52ab321da508,Northampton 12U,Belchertown 12U,6,7,False,2026-05-05,2026,U12 Boys,completed
 c8f7e9bb590e3579,East Longmeadow 12U A,Longmeadow 12U Black,6,4,True,2026-05-05,2026,U12 Boys,completed
 c8f7e9bb590e3579,Longmeadow 12U Black,East Longmeadow 12U A,4,6,False,2026-05-05,2026,U12 Boys,completed
-e0e6c1d3295270be,West Hartford 12U White,Wethersfield 12U B,10,6,True,2026-05-05,2026,U12 Boys,completed
-e0e6c1d3295270be,Wethersfield 12U B,West Hartford 12U White,6,10,False,2026-05-05,2026,U12 Boys,completed
+e0e6c1d3295270be,West Hartford 12U White,Wethersfield 12U B,4,7,False,2026-05-05,2026,U12 Boys,completed
+e0e6c1d3295270be,Wethersfield 12U B,West Hartford 12U White,7,4,True,2026-05-05,2026,U12 Boys,completed
 e4d831c631270100,Agawam 12U,South Hadley 12U,17,6,True,2026-05-05,2026,U12 Boys,completed
 e4d831c631270100,South Hadley 12U,Agawam 12U,6,17,False,2026-05-05,2026,U12 Boys,completed
 1048a8626adef5ff,Somers 12U White,South Windsor 12U,14,4,True,2026-05-06,2026,U12 Boys,completed
@@ -223,8 +223,6 @@ cf07d773e14b264a,Southington 12U White,Simsbury 12U Blue,6,5,True,2026-05-06,202
 0233589df3007f39,Burlington 12U,Bristol 12U,5,3,True,2026-05-07,2026,U12 Boys,completed
 122a20e601ca951b,Agawam 12U,Longmeadow 12U Black,1,11,False,2026-05-07,2026,U12 Boys,completed
 122a20e601ca951b,Longmeadow 12U Black,Agawam 12U,11,1,True,2026-05-07,2026,U12 Boys,completed
-d96b7202084f33d1,Somers 12U Red,Suffield B,5,6,False,2026-05-07,2026,U12 Boys,completed
-d96b7202084f33d1,Suffield B,Somers 12U Red,6,5,True,2026-05-07,2026,U12 Boys,completed
 fc4520e84414c277,Somers 12U Red,Suffield 12U White,5,6,False,2026-05-07,2026,U12 Boys,completed
 fc4520e84414c277,Suffield 12U White,Somers 12U Red,6,5,True,2026-05-07,2026,U12 Boys,completed
 42596b71e414a689,Farmington 12U Red,Southington 12U White,7,1,True,2026-05-08,2026,U12 Boys,completed
@@ -241,8 +239,6 @@ fa3465388573d634,South Hadley 12U,Minnechaug 12U,0,20,False,2026-05-08,2026,U12 
 6b250c9e87ed2153,South Windsor 12U,RHAM 12U,8,9,False,2026-05-09,2026,U12 Boys,completed
 6ea0f27283433899,Bristol 12U,Meriden 12U,3,8,False,2026-05-09,2026,U12 Boys,completed
 6ea0f27283433899,Meriden 12U,Bristol 12U,8,3,True,2026-05-09,2026,U12 Boys,completed
-7a3375828320c9eb,Belchertown 12U,Berkshire,5,9,False,2026-05-09,2026,U12 Boys,completed
-7a3375828320c9eb,Berkshire,Belchertown 12U,9,5,True,2026-05-09,2026,U12 Boys,completed
 f1bce42044c64e75,Burlington 12U,Wolcott 12U,2,12,False,2026-05-09,2026,U12 Boys,completed
 f1bce42044c64e75,Wolcott 12U,Burlington 12U,12,2,True,2026-05-09,2026,U12 Boys,completed
 f4251bbac3d2907f,Middletown 12U,Newington 12U,3,5,False,2026-05-09,2026,U12 Boys,completed
@@ -255,6 +251,8 @@ f5de61c3d069709c,Avon 12U,Simsbury 12U A,11,0,True,2026-05-10,2026,U12 Boys,comp
 f5de61c3d069709c,Simsbury 12U A,Avon 12U,0,11,False,2026-05-10,2026,U12 Boys,completed
 22bbf2afe92d9de3,Berlin 12U A,Meriden 12U,1,6,False,2026-05-11,2026,U12 Boys,completed
 22bbf2afe92d9de3,Meriden 12U,Berlin 12U A,6,1,True,2026-05-11,2026,U12 Boys,completed
+73cdfa4baa8d4dc4,Farmington 12U Black,Glastonbury 12U White,4,10,False,2026-05-11,2026,U12 Boys,completed
+73cdfa4baa8d4dc4,Glastonbury 12U White,Farmington 12U Black,10,4,True,2026-05-11,2026,U12 Boys,completed
 b4d80cff366a8d44,South Windsor 12U,Vernon 12U,12,9,True,2026-05-11,2026,U12 Boys,completed
 b4d80cff366a8d44,Vernon 12U,South Windsor 12U,9,12,False,2026-05-11,2026,U12 Boys,completed
 ceb132d6d7f70515,East Longmeadow 12U White,Minnechaug 12U White,4,6,False,2026-05-11,2026,U12 Boys,completed
@@ -265,6 +263,8 @@ fbae43a7461850be,Tolland 12U,West Hartford 12U Green,0,8,False,2026-05-11,2026,U
 fbae43a7461850be,West Hartford 12U Green,Tolland 12U,8,0,True,2026-05-11,2026,U12 Boys,completed
 0893268810469108,Glastonbury 12U White,Suffield 12U,5,10,False,2026-05-12,2026,U12 Boys,completed
 0893268810469108,Suffield 12U,Glastonbury 12U White,10,5,True,2026-05-12,2026,U12 Boys,completed
+0c678cf30cf34a65,East Longmeadow 12U A,Longmeadow 12U Black,6,8,False,2026-05-12,2026,U12 Boys,completed
+0c678cf30cf34a65,Longmeadow 12U Black,East Longmeadow 12U A,8,6,True,2026-05-12,2026,U12 Boys,completed
 1a985386ba4c6b69,Agawam 12U,Somers 12U White,3,13,False,2026-05-12,2026,U12 Boys,completed
 1a985386ba4c6b69,Somers 12U White,Agawam 12U,13,3,True,2026-05-12,2026,U12 Boys,completed
 5c05511095b052a4,South Hadley 12U,West Springfield 12U,3,9,False,2026-05-12,2026,U12 Boys,completed
@@ -281,6 +281,12 @@ ddd8b5c19b323bd1,Wolcott 12U,Southington 12U Blue,5,9,False,2026-05-12,2026,U12 
 880f09678b462075,Wethersfield 12U A,West Hartford 12U Gold,6,10,False,2026-05-13,2026,U12 Boys,completed
 a0e7cb7ff9349848,Berlin 12U A,Newington 12U,15,2,True,2026-05-13,2026,U12 Boys,completed
 a0e7cb7ff9349848,Newington 12U,Berlin 12U A,2,15,False,2026-05-13,2026,U12 Boys,completed
+c84fe08a07746ed7,Ellington 12U,Tolland 12U,10,3,True,2026-05-13,2026,U12 Boys,completed
+c84fe08a07746ed7,Tolland 12U,Ellington 12U,3,10,False,2026-05-13,2026,U12 Boys,completed
+e6e9fb6947cdecd7,Avon 12U B,Southington 12U White,5,1,True,2026-05-13,2026,U12 Boys,completed
+e6e9fb6947cdecd7,Southington 12U White,Avon 12U B,1,5,False,2026-05-13,2026,U12 Boys,completed
+291e3b210d0deda2,Burlington 12U,Southington 12U Blue,13,17,False,2026-05-14,2026,U12 Boys,completed
+291e3b210d0deda2,Southington 12U Blue,Burlington 12U,17,13,True,2026-05-14,2026,U12 Boys,completed
 5c09ce9961199508,Agawam 12U,East Longmeadow 12U A,10,9,True,2026-05-14,2026,U12 Boys,completed
 5c09ce9961199508,East Longmeadow 12U A,Agawam 12U,9,10,False,2026-05-14,2026,U12 Boys,completed
 7deb99b80a88b533,Bristol 12U,Meriden 12U,5,5,False,2026-05-14,2026,U12 Boys,completed
@@ -299,6 +305,12 @@ f5d4154715a39e04,East Longmeadow 12U A,South Hadley 12U,6,4,True,2026-05-15,2026
 f5d4154715a39e04,South Hadley 12U,East Longmeadow 12U A,4,6,False,2026-05-15,2026,U12 Boys,completed
 2d4f76a8539a4161,Belchertown 12U,Northampton 12U,4,2,True,2026-05-16,2026,U12 Boys,completed
 2d4f76a8539a4161,Northampton 12U,Belchertown 12U,2,4,False,2026-05-16,2026,U12 Boys,completed
+2fec8c3af25382c3,Avon 12U B,Glastonbury 12U Blue,7,2,True,2026-05-16,2026,U12 Boys,completed
+2fec8c3af25382c3,Glastonbury 12U Blue,Avon 12U B,2,7,False,2026-05-16,2026,U12 Boys,completed
+e07b10f66ce4c105,Longmeadow 12U Black,South Hadley 12U,8,3,True,2026-05-16,2026,U12 Boys,completed
+e07b10f66ce4c105,South Hadley 12U,Longmeadow 12U Black,3,8,False,2026-05-16,2026,U12 Boys,completed
+fd3387753677c31f,Agawam 12U,West Springfield 12U,6,7,False,2026-05-16,2026,U12 Boys,completed
+fd3387753677c31f,West Springfield 12U,Agawam 12U,7,6,True,2026-05-16,2026,U12 Boys,completed
 8de26f0a17979e98,Minnechaug 12U,Suffield 12U,3,14,False,2026-05-17,2026,U12 Boys,completed
 8de26f0a17979e98,Suffield 12U,Minnechaug 12U,14,3,True,2026-05-17,2026,U12 Boys,completed
 ac68cd92b5ae355c,Avon 12U,Wethersfield 12U A,8,7,True,2026-05-17,2026,U12 Boys,completed
@@ -311,3 +323,121 @@ ecf5fd6c69d08979,RHAM 12U,West Hartford 12U Green,7,4,True,2026-05-17,2026,U12 B
 ecf5fd6c69d08979,West Hartford 12U Green,RHAM 12U,4,7,False,2026-05-17,2026,U12 Boys,completed
 f402056dd658d86b,Glastonbury 12U White,Simsbury 12U A,13,6,True,2026-05-17,2026,U12 Boys,completed
 f402056dd658d86b,Simsbury 12U A,Glastonbury 12U White,6,13,False,2026-05-17,2026,U12 Boys,completed
+0e82f91c482e5458,Berlin 12U A,Bristol 12U,3,4,False,2026-05-18,2026,U12 Boys,completed
+0e82f91c482e5458,Bristol 12U,Berlin 12U A,4,3,True,2026-05-18,2026,U12 Boys,completed
+3f2b71d3ae1ad285,Glastonbury 12U White,Southington 12U Blue,14,5,True,2026-05-18,2026,U12 Boys,completed
+3f2b71d3ae1ad285,Southington 12U Blue,Glastonbury 12U White,5,14,False,2026-05-18,2026,U12 Boys,completed
+5f8bcba5e9395cbe,Glastonbury 12U Blue,Southington 12U White,1,2,False,2026-05-18,2026,U12 Boys,completed
+5f8bcba5e9395cbe,Southington 12U White,Glastonbury 12U Blue,2,1,True,2026-05-18,2026,U12 Boys,completed
+77470608a79f921b,Minnechaug 12U,Somers 12U White,6,4,True,2026-05-18,2026,U12 Boys,completed
+77470608a79f921b,Somers 12U White,Minnechaug 12U,4,6,False,2026-05-18,2026,U12 Boys,completed
+afd65e3d39d5456f,Longmeadow 12U Black,Westfield 12U Red,2,14,False,2026-05-18,2026,U12 Boys,completed
+afd65e3d39d5456f,Westfield 12U Red,Longmeadow 12U Black,14,2,True,2026-05-18,2026,U12 Boys,completed
+b14eb54a0b92be7e,Minnechaug 12U White,Somers 12U Red,7,4,True,2026-05-18,2026,U12 Boys,completed
+b14eb54a0b92be7e,Somers 12U Red,Minnechaug 12U White,4,7,False,2026-05-18,2026,U12 Boys,completed
+c2a8ea6e8591fcc7,Ellington 12U,Granby 12U,5,4,True,2026-05-18,2026,U12 Boys,completed
+c2a8ea6e8591fcc7,Granby 12U,Ellington 12U,4,5,False,2026-05-18,2026,U12 Boys,completed
+d1f88ba61af11902,East Longmeadow 12U White,Northampton 12U,5,7,False,2026-05-18,2026,U12 Boys,completed
+d1f88ba61af11902,Northampton 12U,East Longmeadow 12U White,7,5,True,2026-05-18,2026,U12 Boys,completed
+0dcb55f339a82c42,Longmeadow 12U Black,South Hadley 12U,19,2,True,2026-05-19,2026,U12 Boys,completed
+0dcb55f339a82c42,South Hadley 12U,Longmeadow 12U Black,2,19,False,2026-05-19,2026,U12 Boys,completed
+20eace3e1446ea27,Agawam 12U,Suffield 12U,1,13,False,2026-05-19,2026,U12 Boys,completed
+20eace3e1446ea27,Suffield 12U,Agawam 12U,13,1,True,2026-05-19,2026,U12 Boys,completed
+9ee5f8dd70c6b42d,Bristol 12U,Wolcott 12U,4,6,False,2026-05-19,2026,U12 Boys,completed
+9ee5f8dd70c6b42d,Wolcott 12U,Bristol 12U,6,4,True,2026-05-19,2026,U12 Boys,completed
+bed838bcc1825984,Suffield 12U White,Wethersfield 12U B,9,5,True,2026-05-19,2026,U12 Boys,completed
+bed838bcc1825984,Wethersfield 12U B,Suffield 12U White,5,9,False,2026-05-19,2026,U12 Boys,completed
+ce1e75996e816803,Belchertown 12U,West Springfield 12U,5,9,False,2026-05-19,2026,U12 Boys,completed
+ce1e75996e816803,West Springfield 12U,Belchertown 12U,9,5,True,2026-05-19,2026,U12 Boys,completed
+da62ef4bbd53ebb4,Meriden 12U,Newington 12U,4,5,False,2026-05-19,2026,U12 Boys,completed
+da62ef4bbd53ebb4,Newington 12U,Meriden 12U,5,4,True,2026-05-19,2026,U12 Boys,completed
+3de5b91442109722,South Windsor 12U,West Hartford 12U Green,8,5,True,2026-05-20,2026,U12 Boys,completed
+3de5b91442109722,West Hartford 12U Green,South Windsor 12U,5,8,False,2026-05-20,2026,U12 Boys,completed
+50831502a7ebea63,Tolland 12U,Vernon 12U,2,11,False,2026-05-20,2026,U12 Boys,completed
+50831502a7ebea63,Vernon 12U,Tolland 12U,11,2,True,2026-05-20,2026,U12 Boys,completed
+a1f42836adcae93c,Glastonbury 12U Blue,Simsbury 12U Blue,4,5,False,2026-05-20,2026,U12 Boys,completed
+a1f42836adcae93c,Simsbury 12U Blue,Glastonbury 12U Blue,5,4,True,2026-05-20,2026,U12 Boys,completed
+acaf257570463fa6,Belchertown 12U,East Longmeadow 12U A,9,5,True,2026-05-20,2026,U12 Boys,completed
+acaf257570463fa6,East Longmeadow 12U A,Belchertown 12U,5,9,False,2026-05-20,2026,U12 Boys,completed
+e8ef011ea16d7756,Ellington 12U,Simsbury 12U A,9,2,True,2026-05-20,2026,U12 Boys,completed
+e8ef011ea16d7756,Simsbury 12U A,Ellington 12U,2,9,False,2026-05-20,2026,U12 Boys,completed
+eb3c69fde4c43223,South Hadley 12U,Westfield 12U Red,1,19,False,2026-05-20,2026,U12 Boys,completed
+eb3c69fde4c43223,Westfield 12U Red,South Hadley 12U,19,1,True,2026-05-20,2026,U12 Boys,completed
+21d375b689cd204b,Colchester 12U,Tolland 12U,11,5,True,2026-05-21,2026,U12 Boys,completed
+21d375b689cd204b,Tolland 12U,Colchester 12U,5,11,False,2026-05-21,2026,U12 Boys,completed
+6adc9a26ef891e76,Farmington 12U Red,Meriden 12U,3,8,False,2026-05-21,2026,U12 Boys,completed
+6adc9a26ef891e76,Meriden 12U,Farmington 12U Red,8,3,True,2026-05-21,2026,U12 Boys,completed
+9606d49eff6021d6,Northampton 12U,West Springfield 12U,3,9,False,2026-05-21,2026,U12 Boys,completed
+9606d49eff6021d6,West Springfield 12U,Northampton 12U,9,3,True,2026-05-21,2026,U12 Boys,completed
+b75a8ac3dc852d68,Suffield 12U White,Westfield 12U Black,6,4,True,2026-05-21,2026,U12 Boys,completed
+b75a8ac3dc852d68,Westfield 12U Black,Suffield 12U White,4,6,False,2026-05-21,2026,U12 Boys,completed
+b9a485e0382a31aa,Longmeadow 12U Black,West Hartford 12U Gold,2,12,False,2026-05-21,2026,U12 Boys,completed
+b9a485e0382a31aa,West Hartford 12U Gold,Longmeadow 12U Black,12,2,True,2026-05-21,2026,U12 Boys,completed
+2d01965d61596237,Burlington 12U,Suffield 12U,5,16,False,2026-05-22,2026,U12 Boys,completed
+2d01965d61596237,Suffield 12U,Burlington 12U,16,5,True,2026-05-22,2026,U12 Boys,completed
+79c7b87ecf60a960,Simsbury 12U A,Westfield 12U Red,1,12,False,2026-05-22,2026,U12 Boys,completed
+79c7b87ecf60a960,Westfield 12U Red,Simsbury 12U A,12,1,True,2026-05-22,2026,U12 Boys,completed
+79ce7dd9652f2a71,Southington 12U Blue,Wethersfield 12U A,5,8,False,2026-05-22,2026,U12 Boys,completed
+79ce7dd9652f2a71,Wethersfield 12U A,Southington 12U Blue,8,5,True,2026-05-22,2026,U12 Boys,completed
+89d713f2741956e6,East Longmeadow 12U White,Somers 12U Red,4,8,False,2026-05-22,2026,U12 Boys,completed
+89d713f2741956e6,Somers 12U Red,East Longmeadow 12U White,8,4,True,2026-05-22,2026,U12 Boys,completed
+a74c2826167e0194,Farmington 12U Red,West Hartford 12U White,5,5,False,2026-05-22,2026,U12 Boys,completed
+a74c2826167e0194,West Hartford 12U White,Farmington 12U Red,5,5,False,2026-05-22,2026,U12 Boys,completed
+d0bcbcda24a62f38,Southington 12U White,Wethersfield 12U B,0,8,False,2026-05-22,2026,U12 Boys,completed
+d0bcbcda24a62f38,Wethersfield 12U B,Southington 12U White,8,0,True,2026-05-22,2026,U12 Boys,completed
+0c8e646897669a99,Newington 12U,RHAM 12U,1,7,False,2026-05-23,2026,U12 Boys,completed
+0c8e646897669a99,RHAM 12U,Newington 12U,7,1,True,2026-05-23,2026,U12 Boys,completed
+30f8bee44d916651,Colchester 12U,Vernon 12U,2,4,False,2026-05-23,2026,U12 Boys,completed
+30f8bee44d916651,Vernon 12U,Colchester 12U,4,2,True,2026-05-23,2026,U12 Boys,completed
+b71012a8f2005021,Berlin 12U A,Meriden 12U,4,2,True,2026-05-23,2026,U12 Boys,completed
+b71012a8f2005021,Meriden 12U,Berlin 12U A,2,4,False,2026-05-23,2026,U12 Boys,completed
+df917357811ec750,Glastonbury 12U White,West Hartford 12U Gold,9,10,False,2026-05-23,2026,U12 Boys,completed
+df917357811ec750,West Hartford 12U Gold,Glastonbury 12U White,10,9,True,2026-05-23,2026,U12 Boys,completed
+bbce44e6830d4adf,East Longmeadow 12U A,Northampton 12U,13,1,True,2026-05-24,2026,U12 Boys,completed
+bbce44e6830d4adf,Northampton 12U,East Longmeadow 12U A,1,13,False,2026-05-24,2026,U12 Boys,completed
+0dd08f94ada5a11c,South Windsor 12U,Suffield 12U,0,14,False,2026-05-26,2026,U12 Boys,completed
+0dd08f94ada5a11c,Suffield 12U,South Windsor 12U,14,0,True,2026-05-26,2026,U12 Boys,completed
+4bafc0a9d761b2e9,Somers 12U Red,Suffield 12U White,3,4,False,2026-05-26,2026,U12 Boys,completed
+4bafc0a9d761b2e9,Suffield 12U White,Somers 12U Red,4,3,True,2026-05-26,2026,U12 Boys,completed
+b38a471d6af49ad3,Ellington 12U,RHAM 12U,4,8,False,2026-05-26,2026,U12 Boys,completed
+b38a471d6af49ad3,RHAM 12U,Ellington 12U,8,4,True,2026-05-26,2026,U12 Boys,completed
+bc8501355ba5f0b6,Belchertown 12U,Northampton 12U,5,3,True,2026-05-26,2026,U12 Boys,completed
+bc8501355ba5f0b6,Northampton 12U,Belchertown 12U,3,5,False,2026-05-26,2026,U12 Boys,completed
+c3eec51eb7b883cd,Agawam 12U,South Hadley 12U,12,3,True,2026-05-26,2026,U12 Boys,completed
+c3eec51eb7b883cd,South Hadley 12U,Agawam 12U,3,12,False,2026-05-26,2026,U12 Boys,completed
+f434f8376b6f63d4,West Springfield 12U,Wethersfield 12U A,7,4,True,2026-05-26,2026,U12 Boys,completed
+f434f8376b6f63d4,Wethersfield 12U A,West Springfield 12U,4,7,False,2026-05-26,2026,U12 Boys,completed
+1534b81bf5d3499d,Berlin 12U A,Bristol 12U,5,4,True,2026-05-27,2026,U12 Boys,completed
+1534b81bf5d3499d,Bristol 12U,Berlin 12U A,4,5,False,2026-05-27,2026,U12 Boys,completed
+4341f1a47fa3d63c,Minnechaug 12U,Somers 12U White,11,5,True,2026-05-27,2026,U12 Boys,completed
+4341f1a47fa3d63c,Somers 12U White,Minnechaug 12U,5,11,False,2026-05-27,2026,U12 Boys,completed
+8cf4eff057a6e24d,Vernon 12U,West Hartford 12U Green,3,4,False,2026-05-27,2026,U12 Boys,completed
+8cf4eff057a6e24d,West Hartford 12U Green,Vernon 12U,4,3,True,2026-05-27,2026,U12 Boys,completed
+9f02dcff5b39060c,Farmington 12U Black,Wolcott 12U,5,14,False,2026-05-27,2026,U12 Boys,completed
+9f02dcff5b39060c,Wolcott 12U,Farmington 12U Black,14,5,True,2026-05-27,2026,U12 Boys,completed
+a90de6e88f2a9b16,Suffield 12U White,West Hartford 12U White,7,0,True,2026-05-27,2026,U12 Boys,completed
+a90de6e88f2a9b16,West Hartford 12U White,Suffield 12U White,0,7,False,2026-05-27,2026,U12 Boys,completed
+d5bdf7380683a6f7,West Springfield 12U,Westfield 12U Black,3,4,False,2026-05-27,2026,U12 Boys,completed
+d5bdf7380683a6f7,Westfield 12U Black,West Springfield 12U,4,3,True,2026-05-27,2026,U12 Boys,completed
+d95d2d61b021ea9c,Colchester 12U,South Windsor 12U,4,12,False,2026-05-27,2026,U12 Boys,completed
+d95d2d61b021ea9c,South Windsor 12U,Colchester 12U,12,4,True,2026-05-27,2026,U12 Boys,completed
+da018ceaebff5112,Longmeadow 12U Black,Westfield 12U Red,1,14,False,2026-05-27,2026,U12 Boys,completed
+da018ceaebff5112,Westfield 12U Red,Longmeadow 12U Black,14,1,True,2026-05-27,2026,U12 Boys,completed
+f8811cba6e1e5ecc,Minnechaug 12U White,Somers 12U Red,6,1,True,2026-05-27,2026,U12 Boys,completed
+f8811cba6e1e5ecc,Somers 12U Red,Minnechaug 12U White,1,6,False,2026-05-27,2026,U12 Boys,completed
+bebe3111f551a656,Bristol 12U,West Hartford 12U Gold,0,12,False,2026-05-28,2026,U12 Boys,completed
+bebe3111f551a656,West Hartford 12U Gold,Bristol 12U,12,0,True,2026-05-28,2026,U12 Boys,completed
+d1e69fc46fb07798,Agawam 12U,Longmeadow 12U Black,7,8,False,2026-05-28,2026,U12 Boys,completed
+d1e69fc46fb07798,Longmeadow 12U Black,Agawam 12U,8,7,True,2026-05-28,2026,U12 Boys,completed
+c04cc88ac9ae1194,Meriden 12U,Middletown 12U,7,2,True,2026-05-29,2026,U12 Boys,completed
+c04cc88ac9ae1194,Middletown 12U,Meriden 12U,2,7,False,2026-05-29,2026,U12 Boys,completed
+fa4d4716028e1298,Simsbury 12U A,Suffield 12U,3,14,False,2026-05-29,2026,U12 Boys,completed
+fa4d4716028e1298,Suffield 12U,Simsbury 12U A,14,3,True,2026-05-29,2026,U12 Boys,completed
+fa9658394902cf3e,Glastonbury 12U Blue,Simsbury 12U Blue,9,2,True,2026-05-29,2026,U12 Boys,completed
+fa9658394902cf3e,Simsbury 12U Blue,Glastonbury 12U Blue,2,9,False,2026-05-29,2026,U12 Boys,completed
+034763b5f73b89fc,Avon 12U,Granby 12U,2,3,False,2026-05-30,2026,U12 Boys,completed
+034763b5f73b89fc,Granby 12U,Avon 12U,3,2,True,2026-05-30,2026,U12 Boys,completed
+e75303bf51bc1f0f,Southington 12U White,Wolcott 12U,1,10,False,2026-05-30,2026,U12 Boys,completed
+e75303bf51bc1f0f,Wolcott 12U,Southington 12U White,10,1,True,2026-05-30,2026,U12 Boys,completed
+069ad8df63b428be,Bristol 12U,West Hartford 12U White,6,3,True,2026-05-31,2026,U12 Boys,completed
+069ad8df63b428be,West Hartford 12U White,Bristol 12U,3,6,False,2026-05-31,2026,U12 Boys,completed

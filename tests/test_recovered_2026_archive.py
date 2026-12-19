@@ -52,3 +52,26 @@ def test_2027_research_prior_prefers_recovered_regular_season_archive():
     assert source.endswith("recovered_regular_season.csv")
     explicit, _ = load_previous_games(original, 2027, HISTORY / "cvyl_completed_games_2026_snapshot.csv")
     assert len(explicit) == 156
+
+
+def test_quarantined_production_snapshot_is_fully_traced():
+    from reconcile_production_snapshot import (
+        SNAPSHOT, OUTPUT, read_rows, reconcile_production_rows,
+    )
+
+    raw = read_rows(SNAPSHOT)
+    trace = reconcile_production_rows()
+    assert len(raw) == len(trace) == 483
+    assert sum(row["status"] == "completed" for row in raw) == 461
+    assert trace == read_rows(OUTPUT)
+    assert len({row["production_game_id"] for row in trace}) == 483
+    accepted = {row["recovered_game_id"] for row in trace if row["disposition"] == "accepted"}
+    regular = pd.read_csv(HISTORY / "cvyl_completed_games_2026_recovered_regular_season.csv")
+    postseason = pd.read_csv(HISTORY / "cvyl_completed_games_2026_recovered_postseason_window.csv")
+    assert len(accepted.intersection(regular.game_id)) == 220
+    assert set(postseason.game_id).issubset(accepted)
+    # The production snapshot is retained for audit, never for predictions.
+    from cvyl_scraper.data_quality import DataQualityError
+    import pytest
+    with pytest.raises(DataQualityError, match="page labels were parsed as team names"):
+        validate_canonical_games(pd.read_csv(SNAPSHOT))
