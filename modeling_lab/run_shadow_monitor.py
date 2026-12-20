@@ -19,6 +19,7 @@ from cvyl_scraper.shadow_monitor import (
     NY,
     POLICY_VERSION,
     REVIEW_POLICY_VERSION,
+    SCORE_MODELS,
     build_replay_forecasts,
     capture_snapshot,
     join_results,
@@ -30,15 +31,66 @@ from run_cold_start_experiment import load_previous_games
 
 
 DEFAULT_GAMES_CSV = ROOT / "data" / "processed" / "cvyl_games.csv"
+U14_WATCHLIST_TEAM = "Wethersfield 14U Navy"
 
 
 def _format(value: object, fmt: str) -> str:
     return format(float(value), fmt) if pd.notna(value) else "N/A"
 
 
+def score_diagnostic_lines(scored: pd.DataFrame, *, age_group: str) -> list[str]:
+    lines = ["", "## Score margin diagnostics", ""]
+    eligible = scored.loc[scored["min_prior_games"].gt(0)]
+    if eligible.empty:
+        return lines + ["No matched games with prior results for both teams."]
+
+    actual_margin = eligible["home_score"] - eligible["away_score"]
+    close_finish = actual_margin.abs().le(3)
+    margin_errors = pd.DataFrame({
+        model: (actual_margin - (eligible[f"{model}_home"] - eligible[f"{model}_away"])).abs()
+        for model in SCORE_MODELS
+    })
+    lines.extend([
+        "Uses matched games with prior results for both teams. Close finishes had a final margin of three goals or less.",
+        "",
+        "| Model | Eligible games | Close finishes | Close-finish margin MAE ↓ | Margin misses of 8+ goals ↓ |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ])
+    for model in SCORE_MODELS:
+        errors = margin_errors[model]
+        lines.append(
+            f"| {model} | {len(eligible)} | {int(close_finish.sum())} | "
+            f"{_format(errors[close_finish].mean(), '.3f')} | {int(errors.ge(8).sum())} |"
+        )
+
+    if age_group != AGE_GROUPS["u14"]:
+        return lines
+    on_watchlist = eligible[["home_team", "away_team"]].eq(U14_WATCHLIST_TEAM).any(axis=1)
+    if not on_watchlist.any():
+        return lines
+    watchlist = eligible.loc[on_watchlist].join(margin_errors).sort_values(["game_date", "game_id"])
+    lines.extend([
+        "", f"### {U14_WATCHLIST_TEAM} watchlist", "",
+        f"Mean absolute margin error across the listed games (n={len(watchlist)}) was "
+        f"{watchlist['current_score'].mean():.3f} for the current formula and "
+        f"{watchlist['score_challenger'].mean():.3f} for the challenger.",
+        "",
+        "| Date | Matchup (home vs away) | Final score | Current score estimate | Challenger score estimate | Current margin error | Challenger margin error |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+    ])
+    for game in watchlist.itertuples(index=False):
+        lines.append(
+            f"| {game.game_date} | {game.home_team} vs {game.away_team} | {game.home_score:g}–{game.away_score:g} | "
+            f"{game.current_score_home:.2f}–{game.current_score_away:.2f} | "
+            f"{game.score_challenger_home:.2f}–{game.score_challenger_away:.2f} | "
+            f"{game.current_score:.3f} | {game.score_challenger:.3f} |"
+        )
+    return lines
+
+
 def build_report(
     season: int, evidence: str, as_of: str, coverage: dict[str, object],
-    summary: pd.DataFrame, reviews: pd.DataFrame, prior_source: str, *, age_group: str,
+    summary: pd.DataFrame, reviews: pd.DataFrame, prior_source: str, *, age_group: str, scored: pd.DataFrame,
 ) -> str:
     policy = load_model_policy()
     lines = [
@@ -90,6 +142,7 @@ def build_report(
             f"{_format(row.margin_mae, '.3f')} | {_format(row.total_goals_mae, '.3f')} | "
             f"{_format(row.power_favorite_agreement, '.1%')} |"
         )
+    lines.extend(score_diagnostic_lines(scored, age_group=age_group))
     lines.extend([
         "", "## Advisory checkpoints (promotion/retention uses settled weeks only)", "",
         "| Model | Scope | Matched to date | Settled games | Settled weeks | Primary error improvement (settled) | Decision |",
@@ -224,7 +277,9 @@ def main() -> None:
     scored.to_csv(directory / f"{stem}_scored_games.csv", index=False)
     summary.to_csv(directory / f"{stem}_metrics.csv", index=False)
     reviews.to_csv(directory / f"{stem}_review.csv", index=False)
-    report = build_report(season, evidence, as_of, coverage, summary, reviews, prior_source, age_group=age_group)
+    report = build_report(
+        season, evidence, as_of, coverage, summary, reviews, prior_source, age_group=age_group, scored=scored,
+    )
     (directory / f"{stem}_report.md").write_text(report, encoding="utf-8")
     print(report)
     print("SHADOW_MONITOR_STATUS=ready")

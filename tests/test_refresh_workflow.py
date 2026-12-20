@@ -278,7 +278,11 @@ def test_live_monitor_separates_forecasts_and_actual_results(monkeypatch, tmp_pa
         assert scored["home_score"].tolist() == [scores[0]]
         assert scored["away_score"].tolist() == [scores[1]]
         assert scored["actual_home_result"].tolist() == [float(scores[0] > scores[1])]
-        assert f"2027 {workflow.AGE_GROUPS[group]} model monitor" in (directory / "latest_report.md").read_text()
+        report = (directory / "latest_report.md").read_text()
+        assert f"2027 {workflow.AGE_GROUPS[group]} model monitor" in report
+        assert "## Score margin diagnostics" in report
+        assert "No matched games with prior results for both teams." in report
+        assert "Wethersfield 14U Navy watchlist" not in report
 
     assert prior_calls == ["U12 Boys", "U14 Boys", "U12 Boys", "U14 Boys"]
     # A U14 live invocation cannot point at the U12 ledger, even intentionally.
@@ -290,6 +294,38 @@ def test_live_monitor_separates_forecasts_and_actual_results(monkeypatch, tmp_pa
     u12_ledger = workflow.shadow_directory(tmp_path, "u12", SEASON) / "snapshots"
     with pytest.raises(ValueError, match="different age group"):
         read_snapshots(u12_ledger, expected_division="U14 Boys", expected_season=SEASON)
+
+
+def test_shadow_report_compares_margin_diagnostics_and_u14_watchlist(monkeypatch):
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(workflow.__file__).resolve().parents[2] / "modeling_lab"))
+    import run_shadow_monitor as monitor
+
+    scored = pd.DataFrame(
+        [
+            ("later", "2027-04-11", "Wethersfield 14U Navy", "Granby 14U", 1, 9, 5, 8, 4, 1, 5),
+            ("earlier", "2027-04-10", "Avon 14U", "Wethersfield 14U Navy", 1, 7, 4, 2, 7, 5, 5),
+            ("unobserved", "2027-04-09", "Wethersfield 14U Navy", "Newington 14U", 0, 4, 7, 6, 6, 6, 6),
+        ],
+        columns=[
+            "game_id", "game_date", "home_team", "away_team", "min_prior_games", "home_score", "away_score",
+            "current_score_home", "current_score_away", "score_challenger_home", "score_challenger_away",
+        ],
+    )
+    report = "\n".join(monitor.score_diagnostic_lines(scored, age_group="U14 Boys"))
+    assert "| current_score | 2 | 1 | 8.000 | 1 |" in report
+    assert "| score_challenger | 2 | 1 | 3.000 | 1 |" in report
+    assert "### Wethersfield 14U Navy watchlist" in report
+    assert "4.000 for the current formula and 5.500 for the challenger" in report
+    assert "| 2027-04-10 | Avon 14U vs Wethersfield 14U Navy | 7–4 | 2.00–7.00 | 5.00–5.00 | 8.000 | 3.000 |" in report
+    assert report.index("2027-04-10") < report.index("2027-04-11")
+    assert "Newington 14U" not in report
+
+    early_report = "\n".join(monitor.score_diagnostic_lines(scored.iloc[:1], age_group="U14 Boys"))
+    assert "| current_score | 1 | 0 | N/A | 0 |" in early_report
+    u12_report = "\n".join(monitor.score_diagnostic_lines(scored, age_group="U12 Boys"))
+    assert "Wethersfield 14U Navy watchlist" not in u12_report
 
 
 def test_workflow_schedule_and_publish_order():
