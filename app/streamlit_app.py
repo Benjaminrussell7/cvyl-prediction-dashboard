@@ -14,7 +14,9 @@ from cvyl_scraper import club_branding
 from cvyl_scraper.explanations import generate_matchup_explanation
 from cvyl_scraper.league_scope import AGE_GROUPS
 from cvyl_scraper.model_policy import load_model_policy, serving_power_probability
+from cvyl_scraper.modeling import build_team_games
 from cvyl_scraper.power_rating_context import power_rating_value, power_rank_value
+from cvyl_scraper.power_v4_opponent_adjusted import build_power_ratings_v4_opponent_adjusted
 from cvyl_scraper.prediction import format_matchup_prediction, predict_matchup
 from cvyl_scraper.shadow_monitor import FIRST_PROSPECTIVE_SEASON, POLICY_VERSION
 from cvyl_scraper.team_matching import normalize_team_key, resolve_team_name
@@ -38,12 +40,19 @@ EASTERN_TIME = ZoneInfo("America/New_York")
 
 
 AGE_GROUP_KEY = "cvyl_age_group"
+SEASON_VIEW_KEY = "cvyl_season_view"
+CURRENT_SEASON_VIEW = "Current season"
+ARCHIVE_2026_VIEW = "2026 archive"
 
 
 def selected_age_group() -> str:
     """Resolve the league from this user's session, never from process globals."""
     group = st.session_state.get(AGE_GROUP_KEY, "u12")
     return group if group in AGE_GROUPS else "u12"
+
+
+def viewing_2026_archive() -> bool:
+    return st.session_state.get(SEASON_VIEW_KEY) == ARCHIVE_2026_VIEW
 
 
 def scoped_directory(base: Path) -> Path:
@@ -84,6 +93,21 @@ def load_csv(filename: str) -> pd.DataFrame:
     path = scoped_directory(PROCESSED) / filename
     modified_ns = path.stat().st_mtime_ns if path.exists() else 0
     return _read_csv(str(path.resolve()), modified_ns)
+
+
+def load_2026_archive_games(window: str) -> pd.DataFrame:
+    directory = scoped_directory(ROOT / "data" / "history")
+    path = directory / f"cvyl_completed_games_2026_recovered_{window}.csv"
+    if not path.is_file():
+        return pd.DataFrame()
+    games = _read_csv(str(path.resolve()), path.stat().st_mtime_ns)
+    if games.empty:
+        return games
+    return games.loc[
+        games["season"].eq(2026)
+        & games["division"].eq(AGE_GROUPS[selected_age_group()])
+        & games["status"].eq("completed")
+    ]
 
 
 def load_dashboard_data() -> dict[str, pd.DataFrame]:
@@ -391,6 +415,7 @@ def render_preseason_dashboard(data: dict[str, pd.DataFrame]) -> None:
 
 def main() -> None:
     configure_page()
+    page = None
     if hasattr(st, "navigation") and hasattr(st, "Page"):
         page = st.navigation(
             [
@@ -400,15 +425,17 @@ def main() -> None:
                 st.Page(render_model_insights_page, title="Model Insights", url_path="Model_Insights"),
                 st.Page(ROOT / "pages" / "4_Tournament_Simulator.py", title="Tournament Simulator"),
             ],
-            position="sidebar",
+            position="hidden" if viewing_2026_archive() else "sidebar",
             expanded=True,
         )
-        render_age_group_selector()
-        page.run()
-        return
-
+    st.sidebar.selectbox("Season", [CURRENT_SEASON_VIEW, ARCHIVE_2026_VIEW], key=SEASON_VIEW_KEY)
     render_age_group_selector()
-    render_home_page()
+    if viewing_2026_archive():
+        render_2026_archive()
+    elif page is None:
+        render_home_page()
+    else:
+        page.run()
 
 
 def render_home_page() -> None:
@@ -452,6 +479,43 @@ def render_home_page() -> None:
     )
     render_trending_teams(data["trends"])
     render_rankings_preview(data["ratings"], data["sos"], data["power_ratings"])
+
+
+def render_2026_archive() -> None:
+    regular_season = load_2026_archive_games("regular_season")
+    june_window = load_2026_archive_games("postseason_window")
+    st.title(f"2026 {AGE_GROUPS[selected_age_group()]} archive")
+
+    if regular_season.empty and june_window.empty:
+        st.info("Archived 2026 results are unavailable for this league.")
+        return
+
+    rankings_tab, results_tab = st.tabs(["Final rankings", "Results"])
+    with rankings_tab:
+        if regular_season.empty:
+            st.info("Final rankings are unavailable for this league.")
+        else:
+            rankings = build_power_ratings_v4_opponent_adjusted(build_team_games(regular_season))
+            st.caption(f"Power rankings from {len(regular_season)} verified regular-season games.")
+            render_rankings_table(
+                rankings, [POWER_RANK_COLUMN, "team", POWER_RATING_COLUMN, "games_played"],
+                POWER_RANK_COLUMN, ascending=True,
+            )
+    with results_tab:
+        results = pd.concat([
+            regular_season.assign(window="Regular season"),
+            june_window.assign(window="June window"),
+        ], ignore_index=True)
+        columns = {
+            "game_date": "Date", "home_team": "Home", "home_score": "Home goals",
+            "away_team": "Away", "away_score": "Away goals", "window": "Season window",
+        }
+        st.dataframe(
+            results.sort_values(["game_date", "home_team", "away_team"], ascending=[False, True, True])[list(columns)],
+            column_config=columns,
+            use_container_width=True,
+            hide_index=True,
+        )
 
 
 def render_data_freshness() -> None:

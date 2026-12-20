@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import shutil
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -1017,6 +1018,71 @@ def test_schedule_only_is_distinct_from_missing_data():
     assert dashboard.has_schedule_only({"games": schedule})
     assert not dashboard.has_schedule_only({"games": pd.DataFrame()})
     assert not dashboard.has_schedule_only({"games": schedule.assign(status="completed")})
+
+
+def test_season_picker_browses_both_archives_after_schedule_only_rollover(tmp_path):
+    entrypoint = tmp_path / "app" / APP_PATH.name
+    entrypoint.parent.mkdir()
+    shutil.copyfile(APP_PATH, entrypoint)
+    shutil.copytree(dashboard.ROOT / "pages", tmp_path / "pages", ignore=shutil.ignore_patterns("__pycache__"))
+    for group in ("u12", "u14"):
+        prefix = Path("u14") if group == "u14" else Path()
+        history = Path("data") / "history" / prefix
+        (tmp_path / history).mkdir(parents=True)
+        for window in ("regular_season", "postseason_window"):
+            archive = history / f"cvyl_completed_games_2026_recovered_{window}.csv"
+            shutil.copyfile(dashboard.ROOT / archive, tmp_path / archive)
+        games = tmp_path / "data" / "processed" / prefix / "cvyl_games.csv"
+        games.parent.mkdir(parents=True)
+        games.write_text(
+            "game_date,game_time,season,division,home_team,away_team,status\n"
+            f"2027-04-10,10:00,2027,{group.upper()} Boys,Home {group},Away {group},scheduled\n",
+            encoding="utf-8",
+        )
+
+    app = AppTest.from_file(str(entrypoint)).run()
+    assert not app.exception, app.exception
+    assert app.selectbox(key=dashboard.SEASON_VIEW_KEY).value == dashboard.CURRENT_SEASON_VIEW
+    assert app.radio(key=dashboard.AGE_GROUP_KEY).value == "u12"
+    assert "U12 Boys • Season data: 2027" in [caption.value for caption in app.caption]
+    assert app.dataframe[0].value["Home"].tolist() == ["Home u12"]
+
+    app.selectbox(key=dashboard.SEASON_VIEW_KEY).set_value(dashboard.ARCHIVE_2026_VIEW).run()
+    for group, regular_count, june_count, top_team in [
+        ("u12", 221, 12, "Suffield 12U"),
+        ("u14", 207, 13, "Southington 14U Blue"),
+    ]:
+        if group == "u14":
+            app.radio(key=dashboard.AGE_GROUP_KEY).set_value(group).run()
+        assert not app.exception, app.exception
+        assert app.title[0].value == f"2026 {group.upper()} Boys archive"
+        rankings, results = [table.value for table in app.dataframe]
+        assert len(rankings) == 46
+        assert rankings.iloc[0]["team"] == top_team
+        assert results["window"].value_counts().to_dict() == {
+            "Regular season": regular_count, "June window": june_count,
+        }
+        assert results["game_date"].str.startswith("2026-").all()
+
+    app.selectbox(key=dashboard.SEASON_VIEW_KEY).set_value(dashboard.CURRENT_SEASON_VIEW).run()
+    assert not app.exception, app.exception
+    assert "U14 Boys • Season data: 2027" in [caption.value for caption in app.caption]
+    assert app.dataframe[0].value["Home"].tolist() == ["Home u14"]
+
+
+def test_archive_view_returns_to_selected_current_season_page():
+    app = AppTest.from_file(str(APP_PATH)).run()
+    app.switch_page("../pages/2_Rankings_and_Ratings.py").run()
+    assert not app.exception, app.exception
+    assert app.title[0].value == "Rankings & Ratings"
+
+    app.selectbox(key=dashboard.SEASON_VIEW_KEY).set_value(dashboard.ARCHIVE_2026_VIEW).run()
+    assert not app.exception, app.exception
+    assert app.title[0].value == "2026 U12 Boys archive"
+
+    app.selectbox(key=dashboard.SEASON_VIEW_KEY).set_value(dashboard.CURRENT_SEASON_VIEW).run()
+    assert not app.exception, app.exception
+    assert app.title[0].value == "Rankings & Ratings"
 
 
 def test_zero_game_backtest_placeholders_are_not_measured_performance():
